@@ -1,4 +1,4 @@
-# latex2aurora v0.2 — Pandoc + MicroTeX + Aurora OLE
+# latex2aurora v0.2 — Pandoc + MicroTeX + Native EMF + Aurora OLE
 
 这是 `latex2aurora` 的干净主链路版本：
 
@@ -16,7 +16,9 @@ Pandoc
              │               ↓
              │              SVG
              │               ↓
-             │           Inkscape
+             │        Native SVG→EMF
+             │               │
+             │        失败时回退 Inkscape
              │               ↓
              │              EMF
              └──────┬────────┘
@@ -35,7 +37,7 @@ Pandoc
 - Python 3.11+
 - Pandoc
 - MicroTeX Linux headless executable（通常叫 `LaTeX`）
-- Inkscape
+- Inkscape（Native EMF 失败时的回退）
 
 ### 不再需要
 
@@ -73,6 +75,8 @@ MicroTeX 官方 Linux headless CLI 支持：
 ```
 
 `latex2aurora` 默认把 MicroTeX 可执行文件所在目录作为工作目录，以便找到 `res/`。
+
+预览默认使用内置 Native EMF 后端，不调用 Inkscape；Native 无法转换某个 SVG 时自动回退到 Inkscape。
 
 ## 3. 精确行内基线
 
@@ -146,6 +150,17 @@ latex2aurora paper.md \
   --microtex /path/MicroTeX/build/LaTeX
 ```
 
+显式选择预览后端：
+
+```bash
+latex2aurora paper.md \
+  --microtex /path/MicroTeX/build/LaTeX \
+  --preview-renderer native \
+  --external-tex off
+```
+
+`--preview-renderer` 支持 `native`、`native_emf` 和 `inkscape`。`--external-tex` 当前只允许保持为 `off`；外部 TeX 环境检测与路由不在本版本调用链中。
+
 ## 6. 转换 TeX
 
 ```bash
@@ -204,6 +219,8 @@ word/media/aurora_formula_XXXX.emf
 - 打开 Word 不需要实时调用 Aurora；
 - 页面显示依赖 EMF；
 - 双击公式时 Windows 才把 OLE 交给 Aurora。
+
+每条公式的报告会记录 `formula_engine`、`preview_renderer`、`preview_fallback` 和回退原因；报告根节点的 `preview_summary` 汇总 Native、Inkscape fallback 和失败数量。
 
 ## 10. MicroTeX 的边界
 

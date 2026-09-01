@@ -1,3 +1,4 @@
+import json
 import zipfile
 
 from lxml import etree
@@ -29,6 +30,15 @@ def test_end_to_end(tmp_path, fake_microtex, fake_microtex_metrics):
         report_path=report,
     )
     assert output.exists() and report.exists()
+    report_data = json.loads(report.read_text(encoding="utf-8"))
+    assert report_data["preview_summary"] == {"native_emf": 2, "inkscape_fallback": 0, "failed": 0}
+    assert all(
+        formula["formula_engine"] == "microtex"
+        and formula["preview_renderer"] == "native_emf"
+        and formula["preview_fallback"] is False
+        and formula["success"] is True
+        for formula in report_data["formulas"]
+    )
     with zipfile.ZipFile(output) as z:
         root = etree.fromstring(z.read("word/document.xml"))
         assert not root.xpath("//m:oMath | //m:oMathPara", namespaces=NS)

@@ -41,6 +41,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--microtex-max-width", type=int, default=4096)
     parser.add_argument("--inkscape", default="inkscape")
+    parser.add_argument(
+        "--preview-renderer",
+        choices=("native", "native_emf", "inkscape"),
+        default="native_emf",
+        help="EMF preview backend (native is the default)",
+    )
+    parser.add_argument(
+        "--inkscape-fallback",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="fall back to Inkscape when Native EMF rendering fails",
+    )
+    parser.add_argument(
+        "--external-tex",
+        choices=("off", "on"),
+        default="off",
+        help="external TeX routing; only off is implemented in this version",
+    )
     return parser
 
 
@@ -60,6 +78,9 @@ def main(argv: list[str] | None = None) -> int:
         visual_scale=args.visual_scale,
         fallback_depth_ratio=args.fallback_depth_ratio,
         microtex_max_width_px=args.microtex_max_width,
+        preview_renderer=args.preview_renderer,
+        inkscape_fallback=args.inkscape_fallback,
+        external_tex_enabled=args.external_tex == "on",
     )
     convert(args.input, output, config=config, report_path=report)
     print(output)

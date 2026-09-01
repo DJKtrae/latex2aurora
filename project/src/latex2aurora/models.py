@@ -29,6 +29,10 @@ class PreviewResult:
     depth_pt: float
     font_size_pt: float
     baseline_source: str = "unknown"
+    formula_engine: str = "microtex"
+    preview_renderer: str = "unknown"
+    preview_fallback: bool = False
+    preview_fallback_reason: str | None = None
 
     @property
     def baseline_shift_half_points(self) -> int:
@@ -52,3 +56,8 @@ class FormulaPatchRecord:
     baseline_source: str
     ole_part: str
     preview_part: str
+    success: bool = True
+    formula_engine: str = "microtex"
+    preview_renderer: str = "unknown"
+    preview_fallback: bool = False
+    preview_fallback_reason: str | None = None

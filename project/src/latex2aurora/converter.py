@@ -26,6 +26,8 @@ def convert(
     report_path: str | Path | None = None,
 ) -> Path:
     config = config or ConversionConfig()
+    if config.external_tex_enabled:
+        raise NotImplementedError("external TeX routing is reserved for a later version")
     input_path = Path(input_path)
     output_path = Path(output_path)
     if not input_path.is_file():
@@ -39,6 +41,8 @@ def convert(
     renderer = MicroTexRenderer(
         microtex=config.microtex,
         inkscape=config.inkscape,
+        preview_renderer=config.preview_renderer,
+        inkscape_fallback=config.inkscape_fallback,
         microtex_cwd=config.microtex_cwd,
         metrics_executable=config.microtex_metrics,
         cache_dir=config.cache_dir,
@@ -64,6 +68,11 @@ def convert(
             "pandoc": pandoc.version(),
             "formula_count": len(formulas),
             "formulas": [asdict(record) for record in records],
+            "preview_summary": {
+                "native_emf": sum(record.preview_renderer == "native_emf" for record in records),
+                "inkscape_fallback": sum(record.preview_fallback for record in records),
+                "failed": sum(not record.success for record in records),
+            },
         }
         Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return output_path

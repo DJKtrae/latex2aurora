@@ -9,7 +9,7 @@ from pathlib import Path
 
 from ..models import MathKind, PreviewResult
 from ..pandoc.runner import require_executable
-from .emf import SvgToEmfConverter
+from .renderer import EmfRenderer
 
 
 def _microtex_fragment(latex: str, kind: MathKind) -> str:
@@ -21,7 +21,7 @@ def _microtex_fragment(latex: str, kind: MathKind) -> str:
 
 
 class MicroTexRenderer:
-    """MicroTeX (headless SVG) -> Inkscape -> EMF renderer.
+    """Render MicroTeX SVG previews as EMF.
 
     The official Linux MicroTeX headless executable produces SVG and accepts
     ``-textsize=<pt>``.  If a sibling/helper ``microtex_metrics`` executable is
@@ -34,6 +34,8 @@ class MicroTexRenderer:
         *,
         microtex: str = "LaTeX",
         inkscape: str = "inkscape",
+        preview_renderer: str = "native_emf",
+        inkscape_fallback: bool = True,
         microtex_cwd: str | Path | None = None,
         metrics_executable: str | Path | None = None,
         cache_dir: str | Path | None = None,
@@ -42,7 +44,12 @@ class MicroTexRenderer:
         max_width_px: int = 4096,
     ) -> None:
         self.microtex = require_executable(microtex)
-        self.converter = SvgToEmfConverter(inkscape)
+        self.converter = EmfRenderer(
+            renderer=preview_renderer,
+            inkscape=inkscape,
+            inkscape_fallback=inkscape_fallback,
+        )
+        self.preview_renderer = self.converter.renderer
         self.microtex_cwd = Path(microtex_cwd) if microtex_cwd is not None else Path(self.microtex).parent
         self.cache_dir = Path(cache_dir) if cache_dir is not None else None
         self.visual_scale = float(visual_scale)
@@ -63,11 +70,11 @@ class MicroTexRenderer:
             sibling = Path(self.microtex).with_name("microtex_metrics")
             self.metrics_executable = str(sibling) if sibling.is_file() and sibling.stat().st_mode & 0o111 else None
 
-    def _cache_key(self, latex: str, kind: MathKind, font_size_pt: float) -> str:
+    def _cache_key(self, latex: str, kind: MathKind, font_size_pt: float, renderer: str) -> str:
         payload = json.dumps(
             {
-                "version": 3,
-                "renderer": "microtex-svg-emf",
+                "version": 4,
+                "renderer": renderer,
                 "latex": latex,
                 "kind": kind,
                 "font_size_pt": round(font_size_pt, 4),
@@ -80,6 +87,57 @@ class MicroTexRenderer:
             sort_keys=True,
         ).encode("utf-8")
         return hashlib.sha256(payload).hexdigest()
+
+    def _cache_paths(self, key: str) -> tuple[Path, Path] | None:
+        if self.cache_dir is None:
+            return None
+        return self.cache_dir / f"{key}.emf", self.cache_dir / f"{key}.json"
+
+    def _load_cache(self, key: str, output_path: Path) -> PreviewResult | None:
+        paths = self._cache_paths(key)
+        if paths is None or not paths[0].exists() or not paths[1].exists():
+            return None
+        try:
+            meta = json.loads(paths[1].read_text(encoding="utf-8"))
+            shutil.copy2(paths[0], output_path)
+            return PreviewResult(
+                path=output_path,
+                width_pt=float(meta["width_pt"]),
+                height_pt=float(meta["height_pt"]),
+                depth_pt=float(meta["depth_pt"]),
+                font_size_pt=float(meta["font_size_pt"]),
+                baseline_source=str(meta.get("baseline_source", "unknown")),
+                formula_engine=str(meta.get("formula_engine", "microtex")),
+                preview_renderer=str(meta.get("preview_renderer", self.preview_renderer)),
+                preview_fallback=bool(meta.get("preview_fallback", False)),
+                preview_fallback_reason=meta.get("preview_fallback_reason"),
+            )
+        except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+            return None
+
+    def _store_cache(self, key: str, result: PreviewResult) -> None:
+        paths = self._cache_paths(key)
+        if paths is None:
+            return
+        shutil.copy2(result.path, paths[0])
+        paths[1].write_text(
+            json.dumps(
+                {
+                    "width_pt": result.width_pt,
+                    "height_pt": result.height_pt,
+                    "depth_pt": result.depth_pt,
+                    "font_size_pt": result.font_size_pt,
+                    "baseline_source": result.baseline_source,
+                    "formula_engine": result.formula_engine,
+                    "preview_renderer": result.preview_renderer,
+                    "preview_fallback": result.preview_fallback,
+                    "preview_fallback_reason": result.preview_fallback_reason,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
 
     def _metrics(self, fragment: str, kind: MathKind, effective_size: float) -> tuple[float, float, str]:
         """Return (depth_pt, baseline_pt, source)."""
@@ -128,20 +186,10 @@ class MicroTexRenderer:
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         effective_size = float(font_size_pt) * self.visual_scale
-        key = self._cache_key(latex, kind, effective_size)
-        if self.cache_dir is not None:
-            cached_emf = self.cache_dir / f"{key}.emf"
-            cached_json = self.cache_dir / f"{key}.json"
-            if cached_emf.exists() and cached_json.exists():
-                meta = json.loads(cached_json.read_text(encoding="utf-8"))
-                shutil.copy2(cached_emf, output_path)
-                return PreviewResult(
-                    path=output_path,
-                    width_pt=float(meta["width_pt"]),
-                    height_pt=float(meta["height_pt"]),
-                    depth_pt=float(meta["depth_pt"]),
-                    font_size_pt=float(meta["font_size_pt"]),
-                )
+        key = self._cache_key(latex, kind, effective_size, self.preview_renderer)
+        cached = self._load_cache(key, output_path)
+        if cached is not None:
+            return cached
 
         fragment = _microtex_fragment(latex, kind)
         depth_pt, _baseline_pt, baseline_source = self._metrics(fragment, kind, effective_size)
@@ -174,25 +222,25 @@ class MicroTexRenderer:
                     "Check the MicroTeX executable and that its resource directory is available.\n"
                     + result.stdout[-6000:]
                 )
-            width_pt, height_pt = self.converter.convert(svg_path, output_path)
-
-        result_obj = PreviewResult(output_path, width_pt, height_pt, depth_pt, effective_size, baseline_source)
-        if self.cache_dir is not None:
-            cached_emf = self.cache_dir / f"{key}.emf"
-            cached_json = self.cache_dir / f"{key}.json"
-            shutil.copy2(output_path, cached_emf)
-            cached_json.write_text(
-                json.dumps(
-                    {
-                        "width_pt": width_pt,
-                        "height_pt": height_pt,
-                        "depth_pt": depth_pt,
-                        "font_size_pt": effective_size,
-                        "baseline_source": baseline_source,
-                    },
-                    ensure_ascii=False,
-                    indent=2,
-                ),
-                encoding="utf-8",
+            fallback_key = self._cache_key(latex, kind, effective_size, "inkscape")
+            emf_result = self.converter.convert(
+                svg_path,
+                output_path,
+                fallback_cache=self._cache_paths(fallback_key),
             )
+
+        result_obj = PreviewResult(
+            output_path,
+            emf_result.width_pt,
+            emf_result.height_pt,
+            depth_pt,
+            effective_size,
+            baseline_source,
+            "microtex",
+            emf_result.renderer,
+            emf_result.fallback,
+            emf_result.fallback_reason,
+        )
+        actual_key = self._cache_key(latex, kind, effective_size, emf_result.renderer)
+        self._store_cache(actual_key, result_obj)
         return result_obj

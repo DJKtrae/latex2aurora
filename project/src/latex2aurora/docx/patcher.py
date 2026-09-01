@@ -206,6 +206,10 @@ class DocxAuroraPatcher:
                         baseline_source=preview.baseline_source,
                         ole_part=ole_part,
                         preview_part=image_part,
+                        formula_engine=preview.formula_engine,
+                        preview_renderer=preview.preview_renderer,
+                        preview_fallback=preview.preview_fallback,
+                        preview_fallback_reason=preview.preview_fallback_reason,
                     )
                 )
 
