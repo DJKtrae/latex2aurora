@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latex2aurora"
+version = "0.2.0"
+description = "Pandoc-first TeX/Markdown to DOCX converter with direct Aurora OLE formulas"
+requires-python = ">=3.11"
+dependencies = ["lxml>=5.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+latex2aurora = "latex2aurora.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.package-data]
+latex2aurora = ["assets/*.bin"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

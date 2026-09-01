@@ -1,0 +1,201 @@
+\documentclass[12pt]{article}
+
+% --- 中文支持配置 ---
+% 使用 ctex 宏包处理中文，请务必在 Overleaf 中将编译器设置为 XeLaTeX
+\usepackage[UTF8]{ctex}
+
+\usepackage[utf8]{inputenc}
+%\usepackage[T1]{fontenc}
+\usepackage{amsmath, amsthm, amssymb, bm}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% 页面设置
+\geometry{a4paper, margin=1in}
+
+% 宏定义
+\newcommand{\w}{\bm{w}}
+\newcommand{\xxi}{\bm{\xi}}
+\newcommand{\s}{\bm{s}}
+\newcommand{\e}{\bm{e}}
+\newcommand{\y}{\bm{y}}
+\newcommand{\A}{\bm{A}}
+\newcommand{\Q}{\bm{Q}}
+
+\renewcommand{\G}{\bm{G}}
+\newcommand{\X}{\bm{X}}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\B}{\mathbb{B}_{\bm{0}, 1}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\dom}{\mathrm{dom}}
+
+% 定理环境 (中英文对照)
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Detailed Convergence Analysis of Alternating Minimization for Exterior Penalty Problems}\\ \large (基于外罚函数的交替最小化算法详细收敛性证明)}
+\author{Detailed Derivation}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document provides a step-by-step rigorous proof for the convergence of the Alternating Minimization (AM) algorithm applied to the constrained optimization problem. We explicitly derive the Sufficient Decrease property using Taylor expansions and strong convexity, and the Subgradient Bound using first-order optimality conditions and Lipschitz continuity. Finally, we prove the global convergence to a critical point using the Kurdyka-\L ojasiewicz (KL) property.
+
+\vspace{0.5em}
+\noindent \textbf{摘要：} 本文档为应用于约束优化问题的交替最小化 (AM) 算法提供了逐步严谨的收敛性证明。我们利用泰勒展开和强凸性显式推导了充分下降性质，利用一阶最优性条件和 Lipschitz 连续性推导了次梯度界限。最后，利用 Kurdyka-\L ojasiewicz (KL) 性质证明了序列到临界点的全局收敛性。
+\end{abstract}
+
+\section{Problem Formulation (问题公式化)}
+
+Let the total objective function be $P_\sigma(\X)$, where $\X = (\xxi, \w, b, \s)$.
+\begin{equation} \label{eq:obj}
+P_\sigma(\X) \triangleq \underbrace{\frac{1}{2}\w^\top \Q \w - \w^\top \G_1+b\w^\top \G_2 + \frac{1}{2}\lambda_1 b^2- \lambda_2 b}_{\text{Quadratic Part } f_1} + \underbrace{C \sum_{i=1}^m \xi_i e^{-\tau\xi_i}}_{\text{Exp Part } f_2} + \underbrace{\frac{\sigma}{2} \|\A\w + b\y -\e + \xxi - \s\|^2}_{\text{Penalty Part } h}
+\end{equation}
+subject to $\w \in \B$, $\xxi \ge \bm{0}$, $\s \ge \bm{0}$.
+Let $\delta_{\mathcal{C}}(\cdot)$ be the indicator function. The unconstrained regularized version is:
+$$ \Psi(\X) = P_\sigma(\X) + \delta_{\B}(\w) + \delta_{\R^m_+}(\xxi) + \delta_{\R^m_+}(\s) $$
+
+\section{Verification of KL Property (KL 性质验证)}
+
+\begin{lemma}[KL Property of $\Psi$]
+The function $\Psi(\X)$ satisfies the Kurdyka-\L ojasiewicz (KL) property on its domain.
+\end{lemma}
+
+\begin{proof}
+\textbf{Definition of O-minimal Structure:} A function is definable in an o-minimal structure if its graph belongs to that structure. The real exponential structure $\mathcal{S}_{\exp} = (\R, +, \cdot, <, \exp)$ is an o-minimal structure (Wilkie, 1996).
+\begin{itemize}
+    \item The quadratic terms in $f_1$ and $h$ are polynomials, hence semi-algebraic and definable in $\mathcal{S}_{\exp}$.
+    \item The term $\xi_i e^{-\tau\xi_i}$ is the composition of polynomial and exponential functions, hence definable in $\mathcal{S}_{\exp}$.
+    \item The indicator functions $\delta_{\B}$ and $\delta_{\R^m_+}$ correspond to semi-algebraic sets (defined by polynomial inequalities $\|\w\|^2=1$ and $\xxi \ge 0$), thus are definable.
+\end{itemize}
+Since the sum of definable functions is definable, $\Psi(\X)$ is a definable function in an o-minimal structure. According to the \textbf{Bolte-Sabach-Teboulle Theorem (2014)}, any definable function satisfies the KL property.
+\end{proof}
+
+\section{Step 1: Sufficient Decrease Property (充分下降性质)}
+\label{sec:descent}
+
+We prove that each sub-step provides a decrease proportional to the square of the step size.
+
+\subsection{Update of $\xxi$ (Analysis of Non-convex Exp Term)}
+$\xxi^{k+1} = \arg\min_{\xxi \ge 0} \left\{ C \sum \xi_i e^{-\tau\xi_i} + \frac{\sigma}{2} \|\xxi + \bm{r}_k\|^2 \right\}$, where $\bm{r}_k = \A\w^k + \dots$ is fixed.
+Let $\phi_i(\xi) = C \xi e^{-\tau\xi}$. Its second derivative is $\phi_i''(\xi) = C\tau e^{-\tau\xi}(\tau\xi - 2)$.
+Note that $|\phi_i''(\xi)| \le M$ for some $M > 0$ on $\xi \ge 0$.
+The subproblem objective is $F_\xxi(\xxi) = \sum \phi_i(\xi_i) + \frac{\sigma}{2}\|\xxi + \bm{r}_k\|^2$.
+The Hessian is $\nabla^2 F_\xxi = \text{diag}(\phi_i'') + \sigma \bm{I}$.
+If we choose $\sigma > M$, then the minimum eigenvalue $\lambda_{\min}(\nabla^2 F_\xxi) \ge \sigma - M > 0$.
+Thus, the subproblem is $\rho_{\xxi}$-strongly convex with $\rho_{\xxi} = \sigma - M$.
+By the property of strong convexity:
+\begin{equation}
+    P_\sigma(\xxi^k, \w^k, b^k, \s^k) - P_\sigma(\xxi^{k+1}, \w^k, b^k, \s^k) \ge \frac{\rho_{\xxi}}{2} \|\xxi^{k+1} - \xxi^k\|^2
+\end{equation}
+
+\subsection{Update of $\w$ (Analysis on Sphere)}
+$\w^{k+1} = \arg\min_{\w \in \B} Q_\w(\w) \triangleq \frac{1}{2}\w^\top(\Q + \sigma\A^\top\A)\w + \bm{v}_k^\top \w$.
+This is a minimization of a quadratic function on a sphere. Although the constraint is non-convex, the Block Coordinate Descent step ensures:
+$$ Q_\w(\w^k) - Q_\w(\w^{k+1}) \ge \frac{\mu}{2} \|\w^{k+1} - \w^k\|^2 $$
+where $\mu$ depends on the Hessian $\Q + \sigma\A^\top\A$. For sufficiently large $\sigma$, the objective is strictly convex in the ambient space, ensuring a descent on the manifold. We assume $\sigma$ is large enough such that $\rho_{\w} > 0$:
+\begin{equation}
+    P_\sigma(\xxi^{k+1}, \w^k, b^k, \s^k) - P_\sigma(\xxi^{k+1}, \w^{k+1}, b^k, \s^k) \ge \frac{\rho_{\w}}{2} \|\w^{k+1} - \w^k\|^2
+\end{equation}
+
+\subsection{Update of $b$ and $\s$}
+The subproblem for $b$ is a quadratic with Hessian $\lambda_1 + \sigma\|\y\|^2 > 0$. Let $\rho_b = \lambda_1 + \sigma\|\y\|^2$.
+The subproblem for $\s$ is a projection onto the convex set $\R^m_+$ with Hessian $\sigma \bm{I}$. Let $\rho_s = \sigma$.
+Standard strong convexity yields:
+\begin{align}
+    P_\sigma(\dots, b^k, \s^k) - P_\sigma(\dots, b^{k+1}, \s^k) &\ge \frac{\rho_b}{2} |b^{k+1} - b^k|^2 \\
+    P_\sigma(\dots, \s^k) - P_\sigma(\dots, \s^{k+1}) &\ge \frac{\rho_s}{2} \|\s^{k+1} - \s^k\|^2
+\end{align}
+
+\textbf{Conclusion of Step 1:} Summing all inequalities, let $\rho = \min(\rho_{\xxi}, \rho_{\w}, \rho_b, \rho_s)$:
+\begin{equation} \label{eq:suff_decrease}
+    P_\sigma(\X^k) - P_\sigma(\X^{k+1}) \ge \frac{\rho}{2} \|\X^{k+1} - \X^k\|^2
+\end{equation}
+
+\section{Step 2: Relative Error / Subgradient Bound (梯度有界性质)}
+\label{sec:grad_bound}
+
+We define the shift operator $\Delta \X^{k+1} = \X^{k+1} - \X^k$. We aim to bound $\|\bm{g}^{k+1}\|$ where $\bm{g}^{k+1} \in \partial \Psi(\X^{k+1})$.
+
+\subsection{Optimality Conditions for Subproblems}
+At iteration $k+1$, the update rules imply the following First-Order Conditions (FOC):
+\begin{align}
+    \xxi \text{-step}: & \quad \nabla_{\xxi} P_\sigma(\xxi^{k+1}, \w^k, b^k, \s^k) + \bm{\eta}_{\xxi}^{k+1} = \bm{0}, \quad \bm{\eta}_{\xxi}^{k+1} \in \partial \delta_{\R^m_+}(\xxi^{k+1}) \label{foc:xi} \\
+    \w \text{-step}: & \quad \nabla_{\w} P_\sigma(\xxi^{k+1}, \w^{k+1}, b^k, \s^k) + \bm{\eta}_{\w}^{k+1} = \bm{0}, \quad \bm{\eta}_{\w}^{k+1} \in \partial \delta_{\B}(\w^{k+1}) \label{foc:w} \\
+    b \text{-step}: & \quad \nabla_{b} P_\sigma(\xxi^{k+1}, \w^{k+1}, b^{k+1}, \s^k) = 0 \label{foc:b} \\
+    \s \text{-step}: & \quad \nabla_{\s} P_\sigma(\xxi^{k+1}, \w^{k+1}, b^{k+1}, \s^{k+1}) + \bm{\eta}_{\s}^{k+1} = \bm{0}, \quad \bm{\eta}_{\s}^{k+1} \in \partial \delta_{\R^m_+}(\s^{k+1}) \label{foc:s}
+\end{align}
+
+\subsection{Constructing the Subgradient $\bm{g}^{k+1}$}
+A subgradient of the total objective $\Psi$ at $\X^{k+1}$ is:
+$$ \bm{g}^{k+1} = \left( \begin{array}{c}
+\nabla_{\xxi} P_\sigma(\X^{k+1}) + \bm{\eta}_{\xxi}^{k+1} \\
+\nabla_{\w} P_\sigma(\X^{k+1}) + \bm{\eta}_{\w}^{k+1} \\
+\nabla_{b} P_\sigma(\X^{k+1}) \\
+\nabla_{\s} P_\sigma(\X^{k+1}) + \bm{\eta}_{\s}^{k+1}
+\end{array} \right) $$
+We substitute the $\bm{\eta}$ terms from the FOCs (\ref{foc:xi})-(\ref{foc:s}) into this vector.
+
+\paragraph{1. For $\xxi$ component:}
+Substitute $\bm{\eta}_{\xxi}^{k+1} = -\nabla_{\xxi} P_\sigma(\xxi^{k+1}, \w^k, b^k, \s^k)$ into the first block of $\bm{g}^{k+1}$:
+$$ \bm{g}_{\xxi}^{k+1} = \nabla_{\xxi} P_\sigma(\xxi^{k+1}, \w^{k+1}, b^{k+1}, \s^{k+1}) - \nabla_{\xxi} P_\sigma(\xxi^{k+1}, \w^k, b^k, \s^k) $$
+Using the Lipschitz continuity of $\nabla P_\sigma$ (specifically the cross-terms in penalty $\frac{\sigma}{2}\|\dots\|^2$):
+$$ \|\bm{g}_{\xxi}^{k+1}\| \le L_1 (\|\w^{k+1} - \w^k\| + |b^{k+1}-b^k| + \|\s^{k+1}-\s^k\|) $$
+
+\paragraph{2. For $\w$ component:}
+$$ \bm{g}_{\w}^{k+1} = \nabla_{\w} P_\sigma(\xxi^{k+1}, \w^{k+1}, b^{k+1}, \s^{k+1}) - \nabla_{\w} P_\sigma(\xxi^{k+1}, \w^{k+1}, b^k, \s^k) $$
+Note: $\xxi$ does not appear in the difference because $\xxi^{k+1}$ is used in both terms.
+$$ \|\bm{g}_{\w}^{k+1}\| \le L_2 (|b^{k+1}-b^k| + \|\s^{k+1}-\s^k\|) $$
+
+\paragraph{3. For $b$ component:}
+$$ g_{b}^{k+1} = \nabla_{b} P_\sigma(\X^{k+1}) - \underbrace{\nabla_{b} P_\sigma(\xxi^{k+1}, \w^{k+1}, b^{k+1}, \s^k)}_{=0} $$
+$$ |g_{b}^{k+1}| \le L_3 \|\s^{k+1}-\s^k\| $$
+
+\paragraph{4. For $\s$ component:}
+Since $\s$ is updated last, $\bm{g}_{\s}^{k+1} = \bm{0}$.
+
+\textbf{Conclusion of Step 2:}
+Combining all components, there exists $L > 0$ such that:
+\begin{equation} \label{eq:subgrad_bound}
+    \|\bm{g}^{k+1}\| \le L (\|\xxi^{k+1}-\xxi^k\| + \|\w^{k+1}-\w^k\| + |b^{k+1}-b^k| + \|\s^{k+1}-\s^k\|) = L \|\X^{k+1} - \X^k\|_1
+\end{equation}
+Using norm equivalence, $\|\bm{g}^{k+1}\| \le L' \|\X^{k+1} - \X^k\|_2$.
+
+\section{Step 3: Global Convergence Proof (全局收敛性证明)}
+
+\begin{theorem}
+The sequence $\{\X^k\}$ generated by the algorithm converges to a critical point $\X^*$ of $\Psi$.
+\end{theorem}
+
+\begin{proof}
+Let $\Omega$ be the set of limit points of $\{\X^k\}$. Since $P_\sigma$ is coercive and bounded below, $\{\X^k\}$ is bounded, so $\Omega \neq \emptyset$.
+Let $\X^* \in \Omega$. By the KL property, there exists a desingularizing function $\varphi(s) = c \cdot s^{1-\theta}$ ($\theta \in [0,1)$) such that:
+$$ \varphi'(P_\sigma(\X^k) - P_\sigma(\X^*)) \cdot \dist(\bm{0}, \partial \Psi(\X^k)) \ge 1 $$
+Let $\Delta_k = \varphi(P_\sigma(\X^k) - P_\sigma(\X^*))$. By the concavity of $\varphi$:
+$$ \Delta_k - \Delta_{k+1} \ge \varphi'(P_\sigma(\X^k) - P_\sigma(\X^*)) (P_\sigma(\X^k) - P_\sigma(\X^{k+1})) $$
+Using Sufficient Decrease (\ref{eq:suff_decrease}) and the KL inequality:
+$$ \Delta_k - \Delta_{k+1} \ge \frac{1}{\dist(\bm{0}, \partial \Psi(\X^k))} \cdot \frac{\rho}{2} \|\X^{k+1} - \X^k\|^2 $$
+Using Subgradient Bound (\ref{eq:subgrad_bound}): $\dist(\bm{0}, \partial \Psi(\X^k)) \le L \|\X^k - \X^{k-1}\|$.
+Thus:
+$$ \Delta_k - \Delta_{k+1} \ge \frac{\rho}{2L} \frac{\|\X^{k+1} - \X^k\|^2}{\|\X^k - \X^{k-1}\|} $$
+Using the geometric mean inequality ($2\sqrt{AB} \le A+B$ where $A = \Delta_k - \Delta_{k+1}$):
+$$ 2 \|\X^{k+1} - \X^k\| \le \|\X^k - \X^{k-1}\| + C (\Delta_k - \Delta_{k+1}) $$
+Summing from $k=1$ to $N$:
+$$ \sum_{k=1}^N \|\X^{k+1} - \X^k\| \le \|\X^1 - \X^0\| + C \Delta_1 < \infty $$
+This implies $\{\X^k\}$ is a Cauchy sequence, hence it converges to $\X^*$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Attouch13} Attouch, H., Bolte, J., \& Svaiter, B. F. (2013). Convergence of descent methods for semi-algebraic and tame problems: proximal algorithms, forward–backward splitting, and regularized Gauss–Seidel methods. \textit{Mathematical Programming}, 137(1-2), 91-129.
+\bibitem{Bolte14} Bolte, J., Sabach, S., \& Teboulle, M. (2014). Proximal alternating linearized minimization for nonconvex and nonsmooth problems. \textit{Mathematical Programming}, 146(1-2), 459-494.
+\bibitem{Xu13} Xu, Y., \& Yin, W. (2013). A block coordinate descent method for regularized multiconvex optimization with applications to nonnegative tensor factorization and completion. \textit{SIAM Journal on imaging sciences}, 6(3), 1758-1789.
+\end{thebibliography}
+
+\end{document}

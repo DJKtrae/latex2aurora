@@ -1,0 +1,2013 @@
+This is pdfTeX, Version 3.1415926-2.3-1.40.12 (MiKTeX 2.9) (preloaded format=pdflatex 2025.3.7)  22 JAN 2026 16:26
+entering extended mode
+**C:/Users/DJK/Desktop/MyPaperWork/EJORM2/EJOR-Supply.tex
+(C:/Users/DJK/Desktop/MyPaperWork/EJORM2/EJOR-Supply.tex
+LaTeX2e <2011/06/27>
+Babel <v3.8m> and hyphenation patterns for loaded.
+(C:\Users\DJK\Desktop\MyPaperWork\EJORM2\elsarticle.cls
+Document Class: elsarticle 2020/11/20, 3.3: Elsevier Ltd
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\expl3.sty
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3names.sty
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3bootstrap.sty
+Package: l3bootstrap 2011/12/29 v3110 L3 Experimental bootstrap code
+)
+Package: l3names 2011/12/30 v3113 L3 Experimental namespace for primitives
+)
+(D:\CTEX\MiKTeX\tex\latex\misc\etex.sty
+Package: etex 1998/03/26 v2.0 eTeX basic definition package (PEB)
+\et@xins=\count79
+)
+Package: expl3 2012/02/26 v3471 L3 Experimental code bundle wrapper
+
+(D:\CTEX\MiKTeX\tex\latex\graphics\color.sty
+Package: color 2005/11/14 v1.0j Standard LaTeX Color (DPC)
+
+(D:\CTEX\MiKTeX\tex\latex\00miktex\color.cfg
+File: color.cfg 2007/01/18 v1.5 color configuration of teTeX/TeXLive
+)
+Package color Info: Driver file: pdftex.def on input line 130.
+
+(D:\CTEX\MiKTeX\tex\latex\pdftex-def\pdftex.def
+File: pdftex.def 2011/05/27 v0.06d Graphics/color for pdfTeX
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\infwarerr.sty
+Package: infwarerr 2010/04/08 v1.3 Providing info/warning/message (HO)
+)
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\ltxcmds.sty
+Package: ltxcmds 2011/04/18 v1.20 LaTeX kernel commands for general use (HO)
+)
+\Gread@gobject=\count80
+))
+(D:\CTEX\MiKTeX\tex\latex\graphics\graphics.sty
+Package: graphics 2009/02/05 v1.0o Standard LaTeX Graphics (DPC,SPQR)
+
+(D:\CTEX\MiKTeX\tex\latex\graphics\trig.sty
+Package: trig 1999/03/16 v1.09 sin cos tan (DPC)
+)
+(D:\CTEX\MiKTeX\tex\latex\00miktex\graphics.cfg
+File: graphics.cfg 2007/01/18 v1.5 graphics configuration of teTeX/TeXLive
+)
+Package graphics Info: Driver file: pdftex.def on input line 91.
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3basics.sty
+Package: l3basics 2012/02/26 v3460 L3 Experimental basic definitions
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3expan.sty
+Package: l3expan 2012/02/26 v3460 L3 Experimental argument expansion
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3tl.sty
+Package: l3tl 2012/02/26 v3460 L3 Experimental token lists
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3seq.sty
+Package: l3seq 2012/01/09 v3158 L3 Experimental sequences and stacks
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3int.sty
+Package: l3int 2012/02/26 v3460 L3 Experimental integers
+\c_max_int=\count81
+\l_tmpa_int=\count82
+\l_tmpb_int=\count83
+\l_tmpc_int=\count84
+\g_tmpa_int=\count85
+\g_tmpb_int=\count86
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3quark.sty
+Package: l3quark 2012/02/12 v3384 L3 Experimental quarks
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3prg.sty
+Package: l3prg 2012/02/26 v3464 L3 Experimental control structures
+\g_prg_map_int=\count87
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3clist.sty
+Package: l3clist 2012/02/26 v3460 L3 Experimental comma separated lists
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3token.sty
+Package: l3token 2012/02/26 v3460 L3 Experimental token manipulation
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3prop.sty
+Package: l3prop 2012/02/26 v3460 L3 Experimental property lists
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3msg.sty
+Package: l3msg 2012/02/26 v3470 L3 Experimental messages
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3file.sty
+Package: l3file 2012/02/26 v3464 L3 Experimental file and I/O operations
+\l_iow_stream_int=\count88
+\l_iow_line_length_int=\count89
+\l_iow_target_length_int=\count90
+\l_iow_current_line_int=\count91
+\l_iow_current_word_int=\count92
+\l_iow_current_indentation_int=\count93
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3skip.sty
+Package: l3skip 2012/02/26 v3460 L3 Experimental dimensions and skips
+\l_tmpa_dim=\dimen102
+\l_tmpb_dim=\dimen103
+\l_tmpc_dim=\dimen104
+\g_tmpa_dim=\dimen105
+\g_tmpb_dim=\dimen106
+\l_tmpa_skip=\skip41
+\l_tmpb_skip=\skip42
+\l_tmpc_skip=\skip43
+\g_tmpa_skip=\skip44
+\g_tmpb_skip=\skip45
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3keys.sty
+Package: l3keys 2011/12/22 v3086 L3 Experimental key-value interfaces
+\g_keyval_level_int=\count94
+\l_keys_choice_int=\count95
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3fp.sty
+Package: l3fp 2012/02/06 v3315 L3 Experimental floating-point operations
+\c_one_million=\count96
+\c_one_hundred_million=\count97
+\c_five_hundred_million=\count98
+\c_one_thousand_million=\count99
+\c_fp_pi_by_four_decimal_int=\count100
+\c_fp_pi_by_four_extended_int=\count101
+\c_fp_pi_decimal_int=\count102
+\c_fp_pi_extended_int=\count103
+\c_fp_two_pi_decimal_int=\count104
+\c_fp_two_pi_extended_int=\count105
+\l_fp_count_int=\count106
+\l_fp_div_offset_int=\count107
+\l_fp_exp_integer_int=\count108
+\l_fp_exp_decimal_int=\count109
+\l_fp_exp_extended_int=\count110
+\l_fp_exp_exponent_int=\count111
+\l_fp_input_a_sign_int=\count112
+\l_fp_input_a_integer_int=\count113
+\l_fp_input_a_decimal_int=\count114
+\l_fp_input_a_exponent_int=\count115
+\l_fp_input_b_sign_int=\count116
+\l_fp_input_b_integer_int=\count117
+\l_fp_input_b_decimal_int=\count118
+\l_fp_input_b_exponent_int=\count119
+\l_fp_input_a_extended_int=\count120
+\l_fp_input_b_extended_int=\count121
+\l_fp_mul_a_i_int=\count122
+\l_fp_mul_a_ii_int=\count123
+\l_fp_mul_a_iii_int=\count124
+\l_fp_mul_a_iv_int=\count125
+\l_fp_mul_a_v_int=\count126
+\l_fp_mul_a_vi_int=\count127
+\l_fp_mul_b_i_int=\count128
+\l_fp_mul_b_ii_int=\count129
+\l_fp_mul_b_iii_int=\count130
+\l_fp_mul_b_iv_int=\count131
+\l_fp_mul_b_v_int=\count132
+\l_fp_mul_b_vi_int=\count133
+\l_fp_mul_output_int=\count134
+\l_fp_output_sign_int=\count135
+\l_fp_output_integer_int=\count136
+\l_fp_output_decimal_int=\count137
+\l_fp_output_exponent_int=\count138
+\l_fp_output_extended_int=\count139
+\l_fp_round_position_int=\count140
+\l_fp_round_target_int=\count141
+\l_fp_split_sign_int=\count142
+\l_fp_internal_int=\count143
+\l_fp_trig_octant_int=\count144
+\l_fp_trig_sign_int=\count145
+\l_fp_trig_decimal_int=\count146
+\l_fp_trig_extended_int=\count147
+\l_fp_internal_dim=\dimen107
+\l_fp_internal_skip=\skip46
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3box.sty
+Package: l3box 2012/02/18 v3432 L3 Experimental boxes
+\l_tmpb_box=\box26
+\l_box_top_dim=\dimen108
+\l_box_bottom_dim=\dimen109
+\l_box_left_dim=\dimen110
+\l_box_right_dim=\dimen111
+\l_box_top_new_dim=\dimen112
+\l_box_bottom_new_dim=\dimen113
+\l_box_left_new_dim=\dimen114
+\l_box_right_new_dim=\dimen115
+\l_box_internal_box=\box27
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3coffins.sty
+Package: l3coffins 2012/02/26 v3460 L3 Experimental coffin code layer
+\l_coffin_internal_box=\box28
+\l_coffin_internal_dim=\dimen116
+\l_coffin_offset_x_dim=\dimen117
+\l_coffin_offset_y_dim=\dimen118
+\l_coffin_x_dim=\dimen119
+\l_coffin_y_dim=\dimen120
+\l_coffin_x_prime_dim=\dimen121
+\l_coffin_y_prime_dim=\dimen122
+\l_coffin_Depth_dim=\dimen123
+\l_coffin_Height_dim=\dimen124
+\l_coffin_TotalHeight_dim=\dimen125
+\l_coffin_Width_dim=\dimen126
+\c_empty_coffin=\box29
+\l_coffin_aligned_coffin=\box30
+\l_coffin_aligned_internal_coffin=\box31
+\l_coffin_bounding_shift_dim=\dimen127
+\l_coffin_left_corner_dim=\dimen128
+\l_coffin_right_corner_dim=\dimen129
+\l_coffin_bottom_corner_dim=\dimen130
+\l_coffin_top_corner_dim=\dimen131
+\l_coffin_scaled_total_height_dim=\dimen132
+\l_coffin_scaled_width_dim=\dimen133
+\l_coffin_display_coffin=\box32
+\l_coffin_display_coord_coffin=\box33
+\l_coffin_display_pole_coffin=\box34
+\l_coffin_display_offset_dim=\dimen134
+\l_coffin_display_x_dim=\dimen135
+\l_coffin_display_y_dim=\dimen136
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3color.sty
+Package: l3color 2011/09/07 v2776 L3 Experimental colour support
+)
+(D:\CTEX\MiKTeX\tex\latex\l3kernel\l3luatex.sty
+Package: l3luatex 2012/02/09 v3355 L3 Experimental LuaTeX-specific functions
+\g_cctab_allocate_int=\count148
+\g_cctab_stack_int=\count149
+))
+(D:\CTEX\MiKTeX\tex\latex\l3packages\xparse\xparse.sty
+Package: xparse 2012/02/26 v3471 L3 Experimental document command parser
+\l_xparse_current_arg_int=\count150
+\l_xparse_m_args_int=\count151
+\l_xparse_mandatory_args_int=\count152
+\l_xparse_processor_int=\count153
+\l_xparse_v_nesting_int=\count154
+)
+(D:\CTEX\MiKTeX\tex\latex\etoolbox\etoolbox.sty
+Package: etoolbox 2011/01/03 v2.1 e-TeX tools for LaTeX
+\etb@tempcnta=\count155
+)
+\@bls=\dimen137
+
+(D:\CTEX\MiKTeX\tex\latex\base\article.cls
+Document Class: article 2007/10/19 v1.4h Standard LaTeX document class
+(D:\CTEX\MiKTeX\tex\latex\base\size10.clo
+File: size10.clo 2007/10/19 v1.4h Standard LaTeX file (size option)
+)
+\c@part=\count156
+\c@section=\count157
+\c@subsection=\count158
+\c@subsubsection=\count159
+\c@paragraph=\count160
+\c@subparagraph=\count161
+\c@figure=\count162
+\c@table=\count163
+\abovecaptionskip=\skip47
+\belowcaptionskip=\skip48
+\bibindent=\dimen138
+)
+(D:\CTEX\MiKTeX\tex\latex\graphics\graphicx.sty
+Package: graphicx 1999/02/16 v1.0f Enhanced LaTeX Graphics (DPC,SPQR)
+
+(D:\CTEX\MiKTeX\tex\latex\graphics\keyval.sty
+Package: keyval 1999/03/16 v1.13 key=value parser (DPC)
+\KV@toks@=\toks14
+)
+\Gin@req@height=\dimen139
+\Gin@req@width=\dimen140
+)
+\c@tnote=\count164
+\c@fnote=\count165
+\c@cnote=\count166
+\c@ead=\count167
+\c@author=\count168
+\@eadauthor=\toks15
+\c@affn=\count169
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_organization with arg. spec. 'O{,}m' on line
+. 332.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_postal_code with arg. spec. 'O{,}m' on line
+. 337.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_aff_city with arg. spec. 'O{,}m' on line 342.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_address_line with arg. spec. 'O{,}m' on line
+. 347.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_state with arg. spec. 'O{,}m' on line 352.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_country with arg. spec. 'O{}m' on line 357.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_stm_organization with arg. spec. 'O{,}m' on
+. line 362.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_stm_postal_code with arg. spec. 'O{,}m' on
+. line 366.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_stm_aff_city with arg. spec. 'O{,}m' on line
+. 370.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_stm_aff_address_line with arg. spec. 'O{,}m'
+. on line 374.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_stm_state with arg. spec. 'O{,}m' on line 378.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \ca_stm_country with arg. spec. 'O{}m' on line
+. 382.
+.................................................
+.................................................
+. LaTeX info: "xparse/define-command"
+. 
+. Defining document command \affiliation with arg. spec. 'om' on line 460.
+.................................................
+\absbox=\box35
+\elsarticlehighlightsbox=\box36
+\elsarticlegrabsbox=\box37
+\keybox=\box38
+\Columnwidth=\dimen141
+\space@left=\dimen142
+\els@boxa=\box39
+\els@boxb=\box40
+\leftMargin=\dimen143
+\@enLab=\toks16
+\@sep=\skip49
+\@@sep=\skip50
+
+(C:\Users\DJK\Desktop\MyPaperWork\EJORM2\EJOR-Supply.spl)
+(D:\CTEX\MiKTeX\tex\latex\natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip51
+\bibsep=\skip52
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count170
+)
+\splwrite=\write3
+
+(D:\CTEX\MiKTeX\tex\latex\geometry\geometry.sty
+Package: geometry 2010/09/12 v5.6 Page Geometry
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\ifpdf.sty
+Package: ifpdf 2011/01/30 v2.3 Provides the ifpdf switch (HO)
+Package ifpdf Info: pdfTeX in PDF mode is detected.
+)
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\ifvtex.sty
+Package: ifvtex 2010/03/01 v1.5 Switches for detecting VTeX and its modes (HO)
+Package ifvtex Info: VTeX not detected.
+)
+(D:\CTEX\MiKTeX\tex\generic\ifxetex\ifxetex.sty
+Package: ifxetex 2010/09/12 v0.6 Provides ifxetex conditional
+)
+\Gm@cnth=\count171
+\Gm@cntv=\count172
+\c@Gm@tempcnt=\count173
+\Gm@bindingoffset=\dimen144
+\Gm@wd@mp=\dimen145
+\Gm@odd@mp=\dimen146
+\Gm@even@mp=\dimen147
+\Gm@layoutwidth=\dimen148
+\Gm@layoutheight=\dimen149
+\Gm@layouthoffset=\dimen150
+\Gm@layoutvoffset=\dimen151
+\Gm@dimlist=\toks17
+
+(D:\CTEX\MiKTeX\tex\latex\geometry\geometry.cfg))
+\appnamewidth=\dimen152
+)
+(D:\CTEX\MiKTeX\tex\latex\txfonts\txfonts.sty
+Package: txfonts 2008/01/22 v3.2.1
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 21.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/txr/m/n on input line 21.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/txr/m/n on input line 21.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/txr/m/n --> OT1/txr/bx/n on input line 22.
+\symitalic=\mathgroup4
+LaTeX Font Info:    Overwriting symbol font `italic' in version `bold'
+(Font)                  OT1/txr/m/it --> OT1/txr/bx/it on input line 26.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/txr/bx/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/txr/bx/n on input line 29.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 30.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/txr/m/it on input line 30.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/txr/m/it on input line 30.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/txr/m/it --> OT1/txr/bx/it on input line 31.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 40.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/txss/m/n on input line 40.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/txss/m/n on input line 40.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/txss/m/n --> OT1/txss/b/n on input line 41.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 50.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/txtt/m/n on input line 50.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/txtt/m/n on input line 50.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/txtt/m/n --> OT1/txtt/b/n on input line 51.
+LaTeX Font Info:    Redeclaring symbol font `letters' on input line 58.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/txmi/m/it on input line 58.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/txmi/m/it on input line 58.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/txmi/m/it --> OML/txmi/bx/it on input line 59.
+\symlettersA=\mathgroup5
+LaTeX Font Info:    Overwriting symbol font `lettersA' in version `bold'
+(Font)                  U/txmia/m/it --> U/txmia/bx/it on input line 67.
+LaTeX Font Info:    Redeclaring symbol font `symbols' on input line 77.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/txsy/m/n on input line 77.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/txsy/m/n on input line 77.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/txsy/m/n --> OMS/txsy/bx/n on input line 78.
+\symAMSa=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `AMSa' in version `bold'
+(Font)                  U/txsya/m/n --> U/txsya/bx/n on input line 94.
+\symAMSb=\mathgroup7
+LaTeX Font Info:    Overwriting symbol font `AMSb' in version `bold'
+(Font)                  U/txsyb/m/n --> U/txsyb/bx/n on input line 103.
+\symsymbolsC=\mathgroup8
+LaTeX Font Info:    Overwriting symbol font `symbolsC' in version `bold'
+(Font)                  U/txsyc/m/n --> U/txsyc/bx/n on input line 113.
+LaTeX Font Info:    Redeclaring symbol font `largesymbols' on input line 120.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/txex/m/n on input line 120.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/txex/m/n on input line 120.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/txex/m/n --> OMX/txex/bx/n on input line 121.
+\symlargesymbolsA=\mathgroup9
+LaTeX Font Info:    Overwriting symbol font `largesymbolsA' in version `bold'
+(Font)                  U/txexa/m/n --> U/txexa/bx/n on input line 129.
+LaTeX Info: Redefining \not on input line 1043.
+)
+(D:\CTEX\MiKTeX\tex\latex\amsfonts\amssymb.sty
+Package: amssymb 2009/06/22 v3.00
+
+(D:\CTEX\MiKTeX\tex\latex\amsfonts\amsfonts.sty
+Package: amsfonts 2009/06/22 v3.00 Basic AMSFonts support
+\@emptytoks=\toks18
+LaTeX Font Info:    Redeclaring symbol font `AMSa' on input line 49.
+LaTeX Font Info:    Overwriting symbol font `AMSa' in version `normal'
+(Font)                  U/txsya/m/n --> U/msa/m/n on input line 49.
+LaTeX Font Info:    Overwriting symbol font `AMSa' in version `bold'
+(Font)                  U/txsya/bx/n --> U/msa/m/n on input line 49.
+LaTeX Font Info:    Redeclaring symbol font `AMSb' on input line 50.
+LaTeX Font Info:    Overwriting symbol font `AMSb' in version `normal'
+(Font)                  U/txsyb/m/n --> U/msb/m/n on input line 50.
+LaTeX Font Info:    Overwriting symbol font `AMSb' in version `bold'
+(Font)                  U/txsyb/bx/n --> U/msb/m/n on input line 50.
+LaTeX Font Info:    Redeclaring math delimiter \ulcorner on input line 64.
+LaTeX Font Info:    Redeclaring math delimiter \urcorner on input line 65.
+LaTeX Font Info:    Redeclaring math delimiter \llcorner on input line 66.
+LaTeX Font Info:    Redeclaring math delimiter \lrcorner on input line 67.
+LaTeX Font Info:    Redeclaring math alphabet \mathfrak on input line 95.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 96.
+LaTeX Font Info:    Redeclaring math symbol \square on input line 128.
+LaTeX Font Info:    Redeclaring math symbol \lozenge on input line 129.
+LaTeX Font Info:    Redeclaring math symbol \vartriangleright on input line 130
+.
+LaTeX Font Info:    Redeclaring math symbol \vartriangleleft on input line 131.
+
+LaTeX Font Info:    Redeclaring math symbol \trianglerighteq on input line 132.
+
+LaTeX Font Info:    Redeclaring math symbol \trianglelefteq on input line 133.
+LaTeX Font Info:    Redeclaring math symbol \rightsquigarrow on input line 134.
+
+)
+LaTeX Font Info:    Redeclaring math symbol \boxdot on input line 39.
+LaTeX Font Info:    Redeclaring math symbol \boxplus on input line 40.
+LaTeX Font Info:    Redeclaring math symbol \boxtimes on input line 41.
+LaTeX Font Info:    Redeclaring math symbol \blacksquare on input line 43.
+LaTeX Font Info:    Redeclaring math symbol \centerdot on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \blacklozenge on input line 46.
+LaTeX Font Info:    Redeclaring math symbol \circlearrowright on input line 47.
+
+LaTeX Font Info:    Redeclaring math symbol \circlearrowleft on input line 48.
+LaTeX Font Info:    Redeclaring math symbol \leftrightharpoons on input line 51
+.
+LaTeX Font Info:    Redeclaring math symbol \boxminus on input line 52.
+LaTeX Font Info:    Redeclaring math symbol \Vdash on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Vvdash on input line 54.
+LaTeX Font Info:    Redeclaring math symbol \vDash on input line 55.
+LaTeX Font Info:    Redeclaring math symbol \twoheadrightarrow on input line 56
+.
+LaTeX Font Info:    Redeclaring math symbol \twoheadleftarrow on input line 57.
+
+LaTeX Font Info:    Redeclaring math symbol \leftleftarrows on input line 58.
+LaTeX Font Info:    Redeclaring math symbol \rightrightarrows on input line 59.
+
+LaTeX Font Info:    Redeclaring math symbol \upuparrows on input line 60.
+LaTeX Font Info:    Redeclaring math symbol \downdownarrows on input line 61.
+LaTeX Font Info:    Redeclaring math symbol \upharpoonright on input line 62.
+LaTeX Font Info:    Redeclaring math symbol \downharpoonright on input line 64.
+
+LaTeX Font Info:    Redeclaring math symbol \upharpoonleft on input line 65.
+LaTeX Font Info:    Redeclaring math symbol \downharpoonleft on input line 66.
+LaTeX Font Info:    Redeclaring math symbol \rightarrowtail on input line 67.
+LaTeX Font Info:    Redeclaring math symbol \leftarrowtail on input line 68.
+LaTeX Font Info:    Redeclaring math symbol \leftrightarrows on input line 69.
+LaTeX Font Info:    Redeclaring math symbol \rightleftarrows on input line 70.
+LaTeX Font Info:    Redeclaring math symbol \Lsh on input line 71.
+LaTeX Font Info:    Redeclaring math symbol \Rsh on input line 72.
+LaTeX Font Info:    Redeclaring math symbol \leftrightsquigarrow on input line 
+74.
+LaTeX Font Info:    Redeclaring math symbol \looparrowleft on input line 75.
+LaTeX Font Info:    Redeclaring math symbol \looparrowright on input line 76.
+LaTeX Font Info:    Redeclaring math symbol \circeq on input line 77.
+LaTeX Font Info:    Redeclaring math symbol \succsim on input line 78.
+LaTeX Font Info:    Redeclaring math symbol \gtrsim on input line 79.
+LaTeX Font Info:    Redeclaring math symbol \gtrapprox on input line 80.
+LaTeX Font Info:    Redeclaring math symbol \multimap on input line 81.
+LaTeX Font Info:    Redeclaring math symbol \therefore on input line 82.
+LaTeX Font Info:    Redeclaring math symbol \because on input line 83.
+LaTeX Font Info:    Redeclaring math symbol \doteqdot on input line 84.
+LaTeX Font Info:    Redeclaring math symbol \triangleq on input line 86.
+LaTeX Font Info:    Redeclaring math symbol \precsim on input line 87.
+LaTeX Font Info:    Redeclaring math symbol \lesssim on input line 88.
+LaTeX Font Info:    Redeclaring math symbol \lessapprox on input line 89.
+LaTeX Font Info:    Redeclaring math symbol \eqslantless on input line 90.
+LaTeX Font Info:    Redeclaring math symbol \eqslantgtr on input line 91.
+LaTeX Font Info:    Redeclaring math symbol \curlyeqprec on input line 92.
+LaTeX Font Info:    Redeclaring math symbol \curlyeqsucc on input line 93.
+LaTeX Font Info:    Redeclaring math symbol \preccurlyeq on input line 94.
+LaTeX Font Info:    Redeclaring math symbol \leqq on input line 95.
+LaTeX Font Info:    Redeclaring math symbol \leqslant on input line 96.
+LaTeX Font Info:    Redeclaring math symbol \lessgtr on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \backprime on input line 98.
+LaTeX Font Info:    Redeclaring math symbol \risingdotseq on input line 99.
+LaTeX Font Info:    Redeclaring math symbol \fallingdotseq on input line 100.
+LaTeX Font Info:    Redeclaring math symbol \succcurlyeq on input line 101.
+LaTeX Font Info:    Redeclaring math symbol \geqq on input line 102.
+LaTeX Font Info:    Redeclaring math symbol \geqslant on input line 103.
+LaTeX Font Info:    Redeclaring math symbol \gtrless on input line 104.
+LaTeX Font Info:    Redeclaring math symbol \bigstar on input line 112.
+LaTeX Font Info:    Redeclaring math symbol \between on input line 113.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangledown on input line 11
+4.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangleright on input line 1
+15.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangleleft on input line 11
+6.
+LaTeX Font Info:    Redeclaring math symbol \vartriangle on input line 117.
+LaTeX Font Info:    Redeclaring math symbol \blacktriangle on input line 118.
+LaTeX Font Info:    Redeclaring math symbol \triangledown on input line 119.
+LaTeX Font Info:    Redeclaring math symbol \eqcirc on input line 120.
+LaTeX Font Info:    Redeclaring math symbol \lesseqgtr on input line 121.
+LaTeX Font Info:    Redeclaring math symbol \gtreqless on input line 122.
+LaTeX Font Info:    Redeclaring math symbol \lesseqqgtr on input line 123.
+LaTeX Font Info:    Redeclaring math symbol \gtreqqless on input line 124.
+LaTeX Font Info:    Redeclaring math symbol \Rrightarrow on input line 125.
+LaTeX Font Info:    Redeclaring math symbol \Lleftarrow on input line 126.
+LaTeX Font Info:    Redeclaring math symbol \veebar on input line 127.
+LaTeX Font Info:    Redeclaring math symbol \barwedge on input line 128.
+LaTeX Font Info:    Redeclaring math symbol \doublebarwedge on input line 129.
+LaTeX Font Info:    Redeclaring math symbol \measuredangle on input line 132.
+LaTeX Font Info:    Redeclaring math symbol \sphericalangle on input line 133.
+LaTeX Font Info:    Redeclaring math symbol \varpropto on input line 134.
+LaTeX Font Info:    Redeclaring math symbol \smallsmile on input line 135.
+LaTeX Font Info:    Redeclaring math symbol \smallfrown on input line 136.
+LaTeX Font Info:    Redeclaring math symbol \Subset on input line 137.
+LaTeX Font Info:    Redeclaring math symbol \Supset on input line 138.
+LaTeX Font Info:    Redeclaring math symbol \Cup on input line 139.
+LaTeX Font Info:    Redeclaring math symbol \Cap on input line 141.
+LaTeX Font Info:    Redeclaring math symbol \curlywedge on input line 143.
+LaTeX Font Info:    Redeclaring math symbol \curlyvee on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \leftthreetimes on input line 145.
+LaTeX Font Info:    Redeclaring math symbol \rightthreetimes on input line 146.
+
+LaTeX Font Info:    Redeclaring math symbol \subseteqq on input line 147.
+LaTeX Font Info:    Redeclaring math symbol \supseteqq on input line 148.
+LaTeX Font Info:    Redeclaring math symbol \bumpeq on input line 149.
+LaTeX Font Info:    Redeclaring math symbol \Bumpeq on input line 150.
+LaTeX Font Info:    Redeclaring math symbol \lll on input line 151.
+LaTeX Font Info:    Redeclaring math symbol \ggg on input line 153.
+LaTeX Font Info:    Redeclaring math symbol \circledS on input line 155.
+LaTeX Font Info:    Redeclaring math symbol \pitchfork on input line 156.
+LaTeX Font Info:    Redeclaring math symbol \dotplus on input line 157.
+LaTeX Font Info:    Redeclaring math symbol \backsim on input line 158.
+LaTeX Font Info:    Redeclaring math symbol \backsimeq on input line 159.
+LaTeX Font Info:    Redeclaring math symbol \complement on input line 160.
+LaTeX Font Info:    Redeclaring math symbol \intercal on input line 161.
+LaTeX Font Info:    Redeclaring math symbol \circledcirc on input line 162.
+LaTeX Font Info:    Redeclaring math symbol \circledast on input line 163.
+LaTeX Font Info:    Redeclaring math symbol \circleddash on input line 164.
+LaTeX Font Info:    Redeclaring math symbol \lvertneqq on input line 166.
+LaTeX Font Info:    Redeclaring math symbol \gvertneqq on input line 167.
+LaTeX Font Info:    Redeclaring math symbol \nleq on input line 168.
+LaTeX Font Info:    Redeclaring math symbol \ngeq on input line 169.
+LaTeX Font Info:    Redeclaring math symbol \nless on input line 170.
+LaTeX Font Info:    Redeclaring math symbol \ngtr on input line 171.
+LaTeX Font Info:    Redeclaring math symbol \nprec on input line 172.
+LaTeX Font Info:    Redeclaring math symbol \nsucc on input line 173.
+LaTeX Font Info:    Redeclaring math symbol \lneqq on input line 174.
+LaTeX Font Info:    Redeclaring math symbol \gneqq on input line 175.
+LaTeX Font Info:    Redeclaring math symbol \nleqslant on input line 176.
+LaTeX Font Info:    Redeclaring math symbol \ngeqslant on input line 177.
+LaTeX Font Info:    Redeclaring math symbol \lneq on input line 178.
+LaTeX Font Info:    Redeclaring math symbol \gneq on input line 179.
+LaTeX Font Info:    Redeclaring math symbol \npreceq on input line 180.
+LaTeX Font Info:    Redeclaring math symbol \nsucceq on input line 181.
+LaTeX Font Info:    Redeclaring math symbol \precnsim on input line 182.
+LaTeX Font Info:    Redeclaring math symbol \succnsim on input line 183.
+LaTeX Font Info:    Redeclaring math symbol \lnsim on input line 184.
+LaTeX Font Info:    Redeclaring math symbol \gnsim on input line 185.
+LaTeX Font Info:    Redeclaring math symbol \nleqq on input line 186.
+LaTeX Font Info:    Redeclaring math symbol \ngeqq on input line 187.
+LaTeX Font Info:    Redeclaring math symbol \precneqq on input line 188.
+LaTeX Font Info:    Redeclaring math symbol \succneqq on input line 189.
+LaTeX Font Info:    Redeclaring math symbol \precnapprox on input line 190.
+LaTeX Font Info:    Redeclaring math symbol \succnapprox on input line 191.
+LaTeX Font Info:    Redeclaring math symbol \lnapprox on input line 192.
+LaTeX Font Info:    Redeclaring math symbol \gnapprox on input line 193.
+LaTeX Font Info:    Redeclaring math symbol \nsim on input line 194.
+LaTeX Font Info:    Redeclaring math symbol \ncong on input line 195.
+LaTeX Font Info:    Redeclaring math symbol \diagup on input line 196.
+LaTeX Font Info:    Redeclaring math symbol \diagdown on input line 197.
+LaTeX Font Info:    Redeclaring math symbol \varsubsetneq on input line 198.
+LaTeX Font Info:    Redeclaring math symbol \varsupsetneq on input line 199.
+LaTeX Font Info:    Redeclaring math symbol \nsubseteqq on input line 200.
+LaTeX Font Info:    Redeclaring math symbol \nsupseteqq on input line 201.
+LaTeX Font Info:    Redeclaring math symbol \subsetneqq on input line 202.
+LaTeX Font Info:    Redeclaring math symbol \supsetneqq on input line 203.
+LaTeX Font Info:    Redeclaring math symbol \varsubsetneqq on input line 204.
+LaTeX Font Info:    Redeclaring math symbol \varsupsetneqq on input line 205.
+LaTeX Font Info:    Redeclaring math symbol \subsetneq on input line 206.
+LaTeX Font Info:    Redeclaring math symbol \supsetneq on input line 207.
+LaTeX Font Info:    Redeclaring math symbol \nsubseteq on input line 208.
+LaTeX Font Info:    Redeclaring math symbol \nsupseteq on input line 209.
+LaTeX Font Info:    Redeclaring math symbol \nparallel on input line 210.
+LaTeX Font Info:    Redeclaring math symbol \nmid on input line 211.
+LaTeX Font Info:    Redeclaring math symbol \nshortmid on input line 212.
+LaTeX Font Info:    Redeclaring math symbol \nshortparallel on input line 213.
+LaTeX Font Info:    Redeclaring math symbol \nvdash on input line 214.
+LaTeX Font Info:    Redeclaring math symbol \nVdash on input line 215.
+LaTeX Font Info:    Redeclaring math symbol \nvDash on input line 216.
+LaTeX Font Info:    Redeclaring math symbol \nVDash on input line 217.
+LaTeX Font Info:    Redeclaring math symbol \ntrianglerighteq on input line 218
+.
+LaTeX Font Info:    Redeclaring math symbol \ntrianglelefteq on input line 219.
+
+LaTeX Font Info:    Redeclaring math symbol \ntriangleleft on input line 220.
+LaTeX Font Info:    Redeclaring math symbol \ntriangleright on input line 221.
+LaTeX Font Info:    Redeclaring math symbol \nleftarrow on input line 222.
+LaTeX Font Info:    Redeclaring math symbol \nrightarrow on input line 223.
+LaTeX Font Info:    Redeclaring math symbol \nLeftarrow on input line 224.
+LaTeX Font Info:    Redeclaring math symbol \nRightarrow on input line 225.
+LaTeX Font Info:    Redeclaring math symbol \nLeftrightarrow on input line 226.
+
+LaTeX Font Info:    Redeclaring math symbol \nleftrightarrow on input line 227.
+
+LaTeX Font Info:    Redeclaring math symbol \divideontimes on input line 228.
+LaTeX Font Info:    Redeclaring math symbol \varnothing on input line 229.
+LaTeX Font Info:    Redeclaring math symbol \nexists on input line 230.
+LaTeX Font Info:    Redeclaring math symbol \Finv on input line 231.
+LaTeX Font Info:    Redeclaring math symbol \Game on input line 232.
+LaTeX Font Info:    Redeclaring math symbol \eth on input line 235.
+LaTeX Font Info:    Redeclaring math symbol \eqsim on input line 236.
+LaTeX Font Info:    Redeclaring math symbol \beth on input line 237.
+LaTeX Font Info:    Redeclaring math symbol \gimel on input line 238.
+LaTeX Font Info:    Redeclaring math symbol \daleth on input line 239.
+LaTeX Font Info:    Redeclaring math symbol \lessdot on input line 240.
+LaTeX Font Info:    Redeclaring math symbol \gtrdot on input line 241.
+LaTeX Font Info:    Redeclaring math symbol \ltimes on input line 242.
+LaTeX Font Info:    Redeclaring math symbol \rtimes on input line 243.
+LaTeX Font Info:    Redeclaring math symbol \shortmid on input line 244.
+LaTeX Font Info:    Redeclaring math symbol \shortparallel on input line 245.
+LaTeX Font Info:    Redeclaring math symbol \smallsetminus on input line 246.
+LaTeX Font Info:    Redeclaring math symbol \thicksim on input line 247.
+LaTeX Font Info:    Redeclaring math symbol \thickapprox on input line 248.
+LaTeX Font Info:    Redeclaring math symbol \approxeq on input line 249.
+LaTeX Font Info:    Redeclaring math symbol \succapprox on input line 250.
+LaTeX Font Info:    Redeclaring math symbol \precapprox on input line 251.
+LaTeX Font Info:    Redeclaring math symbol \curvearrowleft on input line 252.
+LaTeX Font Info:    Redeclaring math symbol \curvearrowright on input line 253.
+
+LaTeX Font Info:    Redeclaring math symbol \digamma on input line 254.
+LaTeX Font Info:    Redeclaring math symbol \varkappa on input line 255.
+LaTeX Font Info:    Redeclaring math symbol \Bbbk on input line 256.
+LaTeX Font Info:    Redeclaring math symbol \hslash on input line 257.
+LaTeX Font Info:    Redeclaring math symbol \backepsilon on input line 260.
+)
+(D:\CTEX\MiKTeX\tex\latex\ams\math\amsmath.sty
+Package: amsmath 2000/07/18 v2.13 AMS math features
+\@mathmargin=\skip53
+
+For additional information on amsmath, use the `?' option.
+(D:\CTEX\MiKTeX\tex\latex\ams\math\amstext.sty
+Package: amstext 2000/06/29 v2.01
+
+(D:\CTEX\MiKTeX\tex\latex\ams\math\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0
+\@emptytoks=\toks19
+\ex@=\dimen153
+))
+(D:\CTEX\MiKTeX\tex\latex\ams\math\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d
+\pmbraise@=\dimen154
+)
+(D:\CTEX\MiKTeX\tex\latex\ams\math\amsopn.sty
+Package: amsopn 1999/12/14 v2.01 operator names
+)
+\inf@bad=\count174
+LaTeX Info: Redefining \frac on input line 211.
+\uproot@=\count175
+\leftroot@=\count176
+LaTeX Info: Redefining \overline on input line 307.
+\classnum@=\count177
+\DOTSCASE@=\count178
+LaTeX Info: Redefining \ldots on input line 379.
+LaTeX Info: Redefining \dots on input line 382.
+LaTeX Info: Redefining \cdots on input line 467.
+\Mathstrutbox@=\box41
+\strutbox@=\box42
+\big@size=\dimen155
+LaTeX Font Info:    Redeclaring font encoding OML on input line 567.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 568.
+\macc@depth=\count179
+\c@MaxMatrixCols=\count180
+\dotsspace@=\muskip10
+\c@parentequation=\count181
+\dspbrk@lvl=\count182
+\tag@help=\toks20
+\row@=\count183
+\column@=\count184
+\maxfields@=\count185
+\andhelp@=\toks21
+\eqnshift@=\dimen156
+\alignsep@=\dimen157
+\tagshift@=\dimen158
+\tagwidth@=\dimen159
+\totwidth@=\dimen160
+\lineht@=\dimen161
+\@envbody=\toks22
+\multlinegap=\skip54
+\multlinetaggap=\skip55
+\mathdisplay@stack=\toks23
+LaTeX Info: Redefining \[ on input line 2666.
+LaTeX Info: Redefining \] on input line 2667.
+)
+(D:\CTEX\MiKTeX\tex\latex\acronym\acronym.sty
+Package: acronym 2010/09/08 v1.36 Support for acronyms (Tobias Oetiker)
+
+(D:\CTEX\MiKTeX\tex\latex\bigfoot\suffix.sty
+Package: suffix 2006/07/15 1.5 Variant command support
+)
+\AC@clearlist=\toks24
+)
+(D:\CTEX\MiKTeX\tex\latex\oberdiek\epstopdf.sty
+Package: epstopdf 2010/02/09 v2.5 Conversion with epstopdf on the fly (HO)
+
+(D:\CTEX\MiKTeX\tex\latex\oberdiek\epstopdf-base.sty
+Package: epstopdf-base 2010/02/09 v2.5 Base part for package epstopdf
+
+(D:\CTEX\MiKTeX\tex\latex\oberdiek\grfext.sty
+Package: grfext 2010/08/19 v1.1 Managing graphics extensions (HO)
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\kvdefinekeys.sty
+Package: kvdefinekeys 2011/04/07 v1.3 Defining keys (HO)
+))
+(D:\CTEX\MiKTeX\tex\latex\oberdiek\kvoptions.sty
+Package: kvoptions 2010/12/23 v3.10 Keyval support for LaTeX options (HO)
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\kvsetkeys.sty
+Package: kvsetkeys 2011/04/07 v1.13 Key value parser (HO)
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\etexcmds.sty
+Package: etexcmds 2011/02/16 v1.5 Prefix for e-TeX command names (HO)
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\ifluatex.sty
+Package: ifluatex 2010/03/01 v1.3 Provides the ifluatex switch (HO)
+Package ifluatex Info: LuaTeX not detected.
+)
+Package etexcmds Info: Could not find \expanded.
+(etexcmds)             That can mean that you are not using pdfTeX 1.50 or
+(etexcmds)             that some package has redefined \expanded.
+(etexcmds)             In the latter case, load this package earlier.
+)))
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\pdftexcmds.sty
+Package: pdftexcmds 2011/04/22 v0.16 Utilities of pdfTeX for LuaTeX (HO)
+Package pdftexcmds Info: LuaTeX not detected.
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+Package grfext Info: Graphics extension search list:
+(grfext)             [.png,.pdf,.jpg,.mps,.jpeg,.jbig2,.jb2,.PNG,.PDF,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 452.
+))
+(D:\CTEX\MiKTeX\tex\latex\tools\longtable.sty
+Package: longtable 2004/02/01 v4.11 Multi-page Table package (DPC)
+\LTleft=\skip56
+\LTright=\skip57
+\LTpre=\skip58
+\LTpost=\skip59
+\LTchunksize=\count186
+\LTcapwidth=\dimen162
+\LT@head=\box43
+\LT@firsthead=\box44
+\LT@foot=\box45
+\LT@lastfoot=\box46
+\LT@cols=\count187
+\LT@rows=\count188
+\c@LT@tables=\count189
+\c@LT@chunks=\count190
+\LT@p@ftn=\toks25
+)
+(D:\CTEX\MiKTeX\tex\latex\caption\caption.sty
+Package: caption 2011/11/10 v3.2e Customizing captions (AR)
+
+(D:\CTEX\MiKTeX\tex\latex\caption\caption3.sty
+Package: caption3 2011/11/01 v1.4a caption3 kernel (AR)
+\captionmargin=\dimen163
+\captionmargin@=\dimen164
+\captionwidth=\dimen165
+\caption@indent=\dimen166
+\caption@parindent=\dimen167
+\caption@hangindent=\dimen168
+Package caption Info: Unknown document class (or package),
+(caption)             standard defaults will be used.
+)
+
+Package caption Warning: Unsupported document class (or package) detected,
+(caption)                usage of the caption package is not recommended.
+See the caption package documentation for explanation.
+
+Package caption Info: \@makecaption = \long macro:#1#2->\vskip \abovecaptionski
+p \footnotesize \sbox \@tempboxa {#1: #2}\ifdim \wd \@tempboxa >\hsize #1: #2\p
+ar \else \global \@minipagefalse \hb@xt@ \hsize {\hfil \box \@tempboxa \hfil }\
+fi \vskip \belowcaptionskip .
+\c@ContinuedFloat=\count191
+Package caption Info: longtable package is loaded.
+(D:\CTEX\MiKTeX\tex\latex\caption\ltcaption.sty
+Package: ltcaption 2011/09/12 v1.3 longtable captions (AR)
+))
+(D:\CTEX\MiKTeX\tex\latex\makecell\makecell.sty
+Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
+
+(D:\CTEX\MiKTeX\tex\latex\tools\array.sty
+Package: array 2008/09/09 v2.4c Tabular extension package (FMi)
+\col@sep=\dimen169
+\extrarowheight=\dimen170
+\NC@list=\toks26
+\extratabsurround=\skip60
+\backup@length=\skip61
+)
+\rotheadsize=\dimen171
+\c@nlinenum=\count192
+\TeXr@lab=\toks27
+)
+(D:\CTEX\MiKTeX\tex\latex\ams\classes\amsthm.sty
+Package: amsthm 2004/08/06 v2.20
+\thm@style=\toks28
+\thm@bodyfont=\toks29
+\thm@headfont=\toks30
+\thm@notefont=\toks31
+\thm@headpunct=\toks32
+\thm@preskip=\skip62
+\thm@postskip=\skip63
+\thm@headsep=\skip64
+\dth@everypar=\toks33
+LaTeX Info: Redefining \qed on input line 283.
+LaTeX Info: Redefining \textsquare on input line 431.
+)
+(D:\CTEX\MiKTeX\tex\latex\tools\bm.sty
+Package: bm 2004/02/26 v1.1c Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup10
+\symboldletters=\mathgroup11
+\symboldsymbols=\mathgroup12
+\symboldlargesymbols=\mathgroup13
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 138.
+LaTeX Info: Redefining \bm on input line 204.
+)
+(D:\CTEX\MiKTeX\tex\latex\dstroke\dsfont.sty
+Package: dsfont 1995/08/01 v0.1 Double stroke roman fonts
+)
+(D:\CTEX\MiKTeX\tex\latex\slashbox\slashbox.sty
+slashbox style by K.Yasuoka, May 1993.
+\@slashboxa=\box47
+\@slashboxb=\box48
+\@slashboxc=\box49
+\@slashboxwd=\count193
+\@slashboxht=\count194
+\@slashsepl=\dimen172
+\@slashsepr=\dimen173
+) (D:\CTEX\MiKTeX\tex\latex\booktabs\booktabs.sty
+Package: booktabs 2005/04/14 v1.61803 publication quality tables
+\heavyrulewidth=\dimen174
+\lightrulewidth=\dimen175
+\cmidrulewidth=\dimen176
+\belowrulesep=\dimen177
+\belowbottomsep=\dimen178
+\aboverulesep=\dimen179
+\abovetopsep=\dimen180
+\cmidrulesep=\dimen181
+\cmidrulekern=\dimen182
+\defaultaddspace=\dimen183
+\@cmidla=\count195
+\@cmidlb=\count196
+\@aboverulesep=\dimen184
+\@belowrulesep=\dimen185
+\@thisruleclass=\count197
+\@lastruleclass=\count198
+\@thisrulewidth=\dimen186
+)
+(D:\CTEX\MiKTeX\tex\latex\algorithmicx\algpseudocode.sty
+Package: algpseudocode 
+
+(D:\CTEX\MiKTeX\tex\latex\base\ifthen.sty
+Package: ifthen 2001/05/26 v1.1c Standard LaTeX ifthen package (DPC)
+)
+(D:\CTEX\MiKTeX\tex\latex\algorithmicx\algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count199
+\c@ALG@rem=\count200
+\c@ALG@nested=\count201
+\ALG@tlm=\skip65
+\ALG@thistlm=\skip66
+Normal \count register pool exhausted, switching to extended pool.
+\c@ALG@Lnr=\count277
+\c@ALG@blocknr=\count278
+\c@ALG@storecount=\count279
+\c@ALG@tmpcounter=\count280
+\ALG@tmplength=\skip67
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (D:\CTEX\MiKTeX\tex\latex\caption\subcaption.sty
+Package: subcaption 2011/10/30 v1.1c Sub-captions (AR)
+\c@subfigure=\count281
+\c@subtable=\count282
+)
+(D:\CTEX\MiKTeX\tex\latex\float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count283
+\float@exts=\toks34
+\float@box=\box50
+\@float@everytoks=\toks35
+\@floatcapt=\box51
+)
+(D:\CTEX\MiKTeX\tex\latex\hyperref\hyperref.sty
+Package: hyperref 2012/02/06 v6.82o Hypertext links for LaTeX
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\hobsub-hyperref.sty
+Package: hobsub-hyperref 2011/04/23 v1.4 Bundle oberdiek, subset hyperref (HO)
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\hobsub-generic.sty
+Package: hobsub-generic 2011/04/23 v1.4 Bundle oberdiek, subset generic (HO)
+Package: hobsub 2011/04/23 v1.4 Subsetting bundle oberdiek (HO)
+Package hobsub Info: Skipping package `infwarerr' (already loaded).
+Package hobsub Info: Skipping package `ltxcmds' (already loaded).
+Package hobsub Info: Skipping package `ifluatex' (already loaded).
+Package hobsub Info: Skipping package `ifvtex' (already loaded).
+Package: intcalc 2007/09/27 v1.1 Expandable integer calculations (HO)
+Package hobsub Info: Skipping package `ifpdf' (already loaded).
+Package hobsub Info: Skipping package `etexcmds' (already loaded).
+Package hobsub Info: Skipping package `kvsetkeys' (already loaded).
+Package hobsub Info: Skipping package `kvdefinekeys' (already loaded).
+Package hobsub Info: Skipping package `pdftexcmds' (already loaded).
+Package: pdfescape 2011/04/04 v1.12 Provides string conversions (HO)
+Package: bigintcalc 2011/01/30 v1.2 Expandable big integer calculations (HO)
+Package: bitset 2011/01/30 v1.1 Data type bit set (HO)
+Package: uniquecounter 2011/01/30 v1.2 Provides unlimited unique counter (HO)
+)
+Package hobsub Info: Skipping package `hobsub' (already loaded).
+Package: letltxmacro 2010/09/02 v1.4 Let assignment for LaTeX macros (HO)
+Package: hopatch 2011/01/30 v1.0 Wrapper for package hooks (HO)
+Package: xcolor-patch 2011/01/30 xcolor patch
+Package: atveryend 2011/04/23 v1.7 Hooks at very end of document (HO)
+Package: atbegshi 2011/01/30 v1.15 At begin shipout hook (HO)
+Package: refcount 2010/12/01 v3.2 Data extraction from references (HO)
+Package: hycolor 2011/01/30 v1.7 Color options of hyperref/bookmark (HO)
+)
+\@linkdim=\dimen187
+\Hy@linkcounter=\count284
+\Hy@pagecounter=\count285
+
+(D:\CTEX\MiKTeX\tex\latex\hyperref\pd1enc.def
+File: pd1enc.def 2012/02/06 v6.82o Hyperref: PDFDocEncoding definition (HO)
+)
+\Hy@SavedSpaceFactor=\count286
+
+(D:\CTEX\MiKTeX\tex\latex\00miktex\hyperref.cfg
+File: hyperref.cfg 2002/06/06 v1.2 hyperref configuration of TeXLive
+)
+Package hyperref Info: Option `final' set `true' on input line 3925.
+Package hyperref Info: Option `colorlinks' set `true' on input line 3925.
+Package hyperref Info: Hyper figures OFF on input line 4046.
+Package hyperref Info: Link nesting OFF on input line 4051.
+Package hyperref Info: Hyper index ON on input line 4054.
+Package hyperref Info: Plain pages OFF on input line 4061.
+Package hyperref Info: Backreferencing OFF on input line 4066.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4284.
+\c@Hy@tempcnt=\count287
+
+(D:\CTEX\MiKTeX\tex\latex\ltxmisc\url.sty
+\Urlmuskip=\muskip11
+Package: url 2006/04/12  ver 3.3  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4637.
+\Fld@menulength=\count288
+\Field@Width=\dimen188
+\Fld@charsize=\dimen189
+Package hyperref Info: Hyper figures OFF on input line 5757.
+Package hyperref Info: Link nesting OFF on input line 5762.
+Package hyperref Info: Hyper index ON on input line 5765.
+Package hyperref Info: backreferencing OFF on input line 5772.
+Package hyperref Info: Link coloring ON on input line 5775.
+Package hyperref Info: Link coloring with OCG OFF on input line 5782.
+Package hyperref Info: PDF/A mode OFF on input line 5787.
+LaTeX Info: Redefining \ref on input line 5827.
+LaTeX Info: Redefining \pageref on input line 5831.
+\Hy@abspage=\count289
+\c@Item=\count290
+\c@Hfootnote=\count291
+)
+
+Package hyperref Message: Driver (autodetected): hpdftex.
+
+(D:\CTEX\MiKTeX\tex\latex\hyperref\hpdftex.def
+File: hpdftex.def 2012/02/06 v6.82o Hyperref driver for pdfTeX
+\Fld@listcount=\count292
+\c@bookmark@seq@number=\count293
+
+(D:\CTEX\MiKTeX\tex\latex\oberdiek\rerunfilecheck.sty
+Package: rerunfilecheck 2011/04/15 v1.7 Rerun checks for auxiliary files (HO)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+82.
+)
+\Hy@SectionHShift=\skip68
+)
+\c@theorem=\count294
+\c@assumption=\count295
+\c@example=\count296
+\c@algorithm=\count297
+\c@conjecture=\count298
+\c@corollary=\count299
+\c@proposition=\count300
+\c@lemma=\count301
+\c@definition=\count302
+\c@assum=\count303
+\c@problem=\count304
+\c@Remark=\count305
+
+(C:\Users\DJK\Desktop\MyPaperWork\EJORM2\EJOR-Supply.aux)
+LaTeX Font Info:    Checking defaults for OML/txmi/m/it on input line 127.
+LaTeX Font Info:    Try loading font information for OML+txmi on input line 127
+.
+
+(D:\CTEX\MiKTeX\tex\latex\txfonts\omltxmi.fd
+File: omltxmi.fd 2000/12/15 v3.1
+)
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for OMS/txsy/m/n on input line 127.
+LaTeX Font Info:    Try loading font information for OMS+txsy on input line 127
+.
+
+(D:\CTEX\MiKTeX\tex\latex\txfonts\omstxsy.fd
+File: omstxsy.fd 2000/12/15 v3.1
+)
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for OMX/txex/m/n on input line 127.
+LaTeX Font Info:    Try loading font information for OMX+txex on input line 127
+.
+
+(D:\CTEX\MiKTeX\tex\latex\txfonts\omxtxex.fd
+File: omxtxex.fd 2000/12/15 v3.1
+)
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for U/txexa/m/n on input line 127.
+LaTeX Font Info:    Try loading font information for U+txexa on input line 127.
+
+
+(D:\CTEX\MiKTeX\tex\latex\txfonts\utxexa.fd
+File: utxexa.fd 2000/12/15 v3.1
+)
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 127.
+LaTeX Font Info:    ... okay on input line 127.
+LaTeX Font Info:    Try loading font information for OT1+txr on input line 127.
+
+
+(D:\CTEX\MiKTeX\tex\latex\txfonts\ot1txr.fd
+File: ot1txr.fd 2000/12/15 v3.1
+)
+(D:\CTEX\MiKTeX\tex\context\base\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count306
+\scratchdimen=\dimen190
+\scratchbox=\box52
+\nofMPsegments=\count307
+\nofMParguments=\count308
+\everyMPshowfont=\toks36
+\MPscratchCnt=\count309
+\MPscratchDim=\dimen191
+\MPnumerator=\count310
+\makeMPintoPDFobject=\count311
+\everyMPtoPDFconversion=\toks37
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* hratio: 1:1
+* vratio: 1:1
+* modes: 
+* h-part:(L,W,R)=(106.75394pt, 384.0pt, 106.75394pt)
+* v-part:(T,H,B)=(141.52342pt, 562.0pt, 141.52342pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=480.0pt
+* \textheight=600.0pt
+* \oddsidemargin=0.0pt
+* \evensidemargin=0.0pt
+* \topmargin=-20.0pt
+* \headheight=50.0pt
+* \headsep=12.0pt
+* \topskip=10.0pt
+* \footskip=12.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=24.0pt plus 2.0pt minus 12.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+\AtBeginShipoutBox=\box53
+Package hyperref Info: Link coloring ON on input line 127.
+(D:\CTEX\MiKTeX\tex\latex\hyperref\nameref.sty
+Package: nameref 2010/04/30 v2.40 Cross-referencing by name of section
+
+(D:\CTEX\MiKTeX\tex\generic\oberdiek\gettitlestring.sty
+Package: gettitlestring 2010/12/03 v1.4 Cleanup title references (HO)
+)
+\c@section@level=\count312
+)
+LaTeX Info: Redefining \ref on input line 127.
+LaTeX Info: Redefining \pageref on input line 127.
+LaTeX Info: Redefining \nameref on input line 127.
+
+(C:\Users\DJK\Desktop\MyPaperWork\EJORM2\EJOR-Supply.out)
+(C:\Users\DJK\Desktop\MyPaperWork\EJORM2\EJOR-Supply.out)
+\@outlinefile=\write4
+LaTeX Font Info:    Try loading font information for U+txmia on input line 221.
+
+
+(D:\CTEX\MiKTeX\tex\latex\txfonts\utxmia.fd
+File: utxmia.fd 2000/12/15 v3.1
+)
+LaTeX Font Info:    Try loading font information for U+msa on input line 221.
+
+(D:\CTEX\MiKTeX\tex\latex\amsfonts\umsa.fd
+File: umsa.fd 2009/06/22 v3.00 AMS symbols A
+)
+LaTeX Font Info:    Try loading font information for U+msb on input line 221.
+
+(D:\CTEX\MiKTeX\tex\latex\amsfonts\umsb.fd
+File: umsb.fd 2009/06/22 v3.00 AMS symbols B
+)
+LaTeX Font Info:    Try loading font information for U+txsyc on input line 221.
+
+
+(D:\CTEX\MiKTeX\tex\latex\txfonts\utxsyc.fd
+File: utxsyc.fd 2000/12/15 v3.1
+)
+Overfull \hbox (1.90001pt too wide) has occurred while \output is active
+[] 
+ []
+
+[1
+
+{D:/CTEX/UserData/pdftex/config/pdftex.map{Unicode.sfd}{UGBK.sfd}}] [2]
+[3] [4]
+Package epstopdf Info: Source file: <f200.eps>
+(epstopdf)                    date: 2026-01-08 21:00:48
+(epstopdf)                    size: 17872 bytes
+(epstopdf)             Output file: <f200-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:48
+(epstopdf)                    size: 3384 bytes
+(epstopdf)             Command: <epstopdf --outfile=f200-eps-converted-to.pdf f
+200.eps>
+(epstopdf)             \includegraphics on input line 288.
+Package epstopdf Info: Output file is already uptodate.
+ <f200-eps-converted-to.pdf, id=203, 421.575pt x 316.18124pt>
+File: f200-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f200-eps-converted-to.pdf>
+Package pdftex.def Info: f200-eps-converted-to.pdf used on input line 288.
+(pdftex.def)             Requested size: 134.39941pt x 100.79892pt.
+Package epstopdf Info: Source file: <f201.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 17800 bytes
+(epstopdf)             Output file: <f201-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-18 15:06:07
+(epstopdf)                    size: 3402 bytes
+(epstopdf)             Command: <epstopdf --outfile=f201-eps-converted-to.pdf f
+201.eps>
+(epstopdf)             \includegraphics on input line 289.
+Package epstopdf Info: Output file is already uptodate.
+
+<f201-eps-converted-to.pdf, id=204, 421.575pt x 316.18124pt>
+File: f201-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f201-eps-converted-to.pdf>
+Package pdftex.def Info: f201-eps-converted-to.pdf used on input line 289.
+(pdftex.def)             Requested size: 134.39941pt x 100.79892pt.
+Package epstopdf Info: Source file: <f203.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 21292 bytes
+(epstopdf)             Output file: <f203-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 3287 bytes
+(epstopdf)             Command: <epstopdf --outfile=f203-eps-converted-to.pdf f
+203.eps>
+(epstopdf)             \includegraphics on input line 290.
+Package epstopdf Info: Output file is already uptodate.
+
+<f203-eps-converted-to.pdf, id=205, 421.575pt x 316.18124pt>
+File: f203-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f203-eps-converted-to.pdf>
+Package pdftex.def Info: f203-eps-converted-to.pdf used on input line 290.
+(pdftex.def)             Requested size: 134.39941pt x 100.79892pt.
+Package epstopdf Info: Source file: <f202.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 22081 bytes
+(epstopdf)             Output file: <f202-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 4529 bytes
+(epstopdf)             Command: <epstopdf --outfile=f202-eps-converted-to.pdf f
+202.eps>
+(epstopdf)             \includegraphics on input line 291.
+Package epstopdf Info: Output file is already uptodate.
+
+<f202-eps-converted-to.pdf, id=206, 421.575pt x 316.18124pt>
+File: f202-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f202-eps-converted-to.pdf>
+Package pdftex.def Info: f202-eps-converted-to.pdf used on input line 291.
+(pdftex.def)             Requested size: 134.39941pt x 100.79892pt.
+Package epstopdf Info: Source file: <f204.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 16501 bytes
+(epstopdf)             Output file: <f204-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 3539 bytes
+(epstopdf)             Command: <epstopdf --outfile=f204-eps-converted-to.pdf f
+204.eps>
+(epstopdf)             \includegraphics on input line 292.
+Package epstopdf Info: Output file is already uptodate.
+
+<f204-eps-converted-to.pdf, id=207, 421.575pt x 316.18124pt>
+File: f204-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f204-eps-converted-to.pdf>
+Package pdftex.def Info: f204-eps-converted-to.pdf used on input line 292.
+(pdftex.def)             Requested size: 134.39941pt x 100.79892pt.
+ [5]
+Package epstopdf Info: Source file: <int_major.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 21913 bytes
+(epstopdf)             Output file: <int_major-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 5286 bytes
+(epstopdf)             Command: <epstopdf --outfile=int_major-eps-converted-to.
+pdf int_major.eps>
+(epstopdf)             \includegraphics on input line 299.
+Package epstopdf Info: Output file is already uptodate.
+
+<int_major-eps-converted-to.pdf, id=213, 421.575pt x 316.18124pt>
+File: int_major-eps-converted-to.pdf Graphic file (type pdf)
+
+<use int_major-eps-converted-to.pdf>
+Package pdftex.def Info: int_major-eps-converted-to.pdf used on input line 299.
+
+(pdftex.def)             Requested size: 249.60205pt x 187.20627pt.
+ [6 <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/f200-eps-converted-to.pdf> <C:/Use
+rs/DJK/Desktop/MyPaperWork/EJORM2/f201-eps-converted-to.pdf> <C:/Users/DJK/Desk
+top/MyPaperWork/EJORM2/f203-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaper
+Work/EJORM2/f202-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2
+/f204-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/int_major-
+eps-converted-to.pdf>] [7] [8] [9] [10]
+
+Package amsmath Warning: Foreign command \atop;
+(amsmath)                \frac or \genfrac should be used instead
+(amsmath)                 on input line 420.
+
+[11] [12] [13] [14] [15] [16] [17]
+Overfull \hbox (1.84378pt too wide) in paragraph at lines 666--679
+ [][] 
+ []
+
+[18]
+Package epstopdf Info: Source file: <f500.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 48577 bytes
+(epstopdf)             Output file: <f500-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 11632 bytes
+(epstopdf)             Command: <epstopdf --outfile=f500-eps-converted-to.pdf f
+500.eps>
+(epstopdf)             \includegraphics on input line 693.
+Package epstopdf Info: Output file is already uptodate.
+ <f500-eps-converted-to.pdf, id=398, 341.275pt x 276.03125pt>
+File: f500-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f500-eps-converted-to.pdf>
+Package pdftex.def Info: f500-eps-converted-to.pdf used on input line 693.
+(pdftex.def)             Requested size: 144.00146pt x 116.47145pt.
+Package epstopdf Info: Source file: <f501.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 51234 bytes
+(epstopdf)             Output file: <f501-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 13311 bytes
+(epstopdf)             Command: <epstopdf --outfile=f501-eps-converted-to.pdf f
+501.eps>
+(epstopdf)             \includegraphics on input line 694.
+Package epstopdf Info: Output file is already uptodate.
+
+<f501-eps-converted-to.pdf, id=399, 341.275pt x 276.03125pt>
+File: f501-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f501-eps-converted-to.pdf>
+Package pdftex.def Info: f501-eps-converted-to.pdf used on input line 694.
+(pdftex.def)             Requested size: 144.00146pt x 116.47145pt.
+Package epstopdf Info: Source file: <f502.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 51536 bytes
+(epstopdf)             Output file: <f502-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 13536 bytes
+(epstopdf)             Command: <epstopdf --outfile=f502-eps-converted-to.pdf f
+502.eps>
+(epstopdf)             \includegraphics on input line 695.
+Package epstopdf Info: Output file is already uptodate.
+
+<f502-eps-converted-to.pdf, id=400, 341.275pt x 276.03125pt>
+File: f502-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f502-eps-converted-to.pdf>
+Package pdftex.def Info: f502-eps-converted-to.pdf used on input line 695.
+(pdftex.def)             Requested size: 144.00146pt x 116.47145pt.
+ [19 <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/f500-eps-converted-to.pdf> <C:/Us
+ers/DJK/Desktop/MyPaperWork/EJORM2/f501-eps-converted-to.pdf> <C:/Users/DJK/Des
+ktop/MyPaperWork/EJORM2/f502-eps-converted-to.pdf>] [20] [21]
+Package epstopdf Info: Source file: <f503.eps>
+(epstopdf)                    date: 2026-01-13 16:58:07
+(epstopdf)                    size: 203025 bytes
+(epstopdf)             Output file: <f503-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-13 16:59:09
+(epstopdf)                    size: 203895 bytes
+(epstopdf)             Command: <epstopdf --outfile=f503-eps-converted-to.pdf f
+503.eps>
+(epstopdf)             \includegraphics on input line 977.
+Package epstopdf Info: Output file is already uptodate.
+ <f503-eps-converted-to.pdf, id=441, 752.8125pt x 414.54875pt>
+File: f503-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f503-eps-converted-to.pdf>
+Package pdftex.def Info: f503-eps-converted-to.pdf used on input line 977.
+(pdftex.def)             Requested size: 360.0pt x 198.24738pt.
+ [22] [23] [24 <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/f503-eps-converted-to.p
+df>]
+Overfull \vbox (6.5926pt too high) has occurred while \output is active []
+
+
+[25] [26]
+Package epstopdf Info: Source file: <H_test_1.eps>
+(epstopdf)                    date: 2026-01-08 21:00:48
+(epstopdf)                    size: 17971 bytes
+(epstopdf)             Output file: <H_test_1-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:48
+(epstopdf)                    size: 5083 bytes
+(epstopdf)             Command: <epstopdf --outfile=H_test_1-eps-converted-to.p
+df H_test_1.eps>
+(epstopdf)             \includegraphics on input line 1073.
+Package epstopdf Info: Output file is already uptodate.
+ <H_test_1-eps-converted-to.pdf, id=501, 370.38374pt x 290.08376pt>
+File: H_test_1-eps-converted-to.pdf Graphic file (type pdf)
+
+<use H_test_1-eps-converted-to.pdf>
+Package pdftex.def Info: H_test_1-eps-converted-to.pdf used on input line 1073.
+
+(pdftex.def)             Requested size: 168.00293pt x 131.58109pt.
+Package epstopdf Info: Source file: <H_test_2.eps>
+(epstopdf)                    date: 2026-01-08 21:00:48
+(epstopdf)                    size: 18562 bytes
+(epstopdf)             Output file: <H_test_2-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:48
+(epstopdf)                    size: 5108 bytes
+(epstopdf)             Command: <epstopdf --outfile=H_test_2-eps-converted-to.p
+df H_test_2.eps>
+(epstopdf)             \includegraphics on input line 1073.
+Package epstopdf Info: Output file is already uptodate.
+
+<H_test_2-eps-converted-to.pdf, id=502, 370.38374pt x 290.08376pt>
+File: H_test_2-eps-converted-to.pdf Graphic file (type pdf)
+
+<use H_test_2-eps-converted-to.pdf>
+Package pdftex.def Info: H_test_2-eps-converted-to.pdf used on input line 1073.
+
+(pdftex.def)             Requested size: 168.00293pt x 131.58109pt.
+Package epstopdf Info: Source file: <f541.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 34118 bytes
+(epstopdf)             Output file: <f541-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 8972 bytes
+(epstopdf)             Command: <epstopdf --outfile=f541-eps-converted-to.pdf f
+541.eps>
+(epstopdf)             \includegraphics on input line 1189.
+Package epstopdf Info: Output file is already uptodate.
+
+<f541-eps-converted-to.pdf, id=511, 421.575pt x 316.18124pt>
+File: f541-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f541-eps-converted-to.pdf>
+Package pdftex.def Info: f541-eps-converted-to.pdf used on input line 1189.
+(pdftex.def)             Requested size: 215.99854pt x 162.00291pt.
+Package epstopdf Info: Source file: <f542.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 25826 bytes
+(epstopdf)             Output file: <f542-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 5768 bytes
+(epstopdf)             Command: <epstopdf --outfile=f542-eps-converted-to.pdf f
+542.eps>
+(epstopdf)             \includegraphics on input line 1197.
+Package epstopdf Info: Output file is already uptodate.
+
+<f542-eps-converted-to.pdf, id=512, 421.575pt x 316.18124pt>
+File: f542-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f542-eps-converted-to.pdf>
+Package pdftex.def Info: f542-eps-converted-to.pdf used on input line 1197.
+(pdftex.def)             Requested size: 168.00293pt x 126.00227pt.
+Package epstopdf Info: Source file: <f543.eps>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 26377 bytes
+(epstopdf)             Output file: <f543-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:49
+(epstopdf)                    size: 5809 bytes
+(epstopdf)             Command: <epstopdf --outfile=f543-eps-converted-to.pdf f
+543.eps>
+(epstopdf)             \includegraphics on input line 1197.
+Package epstopdf Info: Output file is already uptodate.
+
+<f543-eps-converted-to.pdf, id=513, 421.575pt x 316.18124pt>
+File: f543-eps-converted-to.pdf Graphic file (type pdf)
+
+<use f543-eps-converted-to.pdf>
+Package pdftex.def Info: f543-eps-converted-to.pdf used on input line 1197.
+(pdftex.def)             Requested size: 168.00293pt x 126.00227pt.
+ [27 <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/H_test_1-eps-converted-to.pdf> <C
+:/Users/DJK/Desktop/MyPaperWork/EJORM2/H_test_2-eps-converted-to.pdf>] [28] [29
+ <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/f541-eps-converted-to.pdf> <C:/Users/
+DJK/Desktop/MyPaperWork/EJORM2/f542-eps-converted-to.pdf> <C:/Users/DJK/Desktop
+/MyPaperWork/EJORM2/f543-eps-converted-to.pdf>]
+Package epstopdf Info: Source file: <100.eps>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 20035 bytes
+(epstopdf)             Output file: <100-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 3752 bytes
+(epstopdf)             Command: <epstopdf --outfile=100-eps-converted-to.pdf 10
+0.eps>
+(epstopdf)             \includegraphics on input line 1220.
+Package epstopdf Info: Output file is already uptodate.
+
+<100-eps-converted-to.pdf, id=551, 369.38pt x 291.0875pt>
+File: 100-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 100-eps-converted-to.pdf>
+Package pdftex.def Info: 100-eps-converted-to.pdf used on input line 1220.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <12.eps>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 20044 bytes
+(epstopdf)             Output file: <12-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 3764 bytes
+(epstopdf)             Command: <epstopdf --outfile=12-eps-converted-to.pdf 12.
+eps>
+(epstopdf)             \includegraphics on input line 1223.
+Package epstopdf Info: Output file is already uptodate.
+
+<12-eps-converted-to.pdf, id=552, 369.38pt x 291.0875pt>
+File: 12-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 12-eps-converted-to.pdf>
+Package pdftex.def Info: 12-eps-converted-to.pdf used on input line 1223.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <13.eps>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 20046 bytes
+(epstopdf)             Output file: <13-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 3767 bytes
+(epstopdf)             Command: <epstopdf --outfile=13-eps-converted-to.pdf 13.
+eps>
+(epstopdf)             \includegraphics on input line 1226.
+Package epstopdf Info: Output file is already uptodate.
+
+<13-eps-converted-to.pdf, id=553, 369.38pt x 291.0875pt>
+File: 13-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 13-eps-converted-to.pdf>
+Package pdftex.def Info: 13-eps-converted-to.pdf used on input line 1226.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <14.eps>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 20038 bytes
+(epstopdf)             Output file: <14-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 3760 bytes
+(epstopdf)             Command: <epstopdf --outfile=14-eps-converted-to.pdf 14.
+eps>
+(epstopdf)             \includegraphics on input line 1229.
+Package epstopdf Info: Output file is already uptodate.
+
+<14-eps-converted-to.pdf, id=554, 369.38pt x 291.0875pt>
+File: 14-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 14-eps-converted-to.pdf>
+Package pdftex.def Info: 14-eps-converted-to.pdf used on input line 1229.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <15.eps>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 20047 bytes
+(epstopdf)             Output file: <15-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 3764 bytes
+(epstopdf)             Command: <epstopdf --outfile=15-eps-converted-to.pdf 15.
+eps>
+(epstopdf)             \includegraphics on input line 1232.
+Package epstopdf Info: Output file is already uptodate.
+
+<15-eps-converted-to.pdf, id=555, 369.38pt x 291.0875pt>
+File: 15-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 15-eps-converted-to.pdf>
+Package pdftex.def Info: 15-eps-converted-to.pdf used on input line 1232.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <16.eps>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 20039 bytes
+(epstopdf)             Output file: <16-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 3729 bytes
+(epstopdf)             Command: <epstopdf --outfile=16-eps-converted-to.pdf 16.
+eps>
+(epstopdf)             \includegraphics on input line 1235.
+Package epstopdf Info: Output file is already uptodate.
+
+<16-eps-converted-to.pdf, id=556, 369.38pt x 291.0875pt>
+File: 16-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 16-eps-converted-to.pdf>
+Package pdftex.def Info: 16-eps-converted-to.pdf used on input line 1235.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <17.eps>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 20032 bytes
+(epstopdf)             Output file: <17-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:45
+(epstopdf)                    size: 3759 bytes
+(epstopdf)             Command: <epstopdf --outfile=17-eps-converted-to.pdf 17.
+eps>
+(epstopdf)             \includegraphics on input line 1238.
+Package epstopdf Info: Output file is already uptodate.
+
+<17-eps-converted-to.pdf, id=557, 369.38pt x 291.0875pt>
+File: 17-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 17-eps-converted-to.pdf>
+Package pdftex.def Info: 17-eps-converted-to.pdf used on input line 1238.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <18.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20035 bytes
+(epstopdf)             Output file: <18-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-18 15:06:07
+(epstopdf)                    size: 3801 bytes
+(epstopdf)             Command: <epstopdf --outfile=18-eps-converted-to.pdf 18.
+eps>
+(epstopdf)             \includegraphics on input line 1241.
+Package epstopdf Info: Output file is already uptodate.
+
+<18-eps-converted-to.pdf, id=558, 369.38pt x 291.0875pt>
+File: 18-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 18-eps-converted-to.pdf>
+Package pdftex.def Info: 18-eps-converted-to.pdf used on input line 1241.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <19.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20053 bytes
+(epstopdf)             Output file: <19-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3769 bytes
+(epstopdf)             Command: <epstopdf --outfile=19-eps-converted-to.pdf 19.
+eps>
+(epstopdf)             \includegraphics on input line 1244.
+Package epstopdf Info: Output file is already uptodate.
+
+<19-eps-converted-to.pdf, id=559, 369.38pt x 291.0875pt>
+File: 19-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 19-eps-converted-to.pdf>
+Package pdftex.def Info: 19-eps-converted-to.pdf used on input line 1244.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <20.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20036 bytes
+(epstopdf)             Output file: <20-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3718 bytes
+(epstopdf)             Command: <epstopdf --outfile=20-eps-converted-to.pdf 20.
+eps>
+(epstopdf)             \includegraphics on input line 1247.
+Package epstopdf Info: Output file is already uptodate.
+
+<20-eps-converted-to.pdf, id=560, 369.38pt x 291.0875pt>
+File: 20-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 20-eps-converted-to.pdf>
+Package pdftex.def Info: 20-eps-converted-to.pdf used on input line 1247.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <23.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20037 bytes
+(epstopdf)             Output file: <23-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3761 bytes
+(epstopdf)             Command: <epstopdf --outfile=23-eps-converted-to.pdf 23.
+eps>
+(epstopdf)             \includegraphics on input line 1250.
+Package epstopdf Info: Output file is already uptodate.
+
+<23-eps-converted-to.pdf, id=561, 369.38pt x 291.0875pt>
+File: 23-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 23-eps-converted-to.pdf>
+Package pdftex.def Info: 23-eps-converted-to.pdf used on input line 1250.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <26.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20051 bytes
+(epstopdf)             Output file: <26-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3763 bytes
+(epstopdf)             Command: <epstopdf --outfile=26-eps-converted-to.pdf 26.
+eps>
+(epstopdf)             \includegraphics on input line 1253.
+Package epstopdf Info: Output file is already uptodate.
+
+<26-eps-converted-to.pdf, id=562, 369.38pt x 291.0875pt>
+File: 26-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 26-eps-converted-to.pdf>
+Package pdftex.def Info: 26-eps-converted-to.pdf used on input line 1253.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <27.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20036 bytes
+(epstopdf)             Output file: <27-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3758 bytes
+(epstopdf)             Command: <epstopdf --outfile=27-eps-converted-to.pdf 27.
+eps>
+(epstopdf)             \includegraphics on input line 1256.
+Package epstopdf Info: Output file is already uptodate.
+
+<27-eps-converted-to.pdf, id=563, 369.38pt x 291.0875pt>
+File: 27-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 27-eps-converted-to.pdf>
+Package pdftex.def Info: 27-eps-converted-to.pdf used on input line 1256.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <30.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20033 bytes
+(epstopdf)             Output file: <30-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3739 bytes
+(epstopdf)             Command: <epstopdf --outfile=30-eps-converted-to.pdf 30.
+eps>
+(epstopdf)             \includegraphics on input line 1259.
+Package epstopdf Info: Output file is already uptodate.
+
+<30-eps-converted-to.pdf, id=564, 369.38pt x 291.0875pt>
+File: 30-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 30-eps-converted-to.pdf>
+Package pdftex.def Info: 30-eps-converted-to.pdf used on input line 1259.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <37.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20035 bytes
+(epstopdf)             Output file: <37-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3768 bytes
+(epstopdf)             Command: <epstopdf --outfile=37-eps-converted-to.pdf 37.
+eps>
+(epstopdf)             \includegraphics on input line 1262.
+Package epstopdf Info: Output file is already uptodate.
+
+<37-eps-converted-to.pdf, id=565, 369.38pt x 291.0875pt>
+File: 37-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 37-eps-converted-to.pdf>
+Package pdftex.def Info: 37-eps-converted-to.pdf used on input line 1262.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <45.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20019 bytes
+(epstopdf)             Output file: <45-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3728 bytes
+(epstopdf)             Command: <epstopdf --outfile=45-eps-converted-to.pdf 45.
+eps>
+(epstopdf)             \includegraphics on input line 1265.
+Package epstopdf Info: Output file is already uptodate.
+
+<45-eps-converted-to.pdf, id=566, 369.38pt x 291.0875pt>
+File: 45-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 45-eps-converted-to.pdf>
+Package pdftex.def Info: 45-eps-converted-to.pdf used on input line 1265.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <46.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 20031 bytes
+(epstopdf)             Output file: <46-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3733 bytes
+(epstopdf)             Command: <epstopdf --outfile=46-eps-converted-to.pdf 46.
+eps>
+(epstopdf)             \includegraphics on input line 1268.
+Package epstopdf Info: Output file is already uptodate.
+
+<46-eps-converted-to.pdf, id=567, 369.38pt x 291.0875pt>
+File: 46-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 46-eps-converted-to.pdf>
+Package pdftex.def Info: 46-eps-converted-to.pdf used on input line 1268.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <47.eps>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 18781 bytes
+(epstopdf)             Output file: <47-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:46
+(epstopdf)                    size: 3667 bytes
+(epstopdf)             Command: <epstopdf --outfile=47-eps-converted-to.pdf 47.
+eps>
+(epstopdf)             \includegraphics on input line 1271.
+Package epstopdf Info: Output file is already uptodate.
+
+<47-eps-converted-to.pdf, id=568, 369.38pt x 291.0875pt>
+File: 47-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 47-eps-converted-to.pdf>
+Package pdftex.def Info: 47-eps-converted-to.pdf used on input line 1271.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <48.eps>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 20029 bytes
+(epstopdf)             Output file: <48-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-18 15:06:07
+(epstopdf)                    size: 3773 bytes
+(epstopdf)             Command: <epstopdf --outfile=48-eps-converted-to.pdf 48.
+eps>
+(epstopdf)             \includegraphics on input line 1274.
+Package epstopdf Info: Output file is already uptodate.
+
+<48-eps-converted-to.pdf, id=569, 369.38pt x 291.0875pt>
+File: 48-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 48-eps-converted-to.pdf>
+Package pdftex.def Info: 48-eps-converted-to.pdf used on input line 1274.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <57.eps>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 19695 bytes
+(epstopdf)             Output file: <57-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 3735 bytes
+(epstopdf)             Command: <epstopdf --outfile=57-eps-converted-to.pdf 57.
+eps>
+(epstopdf)             \includegraphics on input line 1277.
+Package epstopdf Info: Output file is already uptodate.
+
+<57-eps-converted-to.pdf, id=570, 369.38pt x 291.0875pt>
+File: 57-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 57-eps-converted-to.pdf>
+Package pdftex.def Info: 57-eps-converted-to.pdf used on input line 1277.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <70.eps>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 20024 bytes
+(epstopdf)             Output file: <70-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 3719 bytes
+(epstopdf)             Command: <epstopdf --outfile=70-eps-converted-to.pdf 70.
+eps>
+(epstopdf)             \includegraphics on input line 1280.
+Package epstopdf Info: Output file is already uptodate.
+
+<70-eps-converted-to.pdf, id=571, 369.38pt x 291.0875pt>
+File: 70-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 70-eps-converted-to.pdf>
+Package pdftex.def Info: 70-eps-converted-to.pdf used on input line 1280.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <68.eps>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 18419 bytes
+(epstopdf)             Output file: <68-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 3685 bytes
+(epstopdf)             Command: <epstopdf --outfile=68-eps-converted-to.pdf 68.
+eps>
+(epstopdf)             \includegraphics on input line 1283.
+Package epstopdf Info: Output file is already uptodate.
+
+<68-eps-converted-to.pdf, id=572, 369.38pt x 291.0875pt>
+File: 68-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 68-eps-converted-to.pdf>
+Package pdftex.def Info: 68-eps-converted-to.pdf used on input line 1283.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <80.eps>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 20026 bytes
+(epstopdf)             Output file: <80-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 3702 bytes
+(epstopdf)             Command: <epstopdf --outfile=80-eps-converted-to.pdf 80.
+eps>
+(epstopdf)             \includegraphics on input line 1286.
+Package epstopdf Info: Output file is already uptodate.
+
+<80-eps-converted-to.pdf, id=573, 369.38pt x 291.0875pt>
+File: 80-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 80-eps-converted-to.pdf>
+Package pdftex.def Info: 80-eps-converted-to.pdf used on input line 1286.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <78.eps>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 20044 bytes
+(epstopdf)             Output file: <78-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 3735 bytes
+(epstopdf)             Command: <epstopdf --outfile=78-eps-converted-to.pdf 78.
+eps>
+(epstopdf)             \includegraphics on input line 1289.
+Package epstopdf Info: Output file is already uptodate.
+
+<78-eps-converted-to.pdf, id=574, 369.38pt x 291.0875pt>
+File: 78-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 78-eps-converted-to.pdf>
+Package pdftex.def Info: 78-eps-converted-to.pdf used on input line 1289.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+Package epstopdf Info: Source file: <90.eps>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 20042 bytes
+(epstopdf)             Output file: <90-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-01-08 21:00:47
+(epstopdf)                    size: 3751 bytes
+(epstopdf)             Command: <epstopdf --outfile=90-eps-converted-to.pdf 90.
+eps>
+(epstopdf)             \includegraphics on input line 1292.
+Package epstopdf Info: Output file is already uptodate.
+
+<90-eps-converted-to.pdf, id=575, 369.38pt x 291.0875pt>
+File: 90-eps-converted-to.pdf Graphic file (type pdf)
+
+<use 90-eps-converted-to.pdf>
+Package pdftex.def Info: 90-eps-converted-to.pdf used on input line 1292.
+(pdftex.def)             Requested size: 89.28223pt x 70.35544pt.
+ [30]
+Missing character: There is no ¨ in font txr!
+Missing character: There is no ¨ in font txr!
+ [31 <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/100-eps-converted-to.pdf> <C:/Use
+rs/DJK/Desktop/MyPaperWork/EJORM2/12-eps-converted-to.pdf> <C:/Users/DJK/Deskto
+p/MyPaperWork/EJORM2/13-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork
+/EJORM2/14-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/15-ep
+s-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/16-eps-converted-t
+o.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/17-eps-converted-to.pdf> <C:/Us
+ers/DJK/Desktop/MyPaperWork/EJORM2/18-eps-converted-to.pdf> <C:/Users/DJK/Deskt
+op/MyPaperWork/EJORM2/19-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWor
+k/EJORM2/20-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/23-e
+ps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/26-eps-converted-
+to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/27-eps-converted-to.pdf> <C:/U
+sers/DJK/Desktop/MyPaperWork/EJORM2/30-eps-converted-to.pdf> <C:/Users/DJK/Desk
+top/MyPaperWork/EJORM2/37-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWo
+rk/EJORM2/45-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/46-
+eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/47-eps-converted
+-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/48-eps-converted-to.pdf> <C:/
+Users/DJK/Desktop/MyPaperWork/EJORM2/57-eps-converted-to.pdf> <C:/Users/DJK/Des
+ktop/MyPaperWork/EJORM2/70-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperW
+ork/EJORM2/68-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/80
+-eps-converted-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/78-eps-converte
+d-to.pdf> <C:/Users/DJK/Desktop/MyPaperWork/EJORM2/90-eps-converted-to.pdf>] [3
+2]
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 1445.
+ [33]
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 1445.
+
+(C:\Users\DJK\Desktop\MyPaperWork\EJORM2\EJOR-Supply.aux)
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 1445.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 1445.
+
+Package rerunfilecheck Info: File `EJOR-Supply.out' has not changed.
+(rerunfilecheck)             Checksum: C9D65A36BA063D7494DA2274A1D1A4CE;725.
+ ) 
+Here is how much of TeX's memory you used:
+ 15451 strings out of 495354
+ 239313 string characters out of 3183860
+ 385967 words of memory out of 3000000
+ 18146 multiletter control sequences out of 15000+200000
+ 71723 words of font info for 173 fonts, out of 3000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 42i,14n,43p,1418b,549s stack positions out of 5000i,500n,10000p,200000b,50000s
+{D:/CTEX/MiKTeX/fonts/enc/dvips/fontname/8r.enc}<D:/CTEX/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmtt10.pfb><D:/CTEX/MiKTeX/fonts/type1/public/amsfonts/cm/cmt
+t8.pfb><D:/CTEX/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt9.pfb><D:/CTEX/MiKTeX
+/fonts/type1/public/amsfonts/symbols/msam10.pfb><D:/CTEX/MiKTeX/fonts/type1/pub
+lic/amsfonts/symbols/msam5.pfb><D:/CTEX/MiKTeX/fonts/type1/public/amsfonts/symb
+ols/msam7.pfb><D:/CTEX/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><D
+:/CTEX/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm5.pfb><D:/CTEX/MiKTeX/fon
+ts/type1/public/amsfonts/symbols/msbm7.pfb><D:/CTEX/MiKTeX/fonts/type1/public/t
+xfonts/rtxb.pfb><D:/CTEX/MiKTeX/fonts/type1/public/txfonts/rtxbmi.pfb><D:/CTEX/
+MiKTeX/fonts/type1/public/txfonts/rtxmi.pfb><D:/CTEX/MiKTeX/fonts/type1/public/
+txfonts/rtxr.pfb><D:/CTEX/MiKTeX/fonts/type1/public/txfonts/txex.pfb><D:/CTEX/M
+iKTeX/fonts/type1/public/txfonts/txsy.pfb><D:/CTEX/MiKTeX/fonts/type1/public/tx
+fonts/txsyc.pfb><D:/CTEX/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><D:/CTEX/MiKTe
+X/fonts/type1/urw/times/utmbi8a.pfb><D:/CTEX/MiKTeX/fonts/type1/urw/times/utmr8
+a.pfb><D:/CTEX/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on EJOR-Supply.pdf (33 pages, 666214 bytes).
+PDF statistics:
+ 832 PDF objects out of 1000 (max. 8388607)
+ 124 named destinations out of 1000 (max. 500000)
+ 281 words of extra memory for PDF output out of 10000 (max. 10000000)
+

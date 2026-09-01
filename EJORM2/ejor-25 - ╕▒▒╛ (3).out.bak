@@ -1,0 +1,10 @@
+\BOOKMARK [1][-]{section.1}{Introduction}{}% 1
+\BOOKMARK [1][-]{section.2}{Preliminaries}{}% 2
+\BOOKMARK [1][-]{section.3}{SVM model development}{}% 3
+\BOOKMARK [1][-]{section.4}{Solution method and convergence}{}% 4
+\BOOKMARK [1][-]{section.5}{Numerical experiments}{}% 5
+\BOOKMARK [2][-]{subsection.5.1}{Numerical experiments on two-dimensional artificial data}{section.5}% 6
+\BOOKMARK [2][-]{subsection.5.2}{Numerical experiments on real UCI open database}{section.5}% 7
+\BOOKMARK [2][-]{subsection.5.3}{Numerical experiments on large-scale datasets}{section.5}% 8
+\BOOKMARK [2][-]{subsection.5.4}{Numerical experiments on MNIST dataset with outilers}{section.5}% 9
+\BOOKMARK [1][-]{section.6}{Conclusion}{}% 10

@@ -1,0 +1,1486 @@
+%%
+%% Copyright 2007-2024 Elsevier Ltd
+%%
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%%
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%%
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%%
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+%\documentclass[preprint,10pt,authoryear]{elsarticle}
+\documentclass[final,1p,times,authoryear]{elsarticle}
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times,authoryear]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+
+\usepackage{natbib}
+\usepackage{amssymb,amsmath,graphicx,acronym,amsfonts,color,epstopdf,longtable,caption,makecell,amsthm,bm}
+\usepackage{amsfonts,ifpdf,dsfont,slashbox,longtable,booktabs}
+\usepackage[noend]{algpseudocode}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[colorlinks,linkcolor=red,anchorcolor=blue, citecolor=green]{hyperref}
+\biboptions{numbers,sort&compress}
+
+
+
+\renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
+\renewcommand{\thesection}{\arabic{section}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{AssFumption}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{algorithm}{Algorithm}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{definition}{Definition}
+\newtheorem{assum}{Assumption}[section]
+\newtheorem{problem}{Problem}[section]
+
+\renewcommand{\theassumption}{\arabic{section}.\arabic{assumption}}
+\renewcommand{\thetheorem}{\arabic{section}.\arabic{theorem}}
+\renewcommand{\thealgorithm}{\arabic{section}.\arabic{algorithm}}
+\renewcommand{\theexample}{\arabic{section}.\arabic{example}}
+\renewcommand{\theconjecture}{\arabic{section}.\arabic{conjecture}}
+\renewcommand{\thecorollary}{\arabic{section}.\arabic{corollary}}
+\renewcommand{\theproposition}{\arabic{section}.\arabic{proposition}}
+\renewcommand{\thelemma}{\arabic{section}.\arabic{lemma}}
+\renewcommand{\thedefinition}{\arabic{section}.\arabic{definition}}
+\renewcommand{\theproblem}{\arabic{section}.\arabic{problem}}
+\renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+\newtheorem{Remark}{Remark}[section]\renewcommand{\thetheorem}{\arabic{section}.\arabic{theorem}}
+
+\setlength{\topmargin}{-20pt} \setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt} \setlength{\textwidth}{480pt}
+\setlength{\textheight}{600pt}
+\renewcommand{\baselinestretch}{1.5}
+\def\qed{\hfill {$\Box$} \medskip}
+\def\eqed{\eqno\Box}
+\def\proof{{\noindent\bf Proof.~~}}
+\def\qed{\hfill {$\Box$} \medskip}
+\def\R{\mathbb{R}}
+\def\A{\textbf{\textit{A}}}
+\def\B{\textbf{\textit{B}}}
+\def\g{\textbf{\textit{g}}}
+\def\Q{\textbf{\textit{Q}}}
+\def\I{\textbf{\textit{I}}}
+\def\X{\textbf{\textit{X}}}
+\def\Y{\textbf{\textit{Y}}}
+\def\M{\textbf{\textit{M}}}
+%\def\L{\textbf{\textit{L}}}
+\def\b{\textbf{\textit{b}}}
+\def\d{\textbf{\textit{d}}}
+\def\W{\textbf{\textit{W}}}
+\def\diag{\rm diag}
+\def\0{{\bf 0}}
+\def\e{{\bf e}}
+\def\P{\mathbb{P}}
+\def\N{\mathbb{N}}
+\def\tr{{\rm tr}}
+\def\x{\textbf{\textit{x}}}
+\def\y{\textbf{\textit{y}}}
+\def\w{\textbf{\textit{w}}}
+\def\U{\textbf{\textit{U}}}
+\def\C{\textbf{\textit{C}}}
+\def\u{\textbf{\textit{u}}}
+%\def\v{\textbf{\textit{v}}}
+\def\z{\textbf{\textit{z}}}
+\def\s{\textbf{\textit{s}}}
+\def\PP{{\mathcal{P}}}
+\def\RR{{\mathcal{R}}}
+\def\H{{\mathcal{H}}}
+\def\Prox{{\rm Prox}}
+
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{European Journal of Operational Research}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{A Novel Support Vector Machine with Hillside Loss and Margin Distribution} %% Article title
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+\author[1]{Yiju Wang} %% Author nam
+\ead{wyijumail@163.com}
+\author[1]{Jiakang Du} %% Author name
+\ead{djkang542@126.com}
+%% Author affiliation
+\affiliation[1]{organization={School of Management Science},%Department and Organization
+            addressline={Qufu Normal University},
+            city={Rizhao},
+            postcode={276800},
+            state={Shandong},
+            country={China}}
+\author[2]{Yuanhai Shao} %% Author name
+\ead{shaoyuanhai21@163.com}
+%% Author affiliation
+\affiliation[2]{organization={School of Mathematics and Statistics},%Department and Organization
+            addressline={Hainan University},
+            city={Haikou},
+            postcode={570228},
+            state={Hainan},
+            country={China}}
+
+\begin{abstract}
+By introducing a hillside loss function for outliers and based on the margin distribution of the observations, we establish a novel support vector machine (SVM) optimization model for binary classification problem which has the following nice features: First, the margin distributions of two categories of observations are taken into considerations which makes the model deeply utilize the geometric structure of the observations; Second, the newly introduced hillside loss function is smooth and bounded, and makes the effect of the outlier on the resulted classifier decreases with the severity of the outlier which enhances the robustness of the classifier against outliers. By exploring the structure of the SVM optimization model, we develop a solution method for the model which has lower complexity and hence can be applied in solving classification problems with a larger number of samples. The given computational experiments made on simulated data and real-world data show that the resulted classifier ignores the outliers effectively, especially for the scenario that the outliers are asymmetrically distributed. \end{abstract}
+
+%%Graphical abstract
+%\begin{graphicalabstract}
+%%\includegraphics{grabs}
+%\end{graphicalabstract}
+
+%%Research highlights
+%\begin{highlights}
+%\item A novel SVM optimization model with hillside loss function and margin distribution is proposed for binary classification problem.
+%
+%\item By exploring the structure of the new SVM model, a globally convergent solution method with low complexity and higher efficiency is proposed.
+%
+%\item Based on the given computational experiments on simulated data and real-world data, the new SVM model shows great robustness against the outliers and it can be applied to classification problems with larger number samples.
+%\end{highlights}
+
+%% Keywords
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+Support vector machine \sep margin distribution \sep hillside loss function\sep outliers
+%% PACS codes here, in the form: \PACS code \sep code
+\MSC[2008] 90B45 \sep 90C60 \sep 49M0
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+The support vector machine (SVM) is a supervised machine learning algorithm tracing back to the seminal contribution of \cite{Vap95}, which has been successfully applied in areas such as capital allocation \citep{Islip25}, medical image analysis \citep{anwar18}, personal credit scoring \citep{Gao21} and pattern classification \citep{Jain24}. Due to this, the SVM is gaining increasing attention of optimization and statistics researchers, and various optimization models and efficient solution methods are proposed, see e.g., \cite{gam21}.
+
+Given a training data set whose each data is tagged by one of two distinct labels, the goal of the SVM is to detect a hyperplane according to which the category of a new observation can be correctly labeled \citep{Cor95}. The seminal mathematical model of the problem is the hard margin-based SVM \citep{Vap95} which is based on maximizing the distance between two supporting hyperplanes. An underlying hypothesis of the model is that the two categories of observations can be strictly separated. Considering the heterogeneous data points may be interwoven with each other such that the two categories of observations can not be strictly separated, Cortes and Vapnik \citep{Cor95} proposed a soft margin-based SVM model by making a trade-off between maximizing the margin and minimizing the misclassification error. To improve the accuracy of the model, several variants and extensions are devised, e.g., the kernel-based nonlinear support vector machine \citep{bose92}, the twin support vector machine \citep{Shao11} and the quadratic surface support vector machine \citep{wang25}.
+
+The traditional SVM models, i.e., the hard-/soft-margin based SVM, aim to maximize the minimum margin, i.e., maximizes the smallest distance from the samples to the classification boundary. Recent theoretical results, however, disclosed that maximizing the minimum margin does not necessarily lead to better generalization performance of the classifier, and instead, the margin distribution is more crucial \citep{gao13,rey06}. Based on this, a margin distribution based SVM is proposed by maximizing the mean margin and minimizing the margin variance \citep{Li18,zhang14}. Due to its strong generalization performance, the method has drawn much attention of researchers' and some breakthroughs have been achieved \citep{ Hu25,Wang22,zhang19,Zhou16}.
+
+On the other hand, the choice of the loss function used for controlling the misclassification error plays a crucial role in the performance of the classifiers \citep{Brook11}. For this, the earliest and widely used loss function is the hinge loss function \citep{Cor95}. However, the resulting classifier lacks robustness against outliers due to the unboundedness of the function \citep{san25}. Alternatively, some bounded yet non-convex loss functions are introduced, e.g., smooth huberized hinge loss function \citep{Wang08}, pinball loss function \citep{Jumu13}, ramp loss function \citep{Col06,Bal20}, truncated hinge loss function \citep{Wu07}, truncated huber loss function \citep{Wang23} and 0-1 loss function \citep{Wang21}. The numerical experiments show strong robustness of the resulting classifiers against noise and outliers. However, most of the resulting SVM optimization models are typically non-differentiable and they exhibit computational challenges. Further, the impact of the outliers on the resulting classifier does not decrease with the severity of outliers. To overcome these faults, we introduce a new type of loss function which is smooth, bounded and the impact of outliers on the classifier will gradually decrease with the severity of outliers.
+
+This paper further considers the margin distribution based SVM model. In particular, by maximizing the margin mean and minimizing the margin deviation of the observations to the separating hyperlane, we establish a new SVM optimization model. To enhance the robustness of the classifier against outliers, we introduce a new type of loss function, called hillside loss function, into the model. Compared with the conventional SVM models, the most commonly used regularization term $\frac12\|\w\|^2$ corresponding to the distance between two supporting hyperplanes is removed from the objective function, and the new model deeply utilize the geometric structure of the observations. Further, the new loss function can not only efficiently handle interwoven samples as the conventional hinge loss function but also mitigate the influence of the grievous outliers which enhances the robustness of the resulted classifier, particularly for the case that outliers are asymmetrically distributed. By exploring the structure of the optimization model, we design an efficient solution method for the model. The performance of the proposed model and the efficiency of the solution method are validated through numerical experiments on simulated data and real-world data.
+
+The remainder of this paper is organized as follows. Section 2 gives a brief review on the SVM, introduces a type of hillside loss function and makes a comparison with the commonly used loss functions. Section 3 presents a new type of SVM optimization model based on the margin distribution of the training data and the new loss function. Section 4 outlines the solution method for solving the proposed model and establishes its global convergence. Section 5 presents some numerical experiments on simulated data and real-world data to test the validity of the proposed model and efficiency of the solution method. Some conclusions are drawn in last section.
+
+To end this section, we list some notations used in the subsequent analysis. We use $\e$ to denote vector of all ones in the appropriate dimension.  For $\x\in\R^n$, we use $\x_+$ to denote the vector whose each entry is the maximum of the corresponding entry and zero. For positive integer $m$, we use $[m]$ to denote the index set $\{1, 2, \cdots, m\}$.
+
+\section{Preliminaries}
+To elaborate the robustness of the new established SVM model, we give a brief introduction to the SVM.
+For given training set $\{(\x_i, y_i)\}_1^m$ consisting of data points $\x_i\in \R^n$ and labels $y_i\in\{1,-1\}$, $i\in [m]$, the objective of the SVM is to identify hyperplane $\w^\top \x+b=0$ with $\w \in \R^n$ and $b\in \R$ such that the two different categories of observations are separated with a maximal margin. This is formulated as the following quadratic programming \citep{Vap95}
+$$\begin{aligned}\min_{\w,b}\quad&\frac12\|\w\|^2\\
+{\rm s.t.}\quad&y_i(\w^\top \x_i+b)\geqslant 1,\quad i\in[m]\notag
+\end{aligned}$$ The optimization problem is called hard-margin SVM model and it can be efficiently solved by the state-of-the-art optimization solvers \citep{Noce06}.
+
+Generally, two classes of training data can not be strictly separated, that is, the heterogeneous data points may be interwoven with each other. To address this situation, slack variables are introduced by allowing certain misclassification errors and this yields the following soft-margin based SVM optimization model \citep{Cor95}
+\begin{align}\label{e201}
+\min_{\w,b,\xi_i}\quad&\frac12\|\w\|^2+C\sum_{i=1}^{m}\xi_i\notag\\
+{\rm s.t.}\quad&y_i(\w^\top \x_i+b)\geqslant 1-\xi_i,\quad i\in[m]\\
+&\xi_i\geqslant0, \quad i\in[m]\notag
+\end{align}
+where parameter $C>0$ is a tradeoff between maximizing the separation margin and minimizing the classification error.
+
+The SVM model encompasses minimizing empirical risk and minimizing structural risk \citep{Vap95}. It is known that empirical risk pertains to the classification error of the model, while structural risk is reflected by the complexity of the model. Note that the introduction of the structural risk can mitigate empirical risk by preventing the model from overfitting and hence increase the generalization performance of the classifier. As for model (\ref{e201}), term $C \sum\limits_{i=1}^n \xi_i$ represents the empirical risk and term $\frac{1}{2}||\w||^2$ quantifies the model complexity. Surely, minimizing the latter term means maximizing the separating margin, i.e., minimizing the structural risk. Thus, soft-margin SVM model (\ref{e201}) minimizes the structural risk and the empirical risk simultaneously. The hard-margin SVM and the soft-margin SVM are recognized as their outstanding generalization performance by maximizing the minimum margin between two different categories of training data. However, it is shown that it is the margin distribution rather than the minimum margin that is more crucial to the generalization performance \citep{gao13}. Inspired by this, \citet{zhang14} proposed a large margin distribution based SVM model. In particular, for sample $(\x_i, y_i)$, $i\in[m],$ its margin is defined as \citep{Vap95}
+$$\gamma_i = {y_i \w^\top \x_i}.$$ Correspondingly, the margin mean and variance of the training data are respectively defined as
+$$\bar\mu=\frac{1}{m} \sum_{i=1}^{m} y_i \w^\top \x_i, \qquad \bar\Sigma = \frac{1}{m} \sum_{i=1}^{m} \left(y_i \w^\top \x_i - \bar\mu \right)^2.$$
+
+Based on maximizing the margin mean and minimizing the margin variance, we can obtain the following SVM optimization model \citep{zhang14}
+\begin{align}\label{e202}
+\min_{\w,b,\xi_i}\quad&\frac12 \|\w\|^2+\tau_1\bar\Sigma-\tau_2\bar\mu+C\sum_{i=1}^{m}\xi_i\\
+{\rm s.t.}\quad& y_i\w^\top \phi(\x_i)\geqslant 1-\xi_i,\quad i\in[m]\notag\\
+&\xi_i\geqslant0, \quad i\in[m]\notag
+\end{align}
+where $\phi(\x)$ is a feature mapping of $\x$ induced by certain kernel $K$ such that $K(\x_i, \x_j) = \phi(\x_i)^\top \phi(\x_j)$ for $i\ne j\in[m]$, and
+parameters $\tau_1, \tau_2>0$ are used to tradeoff the margin variance and the margin mean.
+
+It is shown that \citep{zhang19} the generalization performance of model (\ref{e201}) stems from the top-$p$ margin, i.e. the $p$-th smallest values of all margins belonging to $\{y_i(\w^\top \x_i + b), i\in[m]\}$. That is, model (\ref{e201}) only considers the single-point margin and this may result in a poor performance of the classifier in certain cases. In contrast, the entire margin information is incorporated into model (\ref{e202}), hence the model can effectively reduce the possibility of drawing an erroneous conclusion. Nevertheless, it is uneasy to find a suitable feature mapping $\phi(\cdot)$ involved in model (2.2). Hereto, we define a new margin which reflects the distance of the positive training data to separating plane $\w^\top \x+b=0$ from the ``positive" side and that of the negative training data to the separating plane from the ``negative" side. Then, by maximizing the new margin mean and minimizing the new margin deviation, we can establish a new type of SVM optimization model.
+To enhance the robustness of the model, we further introduce a new type of loss function.
+
+Note that the commonly used loss functions for outliers involved in traditional SVM models are hinge loss function \citep{Cor95}, ramp loss function \citep{Col06}, 0-1 loss function \citep{Wang21} and truncated huber loss \citep{Wang23} which are given below. $$\begin{aligned}
+&\ell_{\rm hinge}(t) = \begin{cases} t, & t \geqslant 0, \\0, & t< 0,\end{cases}\qquad \qquad\quad \ell_{\rm ramp}(t) = \begin{cases}1, & t > 1,\\ t, & t \in[0,1], \\0, & t< 0,\end{cases}\\[2mm]
+&\ell_{0,1}(t) = \begin{cases}1, & t > 0,\\0, & t\leqslant 0,\end{cases}\qquad\qquad\quad\ell^\delta_{\rm truncated~huber}(t) = \begin{cases}
+1, & t > 1 + \delta/2, \\ t - \delta/2, & t \in [\delta, 1+\delta/2], \\
+\frac{t^2}{2\delta}, & t \in [0, \delta), \\
+0, & t < 0,\end{cases}
+\end{aligned}$$
+where $\delta\in(0,2)$ is a parameter used to adjust the inflection point and the loss size. See (a)-(d) of Fig. \ref{f201} for images of the loss functions.
+Generally, the latter three loss functions are sparser or more robust against outliers than the hinge loss function. However, these three functions are nonsmooth which makes the resulting SVM optimization model uneasy to solve. To keep the smoothness of the loss function and simultaneously enhance the robustness of the classifier against outliers, we introduce the following loss function,
+$$\ell^\tau_{\rm hill}(t) = \begin{cases}te^{-\tau t}, & t > 0,\\0, & t\leqslant 0,\end{cases}\eqno(2.3)$$
+where $\tau>0$ is a parameter to adjust the loss size.
+
+As the image of the loss function resembles a hillside (see (e) in Fig. \ref{f201}), we call it hillside loss function. Compared with the existing loss functions, the hillside loss function is smooth and bounded. More importantly, the impact of the outlier on the resulted classifier decreases with its severity and hence it enhances the robustness of the classifier, particularly for the scenario that the outliers are asymmetrically distributed. Below is a brief theoretical analysis on this.
+
+It is well known that outliers, i.e., the samples that deviates from the class which it belongs to, are common for many practical classification problems and they are usually asymmetrically distributed. Certainly, these kind of outliers would result in a severe bias of the classifier for classical SVM model and hence cause more classification errors. Thus, diminishing the impact of the outliers on the classifier is an important and hard issue. For this, \cite{Brook11} proposed ramp loss function and \cite{Wang21} applied 0-1 loss function in their SVM model. However, these loss functions do not completely eliminate the impact of the grievous outliers on the resulting classifier. In contrast, the hillside loss can ignore the impact of this kind of outliers, and thus the corresponding classifier may exhibit great robustness against outliers.
+
+\begin{figure}[H]
+   \centering
+\includegraphics[width=0.28\textwidth]{f200.eps}\qquad
+\includegraphics[width=0.28\textwidth]{f201.eps}\qquad
+\includegraphics[width=0.28\textwidth]{f203.eps}\qquad
+\includegraphics[width=0.28\textwidth]{f202.eps}\qquad
+\includegraphics[width=0.28\textwidth]{f204.eps}
+\caption{(a) Hinge loss, (b) Ramp loss,  (c) 0-1 loss, (d) Truncated Huber loss, (e) Hillside loss.}
+\label{f201}
+\end{figure}
+
+\begin{figure}[H]
+   \centering
+\includegraphics[width=0.52\textwidth]{int_major.eps}\qquad
+\caption{The impact of outliers on classifiers with different loss functions}
+\label{f202}
+\end{figure}
+
+To illustrate the effect of outliers on classifiers based on different loss functions, we present an illustration in Fig. \ref{f202}, from which we can see that in the presence of a large number of grievous outliers, the classifier based on ramp loss function exhibits some robustness compared to that based on hinge loss function, but it is still affected by outliers, whereas the classifier based on hillside loss function is nearly unaffected.
+
+
+\setcounter{equation}{0}
+\section{SVM model development}
+
+For pre-labeled training data set $\{(\x_i, y_i)\}_1^m$ consisting of data points $\x_i\in \R^n$ and labels $y_i\in\{1,-1\}$, $i\in[m]$, to establish our SVM optimization model, we need the following notations.
+$$\begin{aligned}
+    \A &\stackrel{\triangle}{=}[y_1 \x_1 , y_2 \x_2 \, \cdots \, y_m \x_m]^\top, \\
+    \X &\stackrel{\triangle}{=} [\x_1, \cdots, \x_m]^\top,\notag\\
+    \y &\stackrel{\triangle}{=} (y_1, y_2, \cdots, y_m)^\top.\notag\\
+\end{aligned}$$
+
+For hyperplane $\w^\top\x+b =0$, the margin of training sample $(\x_i, y_i)$ corresponding to it is defined as
+$$\gamma_i = y_i(\w^\top \x_i+b),\quad i\in[m],$$ which is positive when the training samples are corrected separated. Further, if $\w$ is $L_2$-normalized, then this margin is the distance of sample $\x_i$ to hyperplane $\w^\top \x +b =0$ \citep{Noce06}. Certainly, $$\mu=\frac{1}{m}\sum_{i=1}^{m} y_i(\w^\top \x_i+b)=\frac{1}{m}\y^\top\X\w+\frac b m \e^\top \y\eqno(3.1)$$ can be defined as the margin mean of all training samples corresponding to the hyperplane, which is the average distance of all samples to the decision hyperplane. Accordingly,
+$$\begin{aligned}
+\Sigma &= \frac{1}{m} \sum_{i=1}^{m} \left(y_i (\w^\top \x_i+b) - \mu\right)^2\\
+& =\frac{1}{m} \left(\sum_{i=1}^{m} (\w^\top \x_i+b)^2  \right) - \mu^2\\
+& =\frac{1}{m}(\w^\top \X^\top \X \w + 2 b \e^\top \X \w + b^2 m)- \frac{1}{m^2} \left( \w^\top \X^\top \y \y^\top \X \w + 2 b \e^\top \y \y^\top \X \w+ b^2 (\e^\top \y)^2 \right)\\
+& =\w^\top \X^\top \left( \frac{m I - \y\y^\top}{m^2} \right) \X\w +  \frac{2b}{m^2}(m\e^\top - \e^\top\y\y^\top)\X\w + b^2 \left(1-\frac{(\e^\top\y)^2}{m^2}\right),
+\end{aligned}\eqno(3.2)$$
+can be defined as the margin variance of all training samples which reflects the dispersion of the samples. Then, based on maximizing the margin mean and minimizing the margin variance, and by taking the penalty of the outliers to the classification via hillside loss function (2.3) into consideration, we can obtain the following SVM optimization model
+$$\begin{aligned}
+\min_{\w,b}\quad&\tau_1\Sigma - \tau_2\mu+ C\sum_{i=1}^m \ell_{\rm hill}^\tau(1 - y_i (\w^\top\x_i+b))\\
+{\rm s.t.}\quad&\|\w\|^2 =1
+\end{aligned}\eqno(3.3)$$
+ where parameters $\tau_1,\tau_2>0$ are used to balance the margin's variance and mean of the training data and hence ensure the generalization performance of the SVM model, parameter $C >0$ is a penalty factor used to decrease the empirical loss and hence prevent the model from overfitting of the training data, parameter $\tau > 0$ is used to adjust the loss magnitude of outliers. Certainly, if some of these parameters are taken too large, then the impact of the terms corresponding to the other parameters on the model will be decreased. In particular, an unsuitable choice of the parameters will lead to an invalid classifier. In our numerical experiments given in Section 5, all parameters are carefully chosen via grid searching and multi-fold cross-validation.
+
+Compared with conventional SVM optimization models, e.g., models (\ref{e201})-(\ref{e202}), the most notable feature is that the regularization term $\frac12\|\w\|^2$ used to prevent the model from over-fitting is removed from the objective function. Further, the proposed model fully utilizes the geometric structure of the training data just as the hard margin SVM optimization model (\ref{e201}). Hence, we may look forward to a good performance of the resulted classifier.
+
+Now, we make some elementary manipulations on the model to make it more concise. In particular, substituting $\mu$ and $\Sigma$ defined in (3.1)-(3.2) and the hillside loss function (2.3) into the model gives
+$$\begin{aligned}
+\min_{\w,b,\xi_i}\quad& \tau_1\left(\w^\top \X^\top \left( \frac{m\I - \y\y^\top}{m^2} \right) \X \w + \frac{2b}{m^2}(m \e^\top - \e^\top\y\y^\top)\X\w + b^2(1-\frac{(\e^\top\y)^2}{m^2})\right)- \tau_2\left(\frac{1}{m} \y^\top\X\w + \frac b m \e^\top \y\right)+ C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}\\
+ {\rm s.t.}\quad&\|\w\|^2 =1\\
+ & y_i (\w^\top\x_i+b)\geqslant1-\xi_i,\quad i\in[m]\\
+ & \xi_i\geqslant0,\quad i\in[m]
+\end{aligned}$$
+and this can further be simplified as
+$$\begin{aligned}
+\min_{\w,b,\xi_i}\quad&\w^\top \X^\top \left( \frac{\tau_1(m \I - \y\y^\top)}{m^2} \right) \X \w + \w^\top\X^\top \left(\frac{2b\tau_1}{m^2}(m\e - \e\y^\top\y)- \frac{\tau_2}{m} \y\right)+ \tau_1b^2(1-\frac{(\e^\top\y)^2}{m^2})-\frac{\tau_2b}{m}\e^\top \y + C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}\\
+ {\rm s.t.}\quad&\|\w\|^2 =1\\
+ & y_i (\w^\top\x_i+b)\geqslant1-\xi_i,\quad i\in[m]\\
+ & \xi_i\geqslant0,\quad i\in[m]
+\end{aligned}$$
+
+Denote $$\begin{aligned}&\Q=\X^\top \left( \frac{2\tau_1(m \I - \y\y^\top)}{ m^2} \right) \X,\\
+&\g_1 = \frac{\tau_2}{m} \X^\top\y, \quad \g_2 = \frac{2}{m^2}\X^\top(m\e - \e\y^\top\y), \\
+&\lambda_1 = 2\tau_1\Big(1-\frac{(\e^\top\y)^2}{m^2}\Big), \qquad \lambda_2 =\frac{\tau_2\e^\top \y}{m},\\
+&\bm\xi=(\xi_1,\xi_2,\cdots,\xi_m)^\top.\end{aligned}$$
+Then we can obtain a concise version of the proposed model
+$$\begin{aligned}
+\min_{\w,b,\bm\xi}\quad& \frac12\w^\top \Q \w - \w^\top \g_1+b\w^\top \g_2 + \frac12\lambda_1 b^2- \lambda_2 b+C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}\\
+ {\rm s.t.}\quad&\|\w\|^2 = 1\\
+ &\A\w + b\y \geqslant \e - \bm\xi\\
+  \quad &\bm\xi\geqslant 0
+\end{aligned}\eqno(3.4)$$
+
+In the following, we make an estimation to the generalization error of the proposed model via Rademacher complexity \citep{Ang03,One12}.
+
+For dataset $\{(\x_i, y_i)\}_{i=1}^m$ with $\x\in \R^n, y\in \mathcal{Y}:=\{-1,1\}$ in which all samples obey some independent and identically distribution $\mathbb{P}$ , to estimate the generalization ability of classifier $h : \R^n\to\mathcal{Y}_h\in \R$ chosen in classification function set $\H$, we consider the generalization error of loss function $\ell: \mathcal{Y}_h\times \mathcal{Y} \to[0, 1]$ given by $$L(h(\x),y) =\mathbb{E}_{(\x, y) \sim \mathbb{P}} [\ell(h(\x), y)]:\mathcal{Y}_h\times \mathcal{Y}\rightarrow [0, 1].$$
+
+As the generalization error is hard to compute since the distribution of the originated data is unknown, we make the following empirical estimate $$\hat{L}_m(h)=\frac{1}{m}\sum\limits_{i=1}^m\ell(h(\x_i), y_i)$$ and analyze the behavior of the generalization performance bias via $\sup\limits_{h \in \H}\{L(h)-\hat{L}_m(h)\}$. Note that, for confidence $\delta\in(0,1)$, the following bound for generalization error $L(h)$ holds with probability $(1-\delta)$ \citep{Bar02}
+$$L(h) \leqslant \hat{L}_m(h) + \hat{C}(\H) + 3 \sqrt{\frac{\log(2/\delta)}{2m}}, \quad \forall h \in \H,\eqno(3.5)$$
+where $$
+ \hat{C}(\H) = \mathbb{E}_\sigma \sup_{h \in \H} \frac{2}{m} \sum_{i=1}^m \sigma_i\ell(h(\x_i), y_i)$$
+is the complexity of classification function set $\H$, and $\sigma_i, i\in[m]$, are $\{-1, +1\}$-valued random variables which obey an independent and uniform distribution.
+Specifically, for SVM model (3.4), we have the following conclusion.
+
+\begin{theorem} Let $\{(\x_i, y_i)\}_1^m$ be a binary classification training data set and $\H = \{ h(\x) = \w^\top\x + b:\|\w\|= 1\}$ be the linear separating hyperplane set  generated by SVM model (3.4). Then for any $\delta > 0$ and $h \in \H$, the following generalization error bound via Rademacher complexity holds with probability at least $(1-\delta)$
+$$\begin{aligned}
+L(h) \leqslant \hat{L}_m(h) +  \frac{r e^{\frac12}}{\sqrt{m}} + 3 \sqrt{\frac{\ln(2/\delta)}{2m}}.
+\end{aligned}$$
+\end{theorem}
+\proof  For general linear binary SVM classifier $h(\x) = \w^\top \x + b$ with $h\in \H=\{\w : \R^n, \|\w\| \leqslant \Lambda \in [0,\infty)\}$ and $b \in \R$, suppose loss function $\ell(h(\x) ,\y)$ is Lipschitz continuous with Lipschitz constant $L_\ell$. Then by Talagrand Lemma \citep{Tala05}, the complexity of classifier $h\in \H$ can be upper bounded by the Rademacher complexity,
+$$\qquad \qquad \qquad \qquad \qquad \qquad \begin{aligned}
+\hat{C} (\H) =& \mathbb{E}_\sigma \sup_{h \in \H} \frac{2}{m} \sum_{i=1}^m \sigma_i\ell(h(\x_i), y_i)\\
+\leqslant&\mathbb{E}_\sigma \sup_{h \in \H} \frac{2L_\ell}{m} \sum_{i=1}^m \sigma_i h(\x_i)\\
+=& \frac{2L_\ell}{m}\mathbb{E}_\sigma\sup_{\|\w\|\leqslant\Lambda} \sum_{i=1}^m \sigma_i \w^\top \x_i + \frac{2L_\ell}{m} \mathbb{E}_\sigma  \sum_{i=1}^m \sigma_i b\\
+=&\frac{2L_\ell}{m}\mathbb{E}_\sigma \sup_{\|\w\|\leqslant\Lambda} \sum_{i=1}^m \sigma_i \w^\top \x_i\\
+\leqslant& \frac{2\Lambda L_\ell}{m}  \mathbb{E}_\sigma \|\sum_{i=1}^m \sigma_i\x_i\|\\
+\leqslant& \frac{2\Lambda L_\ell}{m}  \sqrt{\sum_{i=1}^m\|\x_i\|^2},\qquad\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad  (3.6)
+\end{aligned}$$
+where the last equality follows from the fact that $\mathbb{E}_\sigma\sum\limits_{i=1}^m\sigma_ib= 0$ due to that $\sigma_i$, $i \in [m]$ are random variables taking values in $\{-1, +1\}$ and obey an independent and uniform distribution, and the last inequality follows from Khintchine-Kahane inequality \citep{Haa81}.
+
+Without loss of generality, we assume that all samples are in the sphere with radius $r$, i.e., $\|\x_i\| \leqslant r$ for $i\in [m]$. Then, it follows from inequality (3.6) that $$\begin{aligned}
+\hat{C}(\H) \leqslant \frac{2r \Lambda L_\ell}{\sqrt{m}}.
+\end{aligned}\eqno(3.7)$$
+
+Denote the hillside loss function involved in SVM model (3.4) as  $\ell(h(\x), y) = \max(0, te^{-\tau t})$ with $t = 1 - y h(\x)$. Then it is Lipschitz continuous with constant $L_\ell = \frac12 e^{\frac12}$. Substituting $L_\ell = \frac12 e^{\frac12}$ and $\Lambda=1$ into (3.7) yields the Rademacher complexity of model (3.4)
+$$\begin{aligned}
+\hat{C}(\H) \leqslant \frac{r e^{\frac12}}{\sqrt{m}}.
+\end{aligned}$$
+
+Then for any confidence $\delta\in(0,1)$, it follows from (3.5) that the following generalization error bound of SVM model (3.4) holds with probability at least $(1-\delta)$,
+$$L(h) \leqslant \hat{L}_m(h) + \frac{r e^{\frac12}}{\sqrt{m}}+ 3\sqrt{\frac{\log(2/\delta)}{m}}, \quad \forall h \in \H.\eqno{\Box}$$
+
+The conclusion says that the generalization error of SVM model (3.4) is bounded by three components, i.e., the average empirical loss of model (3.4), a term related to the upper bound of the margin, and a supplementary term derived from McDiarmid inequality. Surely, reducing $r$ or increasing $m$ can yield a more tight generalization error bound.
+
+In contrast, for SVM model (2.1), its hinge-loss function $\ell(h(\x), y)=\max(0, 1-y h(\x))$ is Lipschitz continuous with constant $L_{\rm hinge} = 1$. By (3.7), the Rademacher complexity of the SVM model satisfies that
+$$\begin{aligned}
+\hat{C}(\H) \leqslant \frac{2r \Lambda}{\sqrt{m}}.
+\end{aligned}$$
+Thus, the generalization error bound of SVM model (2.1) is less than that of SVM model (3.4) only if the complexity of model (2.1) satisfies that $\Lambda \leqslant \frac12 e^{\frac12}$.
+
+\setcounter{equation}{0}
+\section{Solution method and convergence}
+In this section, we propose a numerical solution method for SVM optimization model (3.4). To make the model be more easily tractable, we introduce nonnegative variable $\s$ into the inequality constraint to yield
+
+$$\begin{aligned}
+\min_{\w,b,\bm\xi,\s}\quad& \frac12\w^\top \Q \w - \w^\top \g_1+b\w^\top \g_2 + \frac12\lambda_1 b^2- \lambda_2 b+C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}\\
+ {\rm s.t.}~\quad& \|\w\|^2 =1\\
+ &\A\w + b\y -\e + \bm\xi = \s\\
+  \quad &\bm\xi\geqslant 0, \s \geqslant 0
+\end{aligned}$$
+
+This constrained minimization problem is smooth, hence it can be efficiently solved by the state-of-the-art optimization method \citep{Noce06}. However, as the scale of the problem may be huge and the optimization model has a special structure, we will combine the proximal point operator and alternating minimization method with the exterior penalty function to solve it. To this end, we associate a nonnegative parameter $\sigma$ with the linear equality constraint to yield the following exterior-penalty-function-based optimization version
+$$\begin{aligned}\label{e402}\min_{\w\in {\bf B}_{\bm 0, 1},b\in \mathbb{R}\atop\bm\xi\geqslant 0, \s \geqslant 0}&\ P_\sigma(\bm\w,b,\bm\xi,\s)\stackrel{\triangle}{=}\frac12\w^\top \Q \w - \w^\top \g_1+b\w^\top \g_2 + \frac12\lambda_1 b^2- \lambda_2 b+C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}+\frac\sigma2 \|\A\w + b\y -\e + \bm\xi - \s\|^2\end{aligned}\eqno(4.1)$$
+where ${\bf B}_{\0, 1}$ denotes the unit sphere in $\R^n$.
+
+For this problem, based on the alternating minimization technique \citep{Beck17}, we can obtain the following update scheme for the optimization problem above:
+$$\qquad\qquad\qquad\qquad\begin{aligned}
+\bm\xi^{k+1}=&\arg\min_{\bm\xi\in\R_{+}^m} P_{\sigma}(\w^k,b^k,\bm\xi,\s^k)=\arg\min_{\bm\xi\in\R_{+}^m} C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}+\frac{\sigma}2 \|\A\w + b\y -\e + \bm\xi - \s\|^2,&\quad\qquad(4.2)\\
+\w^{k+1}=&\arg\min_{\w\in {\bf B}_{\bm 0, 1}} P_{\sigma}(\w,b^k,\bm\xi^{k+1},\s^k)+\frac\sigma2\|\w - \w^k\|^2,&(4.3)\\
+b^{k+1}=&\arg\min_{b\in\R} P_{\sigma}(\w^{k+1},b,\bm\xi^{k+1},\s^k),&(4.4)\\
+\s^{k+1}=&\arg\min_{\s\in\R_{+}^m} P_{\sigma}(\w^{k+1},b^{k+1},\bm\xi^{k+1},\s).&(4.5)
+\end{aligned}$$
+
+To show the convergence of the update scheme, we need some technical lemmas. First, we introduce some notations.
+Let $\delta_{\mathcal{C}}(\cdot)$ be the indicator function of set ${\mathcal{C}}$ such that $\delta_{\mathcal{C}}(\u) = 0$ for $\u \in \mathcal{C}$ and $\delta_{\mathcal{C}}(\u) =+\infty$ otherwise. Set $\W= (\bm{\xi}, \w, b, \s)$. Then the unconstrained optimization problem (4.1) reads
+$$\min_{\W}\Psi(\W):=P_\sigma(\W)+\delta_{\B_{\bm 0, 1}}(\w)+\delta_{\R^m_+}(\bm{\xi})+\delta_{\R^m_+}(\s).$$
+For this function, we have the following conclusion.
+
+\begin{lemma}\label{l401}
+Function $\Psi(\W)$ satisfies the Kurdyka-\L ojasiewicz (KL) property on its domain.
+\end{lemma}
+\proof
+By the conclusion given by \cite{Wilk96}, the real exponential structure given by $\R_{\exp} = (\R, +, \cdot, <, \exp)$ is an o-minimal structure. Since function $\Psi(\W)$ is the sum of polynomial terms, exponential functions $\xi_i e^{-\tau\xi_i}$, and indicator functions of semi-algebraic sets $\delta_{\B_{\bm 0, 1}}$ and $\delta_{\R^m_+}$, it is well defined in $\R_{\exp}$. Invoking Theorem 1 by \cite{kurd98} yields the desired result.\qed
+\begin{lemma}\label{l402}
+For sequence $\{\W^k = (\bm{\xi}^k, \w^k, b^k, \s^k)\}$ generated by update scheme (4.2)--(4.5), there exists constant $\rho > 0$ with large enough $\sigma$ such that
+\begin{equation*}
+    P_\sigma(\W^k) - P_\sigma(\W^{k+1}) \ge \frac{\rho}{2} \|\W^{k+1} - \W^k\|^2.
+\end{equation*}
+\end{lemma}
+
+\proof First, we consider the updating scheme (4.2) for $\bm{\xi}$. Denote the objective function by
+$$F_1(\bm{\xi})\triangleq C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}+\frac{\sigma}2 \|\A\w^k + b^k \y -\e + \bm\xi - \s^k \|^2.$$
+It is easy to see that the second derivative $\tau e^{-\tau\xi}(\tau\xi - 2)$ of term $\xi e^{-\tau\xi}$ is bounded below by $2\tau$. Thus, for $\sigma>2C\tau$, the Hessian matrix $\nabla^2 F_1({\bm{\xi}})= C\diag\Big(\tau e^{-\tau\xi_1}(\tau\xi_1-2),\tau e^{-\tau\xi_2}(\tau\xi_2-2),\cdots,\tau e^{-\tau\xi_m}(\tau\xi_m-2)\Big) + \sigma \bm{I}$ of objective function $F_1({\bm{\xi}})$ is positive definite. Hence, function $F_1(\bm{\xi})$ is strongly convex. Hence, for its minimizer $\bm{\xi}^{k+1}$, there exists $\rho_1>0$  such that
+$$ P_\sigma(\bm{\xi}^k, \w^k, b^k, \s^k) - P_\sigma(\bm{\xi}^{k+1}, \w^k, b^k, \s^k) \ge \frac{\rho_1}{2} \|\bm{\xi}^{k+1} - \bm{\xi}^k\|^2.$$
+
+Second, we consider the updating scheme for $\w$. The subproblem is given by
+$$ \w^{k+1}=\arg\min_{\w\in {\bf B}_{\bm 0, 1}}\Big\{F_2(\w)\triangleq P_{\sigma}(\w,b^k,\bm\xi^{k+1},\s^k)+\frac\sigma2\|\w - \w^k\|^2\Big\}.$$
+
+Since $\w^{k+1}$ is the global minimizer of $F_2(\w)$ over $\|\w\|^2 = 1$, it holds that
+$$F_2(\w^{k+1}) \le F_2(\w^k).$$
+
+Combine this with $\|\w^k - \w^k\|^2 = 0$, one has
+$$\begin{aligned} F_2(\w^{k+1}) &= P_{\sigma}(\w^{k+1},b^k,\bm\xi^{k+1},\s^k) + \frac{\sigma}{2} \|\w^{k+1} - \w^k\|^2\\
+ &\le P_{\sigma}(\w^k,b^k,\bm\xi^{k+1},\s^k) + \frac{\sigma}{2} \|\w^k - \w^k\|^2\\
+ &\le P_{\sigma}(\w^k,b^k,\bm\xi^{k+1},\s^k), \\
+\end{aligned}$$
+which implies $$ P_\sigma(\bm{\xi}^{k+1}, \w^k, b^k, \s^k) - P_\sigma(\bm{\xi}^{k+1}, \w^{k+1}, b^k, \s^k) \ge \frac{\sigma}{2} \|\w^{k+1} - \w^k\|^2.$$
+
+Finally, we analyze the subproblems with respect to $b$ and $\s$.
+
+The subproblem for $b$ is an unconstrained quadratic minimization. Its Hessian is given by the scalar $\lambda_1 + \sigma\|\y\|^2$. Since $\lambda_1 > 0$ and $\sigma > 0$, the Hessian is strictly positive, implying that the objective function is strongly convex with modulus $\rho_3 = \lambda_1 + \sigma\|\y\|^2$.
+Similarly, the subproblem for $\s$ involves minimizing a quadratic function with Hessian $\sigma \bm{I}$ over the convex set $\R^m_+$. Consequently, this subproblem is strongly convex with $\rho_4 = \sigma$.
+
+Leveraging the strong convexity property for above two subproblems, we obtain the following inequalities:
+\begin{align*}
+   & P_\sigma(\bm{\xi}^{k+1}, \w^{k+1}, b^k, \s^k) - P_\sigma(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}, \s^k)\ge \frac{\rho_3}{2} |b^{k+1} - b^k|^2, \\
+   & P_\sigma(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}, \s^k) - P_\sigma(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1},\s^{k+1}) \ge \frac{\rho_4}{2} \|\s^{k+1} - \s^k\|^2.
+\end{align*}
+
+Aggregating the descent inequalities derived for all block variables $\bm{\xi}, \w, b$, and $\s$, and defining a global parameter $\rho = \min\{\rho_1, \rho_2, \rho_3, \rho_4\}$, one has
+$$ P_\sigma(\W^k) - P_\sigma(\W^{k+1}) \ge \frac{\rho}{2} \|\W^{k+1} - \W^k\|^2.\eqed$$
+
+
+
+
+
+
+
+\begin{lemma}\label{l403}
+There exists a constant $L > 0$ such that the constructed subgradient $\bm{g}^{k+1} \in \partial \Psi(\W^{k+1})$ satisfies
+$$ \|\bm{g}^{k+1}\| \le L \|\W^{k+1} - \W^k\|.$$
+\end{lemma}
+\proof
+We construct the subgradient $\bm{g}^{k+1} = (\bm{g}_{\bm{\xi}}^{k+1}, \bm{g}_{\w}^{k+1}, g_b^{k+1}, \bm{g}_{\s}^{k+1})^T$ based on the first-order optimality conditions of the subproblems in the block coordinate descent scheme.
+
+\noindent \textbf{1. For the $\s$-subproblem:}
+The update $\s^{k+1}$ minimizes the objective with respect to $\s$ while keeping $\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}$ fixed. The optimality condition is:
+$$ \bm{0} \in \nabla_{\s} P(\W^{k+1}) + \partial \delta_{\R^m_+}(\s^{k+1}).$$
+We choose the subgradient $\bm{g}_{\s}^{k+1} = \bm{0}$, which is a valid element of the subdifferential with respect to the $\s$-block at $\W^{k+1}$.
+
+\noindent \textbf{2. For the $b$-subproblem:}
+The update $b^{k+1}$ satisfies $\nabla_{b} P(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}, \s^k) = 0$.
+The true partial gradient at $\W^{k+1}$ is $g_b^{k+1} = \nabla_b P(\W^{k+1})$. Using the Lipschitz continuity of $\nabla_b P$ with respect to $\s$, we have:
+$$
+\begin{aligned}
+    |g_b^{k+1}| &= |\nabla_b P(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}, \s^{k+1}) - \nabla_b P(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}, \s^k)| \\
+    &= |\sigma \y^\top (\s^k - \s^{k+1})| \\
+    &\le \sigma \|\y\| \|\s^{k+1} - \s^k\|.
+\end{aligned}$$
+Let $L_b = \sigma \|\y\|$.
+
+\noindent \textbf{3. For the $\w$-subproblem:}
+The optimality condition for the unit sphere constraint $\w \in {\bf B}_{\bm 0, 1}$ implies:
+$$\bm{0} \in \nabla_{\w} P(\bm{\xi}^{k+1}, \w^{k+1}, b^k, \s^k) + \partial \delta_{{\bf B}_{\bm 0, 1}}(\w^{k+1}).$$
+Thus, there exists $\bm{v}_{\w}^{k+1} \in \partial \delta_{{\bf B}_{\bm 0, 1}}(\w^{k+1})$ such that $\bm{v}_{\w}^{k+1} = -\nabla_{\w} P(\bm{\xi}^{k+1}, \w^{k+1}, b^k, \s^k)$.
+We define the subgradient for the $\w$-block at $\W^{k+1}$ as $\bm{g}_{\w}^{k+1} = \nabla_{\w} P(\W^{k+1}) + \bm{v}_{\w}^{k+1}$.
+Substituting the expressions, the terms involving $\w^{k+1}$ cancel out:
+$$
+\begin{aligned}
+    \|\bm{g}_{\w}^{k+1}\| &= \|\nabla_{\w} P(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}, \s^{k+1}) - \nabla_{\w} P(\bm{\xi}^{k+1}, \w^{k+1}, b^k, \s^k)\| \\
+    &= \|\sigma\A^\top((b^{k+1}-b^k)\y - (\s^{k+1}-\s^k))\| \\
+    &\le \sigma\|\A\| (\|\y\| |b^{k+1} - b^k| + \|\s^{k+1} - \s^k|) \\
+    &\le L_{\w} \left(|b^{k+1} - b^k| + \|\s^{k+1} - \s^k\| \right),
+\end{aligned}
+$$
+where $L_{\w} = \sigma \|\A\| \max(1, \|\y\|)$.
+
+\noindent \textbf{4. For the $\bm{\xi}$-subproblem:}
+The optimality condition uses values from iteration $k$ for the other variables:
+$$\bm{0} \in \nabla_{\bm{\xi}} P(\bm{\xi}^{k+1}, \w^k, b^k, \s^k) + \partial \delta_{\mathbb{R}^m_+}(\bm{\xi}^{k+1}).$$
+Note that the gradient of the non-convex term $\sum \phi_i(\xi_i)$ depends only on $\bm{\xi}^{k+1}$ and is identical in both the update step and the gradient definition at $\W^{k+1}$. Thus, they cancel out, leaving only the coupling terms:
+$$\begin{aligned}
+    \|\bm{g}_{\bm{\xi}}^{k+1}\| &= \|\nabla_{\bm{\xi}} P(\bm{\xi}^{k+1}, \w^{k+1}, b^{k+1}, \s^{k+1}) - \nabla_{\bm{\xi}} P(\bm{\xi}^{k+1}, \w^k, b^k, \s^k)\| \\
+    & = \|\sigma(\A(\w^{k+1}-\w^k) + (b^{k+1}-b^k)\y - (\s^{k+1}-\s^k))\| \\
+    &\le \sigma\|\A\| \|\w^{k+1} - \w^k\| + \sigma\|\y\| |b^{k+1} - b^k| + \sigma\|\s^{k+1} -\s^{k}\| \\
+    &\le L_{\bm{\xi}} \left( \|\w^{k+1} - \w^k\| + |b^{k+1} - b^k| + \|\s^{k+1} - \s^k\| \right),
+\end{aligned}$$
+where $L_{\bm{\xi}} = \sigma \max(\|\A\|, \|\y\|, 1)$.
+
+\noindent \textbf{Conclusion:}
+Combining all components, we have:
+$$\begin{aligned}
+\|\bm{g}^{k+1}\| & \le\|\bm{g}_{\s}^{k+1}\|+|g_b^{k+1}|+\|\bm{g}_{\w}^{k+1}\|+ \|\bm{g}_{\bm{\xi}}^{k+1}\| \\
+&\le 0 + L_b \|\s^{k+1} - \s^k\| + L_{\w} (|b^{k+1} - b^k| + \|\s^{k+1} - \s^k\|) \\
+&\quad + L_{\bm{\xi}} ( \|\w^{k+1} - \w^k\| + |b^{k+1} - b^k| + \|\s^{k+1} - \s^k\| ).
+\end{aligned}$$
+Let $C = \max\{L_{\bm{\xi}}, L_{\bm{\xi}} + L_{\w}, L_{\bm{\xi}} + L_{\w} + L_b\}$. The inequality simplifies to:
+$$\|\bm{g}^{k+1}\| \le C \left( \|\w^{k+1} - \w^k\| + |b^{k+1} - b^k| + \|\s^{k+1} - \s^k\| \right).$$
+Using the norm equivalence $\sum |x_i| \le \sqrt{n} \sqrt{\sum x_i^2}$, there exists a constant $L > 0$ (e.g., $L = \sqrt{3}C$) such that:
+$$\|\bm{g}^{k+1}\| \le L \sqrt{\|\bm{\xi}^{k+1}-\bm{\xi}^k\|^2 + \|\w^{k+1}-\w^k\|^2 + (b^{k+1}-b^k)^2 + \|\s^{k+1}-\s^k\|^2} = L \|\W^{k+1} - \W^k\|.$$
+\eqed
+
+
+\begin{theorem}\label{thm41}
+The sequence $\{\W^k\}$ generated by the update scheme (4.2)--(4.5) globally converges to a critical point $\W^*$ of $P_\sigma$.
+\end{theorem}
+
+\proof
+Based on Lemmas \ref{l401}, \ref{l402}, and \ref{l403}, the sequence $\{\W^k\}$ generated by the alternating minimization scheme satisfies the sufficient descent condition, the relative error condition, and the KL property. These satisfy all the assumptions of Theorem 2.9 in \cite{Atto13}.
+Consequently, the trajectory of the sequence has finite length, i.e.,
+$$\sum_{k=0}^{\infty} \|\W^{k+1} - \W^k\| < \infty.$$
+The finite length property implies that $\{\W^k\}$ is a Cauchy sequence in $\mathbb{R}^n$. Since $\mathbb{R}^n$ is a complete metric space, the sequence converges globally to a limit point $\W^*$. Furthermore, as stated in Theorem 2.9 of \cite{Atto13}, this limit point $\W^*$ is a critical point of the objective function $P_\sigma$.\qed
+
+The following conclusion shows the generated sequence of the iterative scheme converges to a KKT point, say $(\w^*,b^*,\bm\xi^*,\s^*)$, of problem (4.1), i.e., there exist Lagrange multipliers $\bm\lambda_{\bm\xi}\in \R^m$, $\lambda_\w\in \R,\bm\lambda_\s\in \R^m$ such that \citep{Noce06}
+$$\begin{cases}\nabla_{\bm\xi}P_{\sigma}(\w^*,b^*,\bm\xi^*,\s^*)=\bm\lambda_{\bm\xi},\\
+\nabla_{\w}P_{\sigma}(\w^*,b^*,\bm\xi^*,\s^*)=\lambda_{\w}\w^*,\\
+\nabla_bP_\sigma(\w^*,b^*,\bm\xi^*,\s^*)=0,\\
+\nabla_{\s}P_{\sigma}(\w^*,b^*,\bm\xi^*,\s^*)=\bm\lambda_{\s},\\
+(\w^*)^\top \w^*=1,\\
+\bm\lambda_{\bm\xi}\geqslant0, \bm\xi^*\geqslant0, \bm\lambda_{\bm\xi}^\top\bm\xi^*=0,\\
+\bm\lambda_{\s}\geqslant0, \s^*\geqslant0, \bm\lambda_{\s}^\top\s^*=0.\end{cases}$$
+
+\begin{theorem}\label{thm42} The sequence $\{(\w^k,b^k,\bm\xi^k,\s^k)\}$ generated by iterative schemes (4.2)-(4.5) globally converges to a KKT point of problem (4.1).
+\end{theorem}
+
+\proof By Theorem \ref{thm41}, for generated sequence $\{(\w^k,b^k,\bm\xi^k,\s^k)\}$, it holds that
+$$\lim_{k\to\infty}\w^k=\w^*,\quad \lim_{k\to\infty}b^k=b^*,\quad\lim_{k\to\infty}\bm\xi^k=\bm\xi^*,\quad \lim_{k\to\infty}\s^k=\s^*.$$
+By the iterative scheme, it holds that
+$$P_{\sigma}(\w^k,b^k,\bm\xi^{k+1},\s^k)\leqslant~ P_{\sigma}(\w^k,b^k,\bm\xi,\s^k),\quad \forall \bm\xi\in \R^m_+.$$
+Letting $k\to\infty$ yields $$P_{\sigma}(\w^*,b^*,\bm\xi^*,\s^*)\leqslant P_{\sigma}(\w^*,b^*,\bm\xi,\s^*),\quad \forall \bm\xi\in \R^m_+.$$
+This means that $\bm\xi^*=\arg\min\limits_{\s\in\R_{+}^m} P_{\sigma}(\w^*,b^*,\bm\xi,\s^*).$ By the optimal theory \citep{Noce06}, there exists Lagrange multiplier $\bm\lambda_{\bm\xi}\in \R^m$ such that
+$$\begin{cases}\nabla_{\bm\xi}P_{\sigma}(\w^*,b^*,\bm\xi^*,\s^*)=\bm\lambda_{\bm\xi},\\
+\bm\lambda_{\bm\xi}\geqslant0, \bm\xi^*\geqslant0, \bm\lambda_{\bm\xi}^\top\bm\xi^*=0.\end{cases}\eqno(4.6)$$
+
+Similarly, we can show that $$\begin{cases}\w^*=\arg\min\limits_{\w\in {\bf B}_{\bm 0, 1}} P_{\sigma}(\w,b^*,\bm\xi^*,\s^*),\\
+b^*=\arg\min\limits_{b\in\R} P_{\sigma}(\w^*,b,\bm\xi^*,\s^*),\\
+\s^*=\arg\min\limits_{\s\in\R_{+}^m} P_{\sigma}(\w^*,b^*,\bm\xi^*,\s),\end{cases}$$
+and there exist multipliers $\lambda_\w\in \R,\bm\lambda_\s\in \R^m$ such that
+$$\begin{cases}\nabla_{\w}P_{\sigma}(\w^*,b^*,\bm\xi^*,\s^*)=\lambda_{\w}\w^*,\\
+(\w^*)^\top \w^*=1,\\
+\nabla_b P_\sigma(\w^*,b^*,\bm\xi^*,\s^*)=0,\\
+\nabla_{\s}P_{\sigma}(\w^*,b^*,\bm\xi^*,\s^*)=\bm\lambda_{\s},\\
+\bm\lambda_{\s}\geqslant0, \s^*\geqslant0, \bm\lambda_{\s}^\top\s^*=0.\end{cases}$$
+The desired conclusion follows by combining this with (4.6). \qed
+
+Some comments on the conclusion are in order below.
+
+First, any cluster point of the generated sequence by iterative scheme (4.2)-(4.5) is a KKT point of Problem (4.1) by the conclusion. Certainly, a KKT point may be not a global optimum of the problem as it is non-convex. However, the numerical results with single-start given in the next section shows that this has a little impact on overall results. Further, the numerical results made on testing dataset show that the generalization performance is not much sensitive to the KKT point generated.
+
+Second, the conclusion relies on the assumption that each subproblem involved in the iterative scheme has a unique solution which is not fulfilled generally, especially for the first two subproblems. Nonetheless, the numerical results given in the next section show that the lack of uniqueness does not seriously affect the performance of the iterative scheme.
+
+Third, the exact solutions of subproblems (4.2) and (4.3) are not easily obtained. In the following, we will design an executable approximation algorithm. Note that the approximation technique is commonly used in numerical computation, e.g., the inexact (quasi-) Newton algorithm \citep{Noce06}. Apparently, the convergence of the iterative scheme (4.2)-(4.5) using the technique relies on the degree of approximation. In particular, the convergence can be guaranteed provided that the approximation error gradually trends to zero which is infeasible in practice.
+
+Now, we seek an executable algorithm for solving subproblems (4.2)-(4.5).
+
+For subproblem (4.2), as $f(\bm\xi)\stackrel{\triangle}{=}C\sum\limits_{i=1}^m\xi_i e^{-\tau\xi_i}$ is a complicated term in the objective function, we will employ the popular proximal point technology to tackle it \citep{Beck17}. In particular, the proximal point operator is defined as
+$$\Prox_{\varphi}(\x) = \arg\min_{\y \in \R^n} \left\{\varphi(\y) + \frac{1}{2} \|\y - \x\|^2 \right\}, \quad \forall \x\in\R^n$$
+where $\varphi:\R^n\to \R$. Then according to the proximal point algorithm \citep{Beck17}, we can establish the following iterative scheme to yield an approximated solution for subproblem (4.2),
+$$\bm\xi^{k+1} =\arg\min_{\bm\xi\in\R_{+}^m} \left\{ f(\bm\xi^k) + \langle \nabla f(\bm\xi^k), \bm\xi - \bm\xi^k \rangle+\sigma_kg(\bm\xi)+\frac{\sigma_k}{2}\|\bm\xi-\bm\xi^k\|^2\right\},$$
+where $g(\bm\xi)\stackrel{\triangle}{=}\frac{\sigma}2 \|\A\w + b\y -\e + \bm\xi - \s\|^2.$
+
+Substituting the expressions for $f(\bm\xi)$ and $g(\bm\xi)$ into this expression yields
+$$\qquad\qquad\qquad \qquad\begin{aligned}
+\bm\xi^{k+1} &= \arg\min_{\bm\xi\in\R_{+}^m}  \left\{ g(\bm\xi) + \frac{1}{2} \left\| \bm\xi - \left( \bm\xi^k- \frac{1}{\sigma_k} \nabla f(\bm\xi^k) \right) \right\|^2 \right\}\\
+&= \left[\Prox_{g}\left( \bm\xi^k - \frac{1}{\sigma_k} \nabla f(\bm\xi^k)\right)\right]_+\\
+&=\frac12\left[\bm\xi^k - \frac{1}{\sigma_k} \nabla f(\bm\xi^k) -(\A\w^k+b^k\y-\e-\s^k)\right]_+\\
+&=\frac12\left[\bm\xi^k - \frac{C}{\sigma_k} \left(\text{diag}(e^{-\tau\xi^k_1}, e^{-\tau\xi^k_2}, \ldots, e^{-\tau\xi^k_n})(\e - \tau\bm\xi^k)\right)-(\A\w^k+b^k\y-\e-\s^k)\right]_+.&\qquad\qquad(4.7)
+\end{aligned}$$
+
+For subproblem (4.3), by the shifted power method \citep{Wang15}, we can obtain an approximated solution
+$$\w^{k+1} = \frac{-\left(\sigma_k(\I+\A^\top\A)+\Q\right)^{-1}\left(\g_1+b^k\g_2+\sigma_k\A^\top(b^k \y-\e+\bm\xi^{k+1}- \s^k)\right)}{\|{-\left(\sigma_k(\I+\A^\top\A)+\Q\right)^{-1}\left(\g_1+b^k\g_2+\sigma_k\A^\top(b^k \y-\e+\bm\xi^{k+1}- \s^k)\right)}\|}.
+\eqno(4.8)$$
+
+For subproblem (4.4), by its optimal condition, we can obtain the optimum,
+$$b^{k+1}={\left(\lambda_2-\g_2^\top\w^{k+1} -\sigma_k\y^\top(\A\w^{k+1} -\e+\bm\xi^{k+1}- \s^k)\right)}/{\left(\lambda_1+\sigma_k m\right)}.\eqno(4.9)$$
+
+For iterative procedure (4.5), by the first order optimal condition and projection technology \citep{Beck17}, we also can obtain the optimum
+$$\s^{k+1}=[\A\w^{k+1}+b^{k+1}\y-\e+\bm\xi^{k+1}]_+.\eqno(4.10)$$
+
+Based on this, we can obtain the following algorithm for solving SVM optimization model (3.4).
+
+\begin{center}
+\label{algo41}
+\small
+\begin{tabular}{l}
+%\toprule
+\noindent{\bf Algorithm~4.1.}\\
+\midrule
+\textbf{Input.} Training data $\{(\x_i,y_i)\}, i=1,2,...,m$, model parameters $C,\tau_1,\tau_2, \tau>0$. \\
+{\bf Initial Step.}~$(\bm\w^0,b^0,\bm\xi^0,\s^0)\in \R^n\times \R\times \R^m\times \R^m$, $K, \sigma_0, \rho>1$, $\epsilon>0$ and $k =0$.\\
+{\bf Iterative Step.}~ Respectively update $\bm\xi^{k+1}$ by (4.7), $\bm\w^{k+1}$ by (4.8), $b^{k+1}$  by (4.9), $\s^{k+1}$ by (4.10);\\
+\qquad Take $\sigma_{k+1}\in(\sigma_k, \rho\sigma_k)$, and set $k=k+1$.\\
+\qquad If $k>K$ or $\|(\w^{k+1},b^{k+1},\bm\xi^{k+1},\s^{k+1})-(\w^k,b^k,\bm\xi^k,\s^k)\|\leqslant\epsilon$, terminate.\\
+\textbf{Output.} $(\bm\w^*,b^*,\bm\xi^*,\s^*)=(\w^{k+1},b^{k+1},\bm\xi^{k+1},\s^{k+1})$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To end this section, we first make a theoretical comparison of Algorithm 4.1 with the classical sequential minimal optimization (SMO) method for solving SVM model (\ref{e201}), and then make a theoretical analysis of computation complexity of Algorithm 4.1.
+
+{\color{red} Surely, SVM model (\ref{e201}) is less complicated and the SMO method is well-developed. However
+ it faces significant challenges in large-scale applications.
+ Specially, although the subproblems involving two variables in SMO can be solved analytically with high efficiency, the heuristic strategies for working set selection and the frequent updates of gradient vectors cause the convergence rate to decrease sharply as the sample size $m$ increases \citep{chang01}. Consequently, the time complexity of SMO typically exhibits superlinear growth on large-scale datasets, failing to meet the requirements for efficient training. Thus, the SMO algorithm is more efficient for classification problem with medium-scaled samples than larger-scaled cases. }
+In contrast, Algorithm 4.1 is executed by solving several small-sized subproblems with simple constraints at each iteration. Further, all subproblems have closed form solutions based on the first-order information and the overall computing time of the algorithm increases slowly with the number of training samples. Thus, the algorithm is efficient especially for  classification problem with a larger number of samples.
+
+As for the computation complexity of Algorithm 4.1, it follows from (4.7)-(4.10) that the main computation is focused on the manipulation of $\A\w, \left(\sigma(\I+\A^\top\A)+\Q\right)^{-1}$ in $\bm\xi$ and $\w$ updating schemes. Surely, the computational complexity of these two manipulations are respectively $O(mn),O(n^3)$. Thus, the whole computational complexity at each step of Algorithm 4.1 is $O(n^3+mn).$ This means that our established algorithm can efficiently handle classification problems with a larger number of samples.
+
+\setcounter{figure}{0}
+\section{Numerical experiments}
+
+To investigate the validity of proposed SVM model and efficiency of the proposed algorithm for binary classification problem, we first do some numerical experiments on artificial datasets and then do it on a number of real datasets from the UCI and LIBSVM  open database \citep{chang01,li13}. All numerical experiments are implemented in MATLAB 9.0 on a personal computer with AMD Ryzen 7 4800H CPU 2.90GHz and 16 GB random-access memory(RAM). For simplicity, we use TP (true positive) to refer to the number of positive samples that are correctly predicted as positive, use TN (true negative) to refer to the number of negative samples that are correctly predicted as negative, use FP (false positive) to refer to the number of negative samples that are incorrectly predicted as positive, and use FN (false negative) to refer to the number of positive samples that are incorrectly predicted as negative. Further, we use ACCU$\stackrel{\triangle}{=}{\rm\frac{TP + TN}{TP + TN + FP + FN}}$ to refer to the accuracy rate of classification.
+
+To make a numerical comparison of our established classifier with those established in literature, we select seven widely-used SVM classifiers respectively developed by \cite{Cor95}, \cite{zhang14}, \cite{zhang19}, \cite{Wang21}, \cite{Zhu22}, \cite{Wang23}, and \cite{Wang24}.  Related information of these eight classifiers is listed in Table 1 where $\Theta = \{2^{-5},2^{-3}, ...,2^{7}\}$ and the forth column lists the number of model parameter.
+
+\begin{table}[!ht]
+\footnotesize
+\centering
+    \caption{Information of eight selected classifiers}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{l|p{4.3cm}lcl}\hline
+Classifiers & A brief introduction for classifier &   Algorithms for classifying  & Number of parameter & Parameter set   \\\hline
+HSLDM & LDM with hillside loss& Algorithm 4.1 in this paper &4&$C\in\Theta$, $\tau_1,\tau_2,\tau\in(0,1)$ \\
+HSVM & SVM with hinge loss& {\rm LIBSVM} in \citep{chang01}   &1 &$C\in\Theta$   \\
+HLDM& LDM with  hinge loss & {\rm Algorithm~1}in \citep{zhang14}  &3 &  $C\in\Theta$, $\lambda_1,\lambda_2\in(0,1)$ \\
+OMDM& Optimal margin distribution machine& {\rm Algorithm~2} in \citep{zhang19}  &3 &$C\in\Theta$, $\mu,\theta\in(0,1)$ \\
+0-1SVM & SVM with 0-1 loss& {\rm Algorithm~1} in \citep{Wang21}  &1&$C\in\Theta$  \\
+HTSVM & SVM with huberized truncated loss& {\rm Algorithm~1} in \citep{Zhu22}   &3 &$C\in\Theta$, $s,\delta\in(0,1)$  \\
+THSVM & SVM with truncated Huber loss& {\rm Algorithm~1} in \citep{Wang23} &2 &$C\in\Theta$, $\delta\in(0,1)$   \\
+GRSVM& SVM with generalized ramp loss & {\rm Algorithm~1} in \citep{Wang24} &2 &$C\in\Theta$, $\nu\in(0,1)$  \\
+    \hline
+    \end{tabular}
+    \label{tab01}
+\end{table}
+
+In the following experiments, all model parameters are selected through grid search combined with 5-fold cross-validation, the original dataset is randomly partitioned into training data set (80\%) and testing dataset (20\%), and the starting point is randomly chosen for each classifier and each training data.
+
+
+\subsection{Numerical experiments on two-dimensional artificial data}
+ We first randomly generate $2\times m$ asymmetric samples, and then evenly divide them into training data and testing data, where $m$ is a positive integer, the positive class data is normally generated with mean $\bm\mu_{+}=(1;1)$ and covariance $\bm\Sigma_{+}=2I$, and the negative samples are normally generated with mean $\bm\mu_-=(-2;-2)$ and covariance $\bm\Sigma_{-}=2I$.
+
+The numerical result for outlier-free scenarios with $m=100$ is shown in the left figure of Fig.\ref{f501} where red `$+$' represents the positive sample and blue `$*$' represents negative sample. From the figure, we can see that all these eight classifiers can provide a valid separation. In comparison, the HSLDM classifier is more reliable as it has fewer misclassified samples.
+
+To test the robustness of these eight classifiers against outliers, we will take $2\times m$ two-dimensional randomly generated artificial data and add $mr$ negative outliers to them with $r$ being the ratio of outliers. Here, the $mr$ negative outliers are generated in two different ways: the $mr$ outliers are randomly generated with mean $\bm\mu=\0$ and covariance $\bm\Sigma=2\I$, the $mr$ outliers are randomly generated with mean $\bm\mu=(5;5)$ and covariance $\bm\Sigma=0.1\I$ as done in \citep{Brook11}.
+
+\begin{figure*}[!ht]
+  % \centering
+\includegraphics[width=0.3\textwidth]{f500.eps}\qquad
+\includegraphics[width=0.3\textwidth]{f501.eps}\qquad
+\includegraphics[width=0.3\textwidth]{f502.eps}
+\caption{Numerical results for outlier-free scenarios (left), for scenarios with the former type of outliers (middle)~and for scenarios with the later type of outliers (right)}
+\label{f501}
+\end{figure*}
+
+For the case that $m=100$ and $r=10\%$, the numerical results on $2\times m$ artificial data with added $mr$ negative outliers are respectively shown in the middle and right figures of Fig.\ref{f501}, from which we can see that the decision hyperplane of HSLDM makes smaller changes compared with the other classifiers under two ways of outlier adding. This means that HSLDM classifier has strong stability compared with other classifiers for different types of one-sided outliers.
+
+\begin{table}[!ht]
+\centering
+\caption{\small The accuracy and CPU time on 2-dimensional artificial data with $r$ outliers normally generated with $\bm\mu=\0$ and $\bm\Sigma=2\I$}
+\setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{0.8}
+    \resizebox{1.0\columnwidth}{!}{
+    \begin{tabular}{c|cccccccccccc}
+    \hline
+        $r (\%)$ &  HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM  \\ \hline
+        0 & \bf98.67$\pm$0.29  & 97.50$\pm$1.03  & 91.45$\pm$2.23  & 91.99$\pm$2.16  & 97.80$\pm$0.92  & 97.75$\pm$0.89  & 97.65$\pm$1.13  & 97.75$\pm$0.89  \\
+        ~ & 0.0077  & 0.0108  & 0.8037  & 0.6697  & 0.0151  & 0.0256  & 0.1619  & 0.1895  \\
+        5 & \bf96.75$\pm$0.75  & 95.02$\pm$1.45  & 89.56$\pm$1.95  & 90.08$\pm$1.88  & 95.51$\pm$1.34  & 95.56$\pm$1.35  & 95.27$\pm$1.30  & 95.56$\pm$1.35  \\
+        ~ & 0.0073  & 0.0115  & 0.8124  & 0.6017  & 0.0163  & 0.0781  & 0.1263  & 0.1458  \\
+        10 & \bf92.56$\pm$0.81  & 90.28$\pm$1.75  & 85.72$\pm$2.51  & 86.18$\pm$2.55  & 90.84$\pm$1.82  & 90.88$\pm$1.74  & 90.93$\pm$1.73  & 90.88$\pm$1.74  \\
+        ~ & 0.0079  & 0.0098  & 0.7537  & 0.7119  & 0.0284  & 0.0394  & 0.1483  & 0.1682  \\
+        15 & \bf89.68$\pm$0.66  & 83.91$\pm$2.73  & 81.22$\pm$3.02  & 81.71$\pm$3.10  & 85.04$\pm$2.63  & 85.00$\pm$2.52  & 84.96$\pm$2.59  & 85.00$\pm$2.52  \\
+        ~ & 0.0083  & 0.0204  & 0.9185  & 0.7413  & 0.0294  & 0.0391  & 0.1596  & 0.1981  \\
+        20 & \bf85.40$\pm$0.40  & 76.64$\pm$2.82  & 75.44$\pm$3.21  & 76.16$\pm$3.15  & 78.32$\pm$2.25  & 78.24$\pm$2.20  & 78.32$\pm$2.14  & 78.24$\pm$2.20  \\
+        ~ & 0.0077  & 0.0108  & 0.8037  & 0.6697  & 0.0151  & 0.0234  & 0.1789  & 0.1820 \\ \hline
+       ACCU(average)& 92.612 & 88.67 & 84.678 & 85.224 & 89.502 & 89.486 & 89.426 & 89.486 \\ \hline
+        {\small CPU Time(average)} & \( 7.78 \times 10^{-3}\) & \( 1.266 \times 10^{-2}\) & \( 8.184 \times 10^{-1}\) & \( 6.788 \times 10^{-1}\) & \( 2.106 \times 10^{-2}\) & \( 4.112 \times 10^{-2}\) & \( 1.550 \times 10^{-1}\) & \(1.767 \times 10^{-1}\) \\ \hline
+    \end{tabular}}
+\label{tab02}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \caption{\small The accuracy and CPU time on 2-dimensional artificial data with $r$ outliers normally generated with $\bm\mu=(5;5)$ and $\bm\Sigma=0.1\I$}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{0.8}
+    \resizebox{1.0\columnwidth}{!}{
+    \begin{tabular}{c|cccccccccccc}
+    \hline
+      $r (\%)$ & HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\ \hline
+        0 &  \bf98.48  $\pm$ 3.57  & 98.00  $\pm$ 3.50  & 93.50  $\pm$ 2.42  & 93.98  $\pm$ 2.47  & 98.50  $\pm$ 2.42  & 98.00  $\pm$ 3.50  & 98.00  $\pm$ 3.50  & 98.00  $\pm$ 3.50  \\
+      ~ &  0.0004  & 0.0147  & 0.3156  & 0.3362  & 0.0076  & 0.0214  & 0.0130  & 0.0220   \\
+        5  &  \bf97.08  $\pm$ 4.50  & 96.60  $\pm$ 4.02  & 91.17  $\pm$ 6.01  & 91.71  $\pm$ 6.22  & 56.19  $\pm$ 13.72  & 52.69  $\pm$ 3.00  & 95.62  $\pm$ 5.40  & 52.69  $\pm$ 3.00  \\
+      ~ &0.0004  & 0.0365  & 0.4125  & 0.4080  & 0.0126  & 0.0137  & 0.0127  & 0.0137  \\
+
+        10  &  \bf92.12  $\pm$ 5.98  & 91.69  $\pm$ 6.05  & 87.51  $\pm$ 6.07  & 88.05  $\pm$ 5.93  & 54.89  $\pm$ 3.58  & 54.89  $\pm$ 3.58  & 91.23  $\pm$ 6.63  & 54.89  $\pm$ 3.58  \\
+      ~ &  0.0003  & 0.0678  & 0.4884  & 0.4807  & 0.0128  & 0.0139  & 0.0123  & 0.0131  \\
+        15 &  \bf88.12  $\pm$ 6.56  & 85.65  $\pm$ 6.50  & 81.30  $\pm$ 8.21  & 81.81  $\pm$ 8.00  & 61.74  $\pm$ 12.93  & 57.83  $\pm$ 5.04  & 85.65  $\pm$ 6.50  & 57.83  $\pm$ 5.04  \\
+      ~ & 0.0004  & 0.1009  & 0.6389  & 0.6233  & 0.0149  & 0.0141  & 0.0114  & 0.0148  \\
+        20 & \bf 82.30  $\pm$ 6.63  & 63.62  $\pm$ 6.97  & 76.40  $\pm$ 9.32  & 77.04  $\pm$ 9.36  & 61.20  $\pm$ 5.98  & 62.00  $\pm$ 5.08  & 78.80  $\pm$ 8.23  & 62.00  $\pm$ 5.08  \\
+      ~ &  0.0004  & 0.0575  & 0.6644  & 0.6024  & 0.0079  & 0.0084  & 0.0080  & 0.0085  \\ \hline
+       ACCU(average)  & 91.6200 & 87.1120 & 85.9760 & 86.5180 & 62.1240 & 61.0820 & 89.6600 & 61.0820 \\\hline
+       {\small CPU Time(average)}  & \(3.8 \times 10^{-4}\) & \(5.55 \times 10^{-2}\) & \(5.04 \times 10^{-1}\) & \(4.90 \times 10^{-1}\) & \(1.16 \times 10^{-2}\) & \( 1.43 \times 10^{-2}\) & \( 1.15 \times 10^{-2}\) & \( 1.44 \times 10^{-2}\) \\\hline
+    \end{tabular}}
+    \label{tab02m2}
+\end{table}
+
+
+
+\begin{table}[!ht]
+    \centering
+    \caption{Performance Comparison on Different Noise Levels}
+    \label{tab:performance}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccccc}
+    \toprule
+    Noise & HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\
+    \midrule
+    \multicolumn{9}{c}{\textbf{Dataset 1 / Gaussian Noise}} \\
+    \midrule
+    0.00   & \textbf{0.97} $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 & 0.90 $\pm$ 0.02 & 0.90 $\pm$ 0.02 & \textbf{0.97} $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 \\
+    5.00   & \textbf{0.96} $\pm$ 0.00 & \textbf{0.96} $\pm$ 0.01 & 0.90 $\pm$ 0.02 & 0.90 $\pm$ 0.02 & \textbf{0.96} $\pm$ 0.01 & \textbf{0.96} $\pm$ 0.01 & \textbf{0.96} $\pm$ 0.01 & \textbf{0.96} $\pm$ 0.01 \\
+    10.00  & \textbf{0.92} $\pm$ 0.01 & \textbf{0.92} $\pm$ 0.00 & 0.87 $\pm$ 0.02 & 0.87 $\pm$ 0.02 & \textbf{0.92} $\pm$ 0.01 & \textbf{0.92} $\pm$ 0.01 & \textbf{0.92} $\pm$ 0.01 & \textbf{0.92} $\pm$ 0.01 \\
+    15.00  & \textbf{0.87} $\pm$ 0.02 & 0.86 $\pm$ 0.02 & 0.84 $\pm$ 0.02 & 0.84 $\pm$ 0.02 & \textbf{0.87} $\pm$ 0.02 & \textbf{0.87} $\pm$ 0.02 & \textbf{0.87} $\pm$ 0.02 & \textbf{0.87} $\pm$ 0.02 \\
+    20.00  & \textbf{0.81} $\pm$ 0.02 & \textbf{0.81} $\pm$ 0.02 & 0.80 $\pm$ 0.02 & 0.80 $\pm$ 0.02 & 0.80 $\pm$ 0.02 & \textbf{0.81} $\pm$ 0.02 & 0.80 $\pm$ 0.02 & \textbf{0.81} $\pm$ 0.02 \\
+    \midrule
+    \multicolumn{9}{c}{\textbf{Dataset 2 / Laplace Noise}} \\
+    \midrule
+    0.00   & \textbf{0.97} $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 & 0.90 $\pm$ 0.02 & 0.90 $\pm$ 0.02 & \textbf{0.97} $\pm$ 0.01 & 0.96 $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 & \textbf{0.97} $\pm$ 0.01 \\
+    5.00   & \textbf{0.97} $\pm$ 0.01 & 0.96 $\pm$ 0.01 & 0.89 $\pm$ 0.01 & 0.89 $\pm$ 0.01 & 0.96 $\pm$ 0.01 & 0.96 $\pm$ 0.01 & 0.96 $\pm$ 0.01 & 0.96 $\pm$ 0.01 \\
+    10.00  & \textbf{0.92} $\pm$ 0.01 & 0.91 $\pm$ 0.01 & 0.84 $\pm$ 0.01 & 0.84 $\pm$ 0.01 & \textbf{0.92} $\pm$ 0.01 & 0.90 $\pm$ 0.01 & \textbf{0.92} $\pm$ 0.01 & \textbf{0.92} $\pm$ 0.01 \\
+    15.00  & \textbf{0.86} $\pm$ 0.02 & 0.84 $\pm$ 0.02 & 0.78 $\pm$ 0.02 & 0.78 $\pm$ 0.02 & \textbf{0.86} $\pm$ 0.01 & 0.80 $\pm$ 0.02 & 0.84 $\pm$ 0.01 & 0.85 $\pm$ 0.02 \\
+    20.00  & \textbf{0.79} $\pm$ 0.02 & 0.22 $\pm$ 0.18 & 0.72 $\pm$ 0.03 & 0.72 $\pm$ 0.03 & 0.76 $\pm$ 0.02 & 0.66 $\pm$ 0.02 & 0.76 $\pm$ 0.02 & 0.75 $\pm$ 0.02 \\
+    \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \caption{\small The F1-score on 2-dimensional artificial data with $r$ outliers (Laplace Noise). Data is balanced.}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{0.8}
+    \resizebox{0.85\columnwidth}{!}{
+    \begin{tabular}{c|cccccccc}
+    \hline
+        $r (\%)$ & HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\ \hline
+        \multicolumn{9}{c}{\textbf{Dataset 2 / Laplace Noise}} \\ \hline
+        0 & \bf0.97$\pm$0.01 & \bf0.97$\pm$0.01 & 0.90$\pm$0.02 & 0.90$\pm$0.02 & \bf0.97$\pm$0.01 & 0.96$\pm$0.01 & \bf0.97$\pm$0.01 & \bf0.97$\pm$0.01 \\
+        5 & \bf0.97$\pm$0.01 & 0.96$\pm$0.01 & 0.89$\pm$0.01 & 0.89$\pm$0.01 & 0.96$\pm$0.01 & 0.96$\pm$0.01 & 0.96$\pm$0.01 & 0.96$\pm$0.01 \\
+        10 & \bf0.92$\pm$0.01 & 0.91$\pm$0.01 & 0.84$\pm$0.01 & 0.84$\pm$0.01 & \bf0.92$\pm$0.01 & 0.90$\pm$0.01 & \bf0.92$\pm$0.01 & \bf0.92$\pm$0.01 \\
+        15 & \bf0.86$\pm$0.02 & 0.84$\pm$0.02 & 0.78$\pm$0.02 & 0.78$\pm$0.02 & \bf0.86$\pm$0.01 & 0.80$\pm$0.02 & 0.84$\pm$0.01 & 0.85$\pm$0.02 \\
+        20 & \bf0.79$\pm$0.02 & 0.22$\pm$0.18 & 0.72$\pm$0.03 & 0.72$\pm$0.03 & 0.76$\pm$0.02 & 0.66$\pm$0.02 & 0.76$\pm$0.02 & 0.75$\pm$0.02 \\ \hline
+    \end{tabular}}
+    \label{tab_f1_laplace}
+\end{table}
+
+The numerical results on the generated artificial data contaminated by $mr$ negative outliers which are randomly generated in two different ways for $m=2000$ and different $r$ are respectively reported in Tables \ref{tab02} and {\color{blue}3}. In each table, the top line in each cell gives the average accuracy and standard deviation of the classifier, which are obtained based on the accuracy of the classifiers running on the same dataset with ten different starts and ten different partitions. Here, the standard deviation of dataset $\{p_1, p_2, ..., p_n\}$ is computed as follows $$\sigma_{p} = \sqrt{\sum\limits_{i=1}^{n} (p_i - \mu_p)^2\big/(n-1)}~~~{\rm with} ~~~\mu_p = \sum\limits_{i=1}^{n} p_i/n.$$
+The bottom line in each cell gives the average CPU time of classifiers. This representation is applicable to the later tables.
+
+From Tables \ref{tab02} and \ref{tab02m2}, we can see that the HSLDM classifier has a higher accuracy on contaminated training data compared with the other classifiers. The classifier also shows strong superiority in CPU time compared with the other classifiers. In particular, the CPU time of the classifier hardly increases with the increase of the outlier quantity.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Descriptions of 20 real datasets}
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{0.7}
+    \resizebox{0.5\columnwidth}{!}{
+    \begin{tabular}{llccccccc}\hline
+        Data Set(Abbr.) & Data set & Features & Size & Ratio  \\ \hline
+        \texttt{Aus} & Australian & 14 & 690 & 0.8  \\
+        \texttt{BTSC} & BTSC & 4 & 748 & 0.31  \\
+        \texttt{Bala} & Balancescale & 4 & 576 & 1  \\
+        \texttt{Breast} & Breast & 9 & 683 & 1.86  \\
+        \texttt{CMC} & CMC & 9 & 1473 & 3.42  \\
+        \texttt{Dia} & Diabetes & 8 & 768 & 0.54 \\
+        \texttt{Echo} & Echo & 8 & 131 & 0.49  \\
+        \texttt{Fert} & Fertility & 9 & 100 & 0.14 \\
+        \texttt{German} & German & 24 & 1000 & 2.33  \\
+        \texttt{Haber} & Haberman & 3 & 306 & 2.78 \\
+        \texttt{Hea\_dis} & Heart\_disease & 13 & 294 & 1.77 \\
+        \texttt{Hea\_can} & Heartcancer & 14 & 303 & 0.85 \\
+        \texttt{Hepat} & Hepatitis & 19 & 155 & 0.26  \\
+        \texttt{Ion} & Ionosphere & 33 & 351 & 1.79 \\
+        \texttt{Park} & Parkinsons & 22 & 195 & 3.06  \\
+        \texttt{Seeds} & Seeds & 7 & 210 & 0.5  \\
+        \texttt{Spect} & Spect & 44 & 267 & 3.85 \\
+        \texttt{Tea} & Teaching & 5 & 151 & 0.48 \\
+        \texttt{Ver} & Vertebral & 6 & 310 & 2.1 \\
+        \texttt{WPBC} & WPBC & 34 & 198 & 0.31\\ \hline
+    \end{tabular}}
+\label{tab03}
+\end{table}
+
+\subsection{Numerical experiments on real UCI open database}
+
+In this subsection, we will make some numerical experiments on twenty real datasets from the UCI open database \citep{li13}. Related information of the datasets is described in Table \ref{tab03} where Size denotes the number of samples, Features denotes the number of features, Ratio denotes the proportion of positive samples and negative samples. The numerical results of the eight classifier on the datasets are given in Table \ref{tab04}, where {\bf W}, {\bf T} and {\bf L} respectively denote the number of wins, ties and losses of the HSLDM classifier against another classifier. From the table we can see that the HSLDM classifier has a higher accuracy rate. The average CPU time reported in the second-to-last row also shows that the classifier has strong superiority compared with the other classifiers in numerical computation.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Numerical results on accuracy rate (\%) and CPU Time (s) on UCI data sets without outliers}\small
+    \renewcommand{\arraystretch}{0.77}
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{0.9\columnwidth}{!}{
+    \begin{tabular}{l|ccccccccccc}
+    \hline
+Datasets& HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\\hline
+       \texttt{Aus}&\bf86.67$\pm$1.89&85.14$\pm$2.42&85.33$\pm$2.38&85.71$\pm$2.27&86.59$\pm$3.53&85.69$\pm$ 2.94&85.33$\pm$2.38&86.09$\pm$1.29\\
+        ~&0.0018&0.2423&0.0460&0.0469&0.0572&0.0723&0.0908&0.0666\\
+       \texttt{BTSC}&\bf78.61$\pm$0.95&76.13$\pm$0.36&77.30$\pm$0.96&77.65$\pm$0.98&77.13$\pm$1.24&76.80$\pm$ 0.92&76.30$\pm$0.55&76.54$\pm$0.95\\
+        ~&0.0020&0.0063&0.0402&0.0401&0.0286&0.0320&0.0376&0.0327\\
+       \texttt{Bala}&\bf97.84$\pm$0.97&96.76$\pm$1.94&97.62$\pm$1.58&97.10$\pm$1.46&97.41$\pm$0.91&97.19$\pm$ 0.89&96.54$\pm$0.92&97.62$\pm$1.45\\
+        ~&0.0014&0.0043&0.0242&0.0295&0.0201&0.0234&0.0247&0.0232\\
+       \texttt{Breast}&97.49$\pm$1.31&97.62$\pm$3.50&91.03$\pm$3.82&91.45$\pm$3.81&\bf97.99$\pm$3.23&\bf97.99$\pm$ 3.23&97.80$\pm$3.41&97.24$\pm$1.23\\
+        ~&0.0018&0.0223&0.0324&0.0392&0.0219&0.0235&0.0239&0.0247\\
+       \texttt{CMC}&\bf78.19$\pm$0.51&77.35$\pm$0.27&78.03$\pm$0.87&77.39$\pm$1.05&77.61$\pm$0.84&77.35$\pm$ 0.27&77.35$\pm$0.27&77.56$\pm$0.23\\
+        ~&0.0005&0.0233&0.1596&0.1524&0.1274&0.1105&0.1567&0.1029\\
+       \texttt{Dia}&72.21$\pm$4.55&76.92$\pm$7.07&66.67$\pm$1.90&67.22$\pm$1.91&76.60$\pm$6.55&76.11$\pm$ 6.76&77.25$\pm$7.18&\bf77.31$\pm$1.96\\
+        ~&0.0019&0.0268&0.0341&0.0312&0.0347&0.0406&0.0433&0.0411\\
+       \texttt{Echo}&\bf97.28$\pm$0.00&96.15$\pm$5.81&96.15$\pm$5.81&96.74$\pm$5.82&96.15$\pm$5.81&96.15$\pm$ 5.81&96.15$\pm$5.81&96.57$\pm$3.19\\
+        ~&0.0009&0.2218&0.0020&0.0024&0.0152&0.0175&0.0166&0.0171\\
+       \texttt{Fert}&\bf93.85$\pm$3.44&93.30$\pm$5.41&89.56$\pm$9.95&90.07$\pm$9.90&92.38$\pm$4.12&92.38$\pm$ 4.12&93.34$\pm$4.92&93.58$\pm$3.42\\
+        ~&0.0002&0.0032&0.0018&0.0018&0.0163&0.0174&0.0169&0.0162\\
+       \texttt{German}&\bf92.00$\pm$4.47&88.75$\pm$3.54&88.75$\pm$3.54&89.00$\pm$3.66&88.75$\pm$3.54&90.00$\pm$ 0.00&88.75$\pm$3.54&90.00$\pm$0.00\\
+        ~&0.0002&0.0028&0.0014&0.0014&0.0154&0.0164&0.0170&0.0161\\
+       \texttt{Haber}&\bf85.80$\pm$1.48&76.75$\pm$4.23&77.13$\pm$3.76&77.77$\pm$3.68&76.75$\pm$3.01&76.75$\pm$ 3.37&77.50$\pm$2.97&75.5$\pm$2.97\\
+        ~&0.0038&0.8450&0.0742&0.0773&0.1265&0.1392&0.1287&0.1181\\
+       \texttt{Hea\_dis}&74.19$\pm$0.00&73.58$\pm$1.12&73.58$\pm$1.12&73.94$\pm$1.21&75.19$\pm$3.53&74.38$\pm$ 2.15&73.58$\pm$3.96&\bf76.74$\pm$2.69\\
+        ~&0.0003&0.0193&0.0047&0.0049&0.0193&0.0238&0.0234&0.0216\\
+       \texttt{Hea\_can}&\bf86.46$\pm$2.57&85.60$\pm$6.24&85.59$\pm$3.50&85.97$\pm$3.63&82.60$\pm$6.46&82.60$\pm$ 6.72&85.99$\pm$1.12&84.24$\pm$2.67\\
+        ~&0.0003&0.0129&0.0060&0.0062&0.0218&0.0256&0.0263&0.0244\\
+       \texttt{Hepat}&\bf91.85$\pm$5.49&87.04$\pm$9.29&87.04$\pm$9.29&87.50$\pm$9.37&87.50$\pm$8.84&87.96$\pm$ 6.18&87.96$\pm$5.99&89.63$\pm$4.83\\
+        ~&0.0003&0.0274&0.0057&0.0058&0.0223&0.0255&0.0239&0.0244\\
+       \texttt{Ion}&\bf88.50$\pm$2.73&85.63$\pm$5.59&86.46$\pm$6.23&86.97$\pm$6.20&85.63$\pm$5.59&88.07$\pm$ 6.11&87.24$\pm$7.34&87.83$\pm$2.90\\
+        ~&0.0005&0.0188&0.0026&0.0027&0.0214&0.0220&0.0221&0.0223\\
+       \texttt{Park}&88.97$\pm$1.68&\bf91.45$\pm$5.08&81.84$\pm$4.86&82.39$\pm$4.74&87.51$\pm$5.30&90.01$\pm$ 3.44&88.59$\pm$5.32&90.31$\pm$1.61\\
+        ~&0.0007&0.0260&0.0097&0.0094&0.0682&0.0714&0.0702&0.0870\\
+       \texttt{Seeds}&87.84$\pm$2.90&89.77$\pm$5.46&87.24$\pm$4.72&87.74$\pm$4.77&89.77$\pm$5.46&89.77$\pm$ 5.46&89.77$\pm$5.46&\bf89.77$\pm$5.46\\
+        ~&0.0004&0.0062&0.0032&0.0030&0.0248&0.0254&0.0252&0.0266\\
+       \texttt{Spect}&\bf89.48$\pm$5.15&83.30$\pm$10.46&85.06$\pm$10.90&85.83$\pm$10.92&82.08$\pm$6.53&85.12$\pm$ 8.61&79.73$\pm$9.03&82.83$\pm$7.22\\
+        ~&0.0007&0.0178&0.0035&0.0039&0.0610&0.0579&0.0873&0.0658\\
+       \texttt{Tea}&79.86$\pm$1.92&80.48$\pm$2.48&79.08$\pm$1.81&79.50$\pm$1.78&80.02$\pm$2.61&79.56$\pm$ 2.64&81.89$\pm$4.53&\bf82.12$\pm$1.40\\
+        ~&0.0006&0.0102&0.0052&0.0050&0.0872&0.0754&0.0925&0.0806\\
+       \texttt{Ver}&75.00$\pm$2.66&72.76$\pm$6.38&70.21$\pm$5.23&70.53$\pm$5.34&\bf77.60$\pm$10.15&74.27$\pm$ 7.71&73.59$\pm$7.75&75.00$\pm$2.89\\
+        ~&0.0002&0.0034&0.0018&0.0021&0.0160&0.0175&0.0185&0.0170\\
+       \texttt{WPBC}&96.63$\pm$2.60&98.24$\pm$2.10&92.96$\pm$3.12&93.33$\pm$3.12&\bf98.46$\pm$1.98&98.24$\pm$ 1.88&98.24$\pm$1.88&98.31$\pm$1.96\\
+        ~&0.0017&0.0086&0.0279&0.0271&0.0287&0.0341&0.0377&0.0325\\\hline
+       ACCU(average)&\bf86.94 &84.31 &	83.58 &	83.89 	&85.13 	&85.08 &84.82 &	85.64\\\hline
+       {\small CPU Time(average)}& \bf 1.01$\bf \times10^{-3}$&8.87$\times10^{-2}$&2.69$\times10^{-2}$&2.78$\times10^{-2}$&4.56$\times10^{-2}$&4.89$\times10^{-2}$&
+       5.13$\times10^{-2}$&4.66$\times10^{-2}$\\\hline
+        {\bf W/T/L}& & 14/0/6& 20/0/0 & 20/0/0 & 16/0/4 & 13/0/7 & 14/0/6 & 13/1/6\\\hline
+\end{tabular}}
+\label{tab04}
+\end{table}
+
+
+\begin{table}[!ht]
+    \centering
+    \caption{Numerical results of F1-score on UCI data sets without outliers}\small
+    \renewcommand{\arraystretch}{0.8}
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{0.85\columnwidth}{!}{
+    \begin{tabular}{l|ccccccccccc}
+    \hline
+Datasets& HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\\hline
+        \texttt{Aus} &\bf 0.86  $\pm$ 0.01  & 0.62  $\pm$ 0.22  & 0.75  $\pm$ 0.20  & 0.62  $\pm$ 0.21  & 0.77  $\pm$ 0.13  & 0.71  $\pm$ 0.17  & 0.73  $\pm$ 0.23  & 0.78  $\pm$ 0.19  \\
+        \texttt{BTSC} & 0.30 $\pm$ 0.07  & 0.30  $\pm$ 0.13  & 0.30  $\pm$ 0.14  & 0.23  $\pm$ 0.11  & 0.25  $\pm$ 0.12  & 0.30  $\pm$ 0.13  & 0.12  $\pm$ 0.04  & \bf0.35  $\pm$ 0.11  \\
+        \texttt{Bala} & 0.95  $\pm$ 0.01  & 0.93  $\pm$ 0.02  & 0.96  $\pm$ 0.01  & 0.95  $\pm$ 0.02  & \bf0.97  $\pm$ 0.01  & 0.96  $\pm$ 0.02  & 0.91  $\pm$ 0.02  & \bf0.97  $\pm$ 0.01  \\
+        \texttt{Breast} & \bf0.99  $\pm$ 0.00  & 0.90  $\pm$ 0.05  & 0.94  $\pm$ 0.13  & 0.93  $\pm$ 0.07  & 0.95  $\pm$ 0.07  & 0.90  $\pm$ 0.25  & 0.89  $\pm$ 0.25  & 0.95  $\pm$ 0.07  \\
+        \texttt{CMC} &\bf 0.87  $\pm$ 0.00  &\bf 0.87  $\pm$ 0.00  &\bf 0.87  $\pm$ 0.00  &\bf 0.87  $\pm$ 0.00  & \bf0.87  $\pm$ 0.00  & \bf0.87  $\pm$ 0.00  &\bf 0.87  $\pm$ 0.00  &\bf 0.87  $\pm$ 0.00  \\
+        \texttt{Dia} & \bf0.36  $\pm$ 0.16  & 0.32  $\pm$ 0.18  &\bf 0.36  $\pm$ 0.14  & 0.26  $\pm$ 0.16  & 0.28  $\pm$ 0.18  & 0.27  $\pm$ 0.18  & 0.34  $\pm$ 0.14  &\bf 0.36  $\pm$ 0.13  \\
+        \texttt{Echo} & 0.97  $\pm$ 0.03  & 0.77  $\pm$ 0.14  & \bf0.98  $\pm$ 0.04  & 0.86  $\pm$ 0.00  & 0.77  $\pm$ 0.09  & 0.78  $\pm$ 0.10  & 0.79  $\pm$ 0.15  & 0.87  $\pm$ 0.24  \\
+        \texttt{Fert} & \bf0.27  $\pm$ 0.07  & 0.30  $\pm$ 0.10  & 0.23  $\pm$ 0.17  & 0.35  $\pm$ 0.11  & 0.24  $\pm$ 0.13  & 0.25  $\pm$ 0.09  & 0.26  $\pm$ 0.10  & 0.22  $\pm$ 0.10  \\
+        \texttt{German} & \bf0.83  $\pm$ 0.01  & \bf0.83  $\pm$ 0.01  &\bf 0.83  $\pm$ 0.02  & 0.83  $\pm$ 0.01  & 0.82  $\pm$ 0.00  &\bf 0.83  $\pm$ 0.02  & \bf0.83  $\pm$ 0.01  & \bf0.83  $\pm$ 0.01  \\
+        \texttt{Haber} & 0.85  $\pm$ 0.00  & 0.82  $\pm$ 0.00  &\bf 0.87  $\pm$ 0.00  & 0.85  $\pm$ 0.00  & \bf0.87  $\pm$ 0.00  & 0.85  $\pm$ 0.00  & 0.85  $\pm$ 0.00  & 0.85  $\pm$ 0.01  \\
+        \texttt{Hea\_dis} &\bf 0.88  $\pm$ 0.08  & 0.79  $\pm$ 0.03  & 0.82  $\pm$ 0.04  & 0.80  $\pm$ 0.09  & 0.84  $\pm$ 0.08  & 0.77  $\pm$ 0.05  & 0.79  $\pm$ 0.09  & 0.81  $\pm$ 0.14  \\
+        \texttt{Hea\_can} & 0.83  $\pm$ 0.05  & 0.86  $\pm$ 0.05  & 0.89  $\pm$ 0.02  & 0.90  $\pm$ 0.02  &\bf 0.90  $\pm$ 0.02  & 0.86  $\pm$ 0.03  & 0.94  $\pm$ 0.04  & 0.80  $\pm$ 0.02  \\
+        \texttt{Hepat} & 0.66  $\pm$ 0.08  & \bf0.72  $\pm$ 0.22  & 0.49  $\pm$ 0.09  & 0.49  $\pm$ 0.04  & 0.31  $\pm$ 0.12  & 0.47  $\pm$ 0.05  & 0.57  $\pm$ 0.23  &\bf 0.72  $\pm$ 0.23  \\
+        \texttt{Ion} &\bf 0.88  $\pm$ 0.04  & 0.82  $\pm$ 0.04  & 0.82  $\pm$ 0.06  & 0.84  $\pm$ 0.07  & 0.86  $\pm$ 0.07  & 0.82  $\pm$ 0.06  & 0.84  $\pm$ 0.04  & 0.86  $\pm$ 0.05  \\
+        \texttt{Park} & \bf0.90  $\pm$ 0.01  & 0.88  $\pm$ 0.01  & 0.89  $\pm$ 0.04  & 0.89  $\pm$ 0.02  & 0.89  $\pm$ 0.02  & 0.88  $\pm$ 0.04  & 0.87  $\pm$ 0.03  & 0.87  $\pm$ 0.06  \\
+        \texttt{Seeds} &\bf 0.56  $\pm$ 0.14  & 0.44  $\pm$ 0.31  & 0.39  $\pm$ 0.15  & 0.50  $\pm$ 0.27  & 0.51  $\pm$ 0.17  & 0.50  $\pm$ 0.09  & 0.45  $\pm$ 0.12  & 0.53  $\pm$ 0.19  \\
+        \texttt{Spect} & 0.89  $\pm$ 0.00  & 0.89  $\pm$ 0.00  & 0.89  $\pm$ 0.00  & 0.89  $\pm$ 0.00  & 0.89  $\pm$ 0.00  & 0.89  $\pm$ 0.00  & \bf0.92  $\pm$ 0.00  &\bf 0.92  $\pm$ 0.00  \\
+        \texttt{Tea} & \bf0.41  $\pm$ 0.10  & 0.31  $\pm$ 0.03  & 0.35  $\pm$ 0.15  & 0.34  $\pm$ 0.15  & 0.15  $\pm$ 0.09  & 0.24  $\pm$ 0.09  & 0.31  $\pm$ 0.17  & 0.22  $\pm$ 0.15  \\
+        \texttt{Ver} & \bf0.81  $\pm$ 0.00  & \bf0.81  $\pm$ 0.00  & \bf0.81  $\pm$ 0.00  & \bf0.81  $\pm$ 0.00  & \bf0.81  $\pm$ 0.00  & \bf0.81  $\pm$ 0.00  & 0.78  $\pm$ 0.06  &\bf 0.81  $\pm$ 0.00  \\
+        \texttt{WPBC} & 0.36  $\pm$ 0.07  &\bf 0.38  $\pm$ 0.11  & 0.22  $\pm$ 0.14  & 0.23  $\pm$ 0.15  & 0.37  $\pm$ 0.12  & 0.24  $\pm$ 0.11  & 0.19  $\pm$ 0.13  & 0.31  $\pm$ 0.12 \\ \hline
+       {\bf W/T/L}& & 12/3/5& 11/3/6 & 13/3/4 & 12/3/5 & 13/3/4 & 12/3/5 & 11/4/5\\\hline
+    \end{tabular}}
+    \label{tab04a1}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \caption{Numerical results of accuracy rate (\%) and CPU Time (s) on UCI data sets with outliers}
+    \renewcommand{\arraystretch}{0.83}
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{0.9\columnwidth}{!}{
+    \begin{tabular}{cc|cccccccccc}
+    \hline
+Datasets & $r$(\%) & HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\ \hline
+      \texttt{Aus} & 5&\bf88.99$\pm$ 2.20&85.69$\pm$ 2.73&85.69$\pm$ 2.73&86.23$\pm$ 2.79&85.87$\pm$ 2.77&85.69 $\pm$ 2.73&85.69$\pm$ 2.73&85.69$\pm$3.02\\
+~ &~ & 0.0037&0.0424&0.0339&0.0368&0.0051&0.0066&0.0055&0.0062\\
+      ~ & 10&\bf86.67$\pm$ 1.21&85.14$\pm$ 2.66&85.14$\pm$ 2.66&85.62$\pm$ 2.69&86.05$\pm$ 3.37& 85.14$\pm$ 2.66&85.14$\pm$ 2.66&85.14$\pm$ 2.66\\
+~ &~ & 0.0036&0.0171&0.0447&0.0452&0.0154&0.0182&0.0108&0.0193\\
+      \texttt{BTSC} & 5&\bf80.22$\pm$ 1.95&76.13$\pm$ 0.36&77.64$\pm$ 1.78&78.04$\pm$ 1.89&76.97$\pm$ 1.77&76.63 $\pm$ 0.98&76.63$\pm$ 0.98&76.63$\pm$ 0.98\\
+~ &~ & 0.0020&0.0073&0.0518&0.0338&0.0133&0.0329&0.0359&0.0315\\
+      ~ & 10&\bf78.61$\pm$ 1.64&76.13$\pm$ 0.36&77.30$\pm$ 1.35&77.86$\pm$ 1.34&77.13$\pm$ 0.79& 76.63$\pm$ 0.68&76.63$\pm$ 0.68&76.63$\pm$ 0.68\\
+~ &~ & 0.0025&0.0060&0.0470&0.0464&0.0315&0.0350&0.0009&0.0346\\
+      \texttt{Fert} & 5&\bf95.38$\pm$ 4.21&91.35$\pm$ 4.93&89.42$\pm$ 7.05&89.90$\pm$ 7.08&91.35$\pm$ 4.93&90.45 $\pm$ 3.61&91.35$\pm$ 4.93&90.45$\pm$ 3.61\\
+~ &~ & 0.0006&0.0024&0.0015&0.0014&0.0021&0.0023&0.0021&0.0021\\
+      ~ & 10&\bf95.49$\pm$ 6.82&89.56$\pm$ 5.60&85.78$\pm$ 10.25&86.41$\pm$ 10.37&91.41$\pm$ 4.95& 90.41$\pm$ 4.95&89.49$\pm$ 7.08&90.41$\pm$ 4.95\\
+~ &~ & 0.0006&0.0032&0.0016&0.0016&0.0060&0.0047&0.0013&0.0047\\
+      \texttt{Hea\_can} & 5&\bf87.15$\pm$ 2.92&83.89$\pm$ 5.09&84.73$\pm$ 6.35&85.32$\pm$ 6.21&84.31$\pm$ 5.75&81.77$\pm$ 4.80&83.03$\pm$ 6.85&81.77$\pm$ 4.80\\
+~ &~ & 0.0013&0.0028&0.0091&0.0082&0.0007&0.0018&0.0011&0.0019\\
+      ~ & 10&\bf86.46$\pm$ 1.83&83.91$\pm$ 6.16&81.75$\pm$ 6.06&82.32$\pm$ 5.91&80.11$\pm$ 5.46& 81.78$\pm$ 5.12&81.81$\pm$ 4.67&81.78$\pm$ 5.12\\
+~ &~ & 0.0012&0.0041&0.0074&0.0080&0.0036&0.0218&0.0244&0.0206\\
+      \texttt{Hepat} & 5&\bf88.93$\pm$ 4.06&87.04$\pm$ 3.09&87.04$\pm$ 3.43&87.62$\pm$ 3.45&86.57$\pm$ 3.39&86.57 $\pm$ 4.40&85.19$\pm$ 4.43&86.57$\pm$ 4.40\\
+~ &~ & 0.0008&0.0040&0.0045&0.0031&0.0032&0.0154&0.0231&0.0172\\
+      ~ & 10&\bf88.15$\pm$ 4.06&85.65$\pm$ 7.92&87.96$\pm$ 7.86&87.38$\pm$ 8.00&87.96$\pm$ 5.51& 86.43$\pm$ 5.02&85.96$\pm$ 6.49&86.43$\pm$ 5.02\\
+~ &~ & 0.0009&0.0033&0.0028&0.0029&0.0037&0.0032&0.0229&0.0033 \\ \hline
+ ACCU(average)  ~ & & 88.036 & 84.064 & 84.135 & 84.633 & 84.627 & 84.007 & 83.886 & 84.007 \\ \hline
+ {\small CPU Time(average)} &  & \( 1.46\times 10^{-3}\) & \(1.26 \times 10^{-2}\) & \( 2.05 \times 10^{-2}\) & \( 1.97 \times 10^{-2}\) & \(1.22 \times 10^{-2}\) & \( 1.42 \times 10^{-2}\) & \( 1.07 \times 10^{-2}\) & \(1.31 \times 10^{-2}\) \\ \hline
+\end{tabular}}
+\label{tab05}
+\end{table}
+
+Note that several datasets in Table \ref{tab03} suffer from class imbalance. Thus, the overall accuracy rate of a classifier may be dominated by the majority class, and the ACCU may be not its an appropriate performance metric. For this reason, we make some numerical comparison based on F1-score$\stackrel{\triangle}{=}{\rm\frac{2TP}{2TP + FP + FN}}$. The numerical results on the dataset taken from Table \ref{tab03} are reported in Table \ref{tab04a1} where each cell contains the average F1-score and its standard deviation, from which we can see that our classifier has an advantage compared with the other seven classifiers.
+
+
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\textwidth]{f503.eps}
+\caption{1}
+\label{f5010}
+\end{figure}
+
+
+
+
+
+
+
+To evaluate the robustness of the classifier against outliers, we make numerical experiments on the following contaminated datasets by adding some outliers: sports (\texttt{Aus}), housing prices (\texttt{BTSC}), reproductive health (\texttt{Fert}), cancer (\texttt{Hea\_can}), and diseases (\texttt{Hepat}). For these datasets, we respectively add some outliers on one side with flip rate $r = 5\%$ and $r = 10\%$. The numerical results on the five datasets contaminated by added outliers are reported in Table \ref{tab05}, from which we can see that our classifier has strong robustness under different contaminated level.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Average rank of eight classifiers for the ACCU}
+    \renewcommand{\arraystretch}{0.58}
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{0.7\columnwidth}{!}{
+    \begin{tabular}{l|ccccccccccc}
+    \hline
+         &  HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM  \\ \hline
+        \texttt{Aus} & 1 & 8 & 6.5 & 4 & 2 & 5 & 6.5 & 3 \\
+        \texttt{BTSC} & 1 & 8 & 3 & 2 & 4 & 5 & 7 & 6 \\
+        \texttt{Bala} & 1 & 7 & 2 & 6 & 4 & 5 & 8 & 3 \\
+        \texttt{Breast} & 5 & 4 & 8 & 7 & 1.5 & 1.5 & 3 & 6 \\
+        \texttt{CMC} & 1 & 7 & 2 & 5 & 3 & 7 & 7 & 4 \\
+        \texttt{Dia} & 6 & 3 & 8 & 7 & 4 & 5 & 2 & 1 \\
+        \texttt{Echo} & 1 & 6 & 6 & 2 & 6 & 6 & 6 & 3 \\
+        \texttt{Fert} & 1 & 4 & 8 & 7 & 5.5 & 5.5 & 3 & 2 \\
+        \texttt{German} & 1 & 6.5 & 6.5 & 4 & 6.5 & 2.5 & 6.5 & 2.5 \\
+        \texttt{Haber} & 1 & 7 & 5 & 2 & 7 & 7 & 3.5 & 3.5 \\
+        \texttt{Hea\_dis} & 4 & 7 & 7 & 5 & 2 & 3 & 7 & 1 \\
+        \texttt{Hea\_can} & 1 & 4 & 5 & 3 & 7.5 & 7.5 & 2 & 6 \\
+        \texttt{Hepat} & 1 & 7.5 & 7.5 & 5 & 6 & 3.5 & 3.5 & 2 \\
+        \texttt{Ion} & 1 & 7.5 & 6 & 5 & 7.5 & 2 & 4 & 3 \\
+        \texttt{Park} & 4 & 1 & 8 & 7 & 6 & 3 & 5 & 2 \\
+        \texttt{Seeds} & 6 & 3.5 & 8 & 7 & 3.5 & 3.5 & 3.5 & 1 \\
+        \texttt{Spect} & 1 & 5 & 4 & 2 & 7 & 3 & 8 & 6 \\
+        \texttt{Tea} & 5 & 3 & 8 & 7 & 4 & 6 & 2 & 1 \\
+        \texttt{Ver} & 2.5 & 6 & 8 & 7 & 1 & 4 & 5 & 2.5 \\
+        \texttt{WPBC} & 6 & 5 & 8 & 7 & 1 & 3.5 & 3.5 & 2 \\\hline
+        $R_j$  & 2.525 & 5.5 & 6.225 & 5.05 & 4.45 & 4.425 & 4.8 & 3.025 \\ \hline
+    \end{tabular}}
+    \label{tab06}
+\end{table}
+
+Next, we make some statistical comparison of the eight classifiers on ACCU and CPU time via Friedman test and Nemenyi post hoc tests \citep{Dem06}. The Friedman test under null hypothesis is realized via the following Friedman statistic calculating $$\chi_F^2 = \frac{12N}{K(K + 1)}\Big(\sum_{j=1}^N R_j^2 - \frac{K(K + 1)^2}{4} \Big),$$
+where $K$ represents the number of classifiers, $N$ represents the number of datasets and $R_j$ represents the average ranks of different solvers on all datasets respectively. Tables \ref{tab06} and \ref{tab07} list the average ranks of the eight classifiers for ACCU and CPU time based on the numerical results given in Table \ref{tab04}, respectively.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Average rank of eight classifiers for the CPU Time}
+    \renewcommand{\arraystretch}{0.58}
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{0.7\columnwidth}{!}{
+    \begin{tabular}{l|ccccccccccc}
+    \hline
+        &  HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM  \\ \hline
+        \texttt{Aus} & 1 & 8 & 2 & 3 & 4 & 6 & 7 & 5 \\
+        \texttt{BTSC} & 1 & 2 & 8 & 7 & 3 & 4 & 6 & 5 \\
+        \texttt{Bala} & 1 & 2 & 6 & 8 & 3 & 5 & 7 & 4 \\
+        \texttt{Breast} & 1 & 3 & 7 & 8 & 2 & 4 & 5 & 6 \\
+        \texttt{CMC} & 1 & 2 & 8 & 6 & 5 & 4 & 7 & 3 \\
+        \texttt{Dia} & 1 & 2 & 4 & 3 & 5 & 6 & 8 & 7 \\
+        \texttt{Echo} & 1 & 8 & 2 & 3 & 4 & 7 & 5 & 6 \\
+        \texttt{Fert} & 1 & 4 & 2.5 & 2.5 & 6 & 8 & 7 & 5 \\
+        \texttt{German} & 1 & 4 & 2.5 & 2.5 & 5 & 7 & 8 & 6 \\
+        \texttt{Haber} & 1 & 8 & 2 & 3 & 5 & 7 & 6 & 4 \\
+        \texttt{Hea\_dis} & 1 & 4.5 & 2 & 3 & 4.5 & 8 & 7 & 6 \\
+        \texttt{Hea\_can} & 1 & 4 & 2 & 3 & 5 & 7 & 8 & 6 \\
+        \texttt{Hepat} & 1 & 8 & 2 & 3 & 4 & 7 & 5 & 6 \\
+        \texttt{Ion} & 1 & 4 & 2 & 3 & 5 & 6 & 7 & 8 \\
+        \texttt{Park} & 1 & 4 & 3 & 2 & 5 & 7 & 6 & 8 \\
+        \texttt{Seeds} & 1 & 4 & 3 & 2 & 5 & 7 & 6 & 8 \\
+        \texttt{Spect} & 1 & 4 & 2 & 3 & 6 & 5 & 8 & 7 \\
+        \texttt{Tea} & 1 & 4 & 3 & 2 & 7 & 5 & 8 & 6 \\
+        \texttt{Ver} & 1 & 4 & 2 & 3 & 5 & 7 & 8 & 6 \\
+        \texttt{WPBC} & 1 & 2 & 4 & 3 & 5 & 7 & 8 & 6 \\\hline
+        {\small Average rank} & 1.00  & 4.28  & 3.45  & 3.65  & 4.68  & 6.20  & 6.85  & 5.90 \\ \hline
+    \end{tabular}}
+        \label{tab07}
+\end{table}
+
+The Nemenyi post hoc test is used to detect the significant difference between two classifiers. Generally, two classifiers are considered be significantly different when the difference between their mean ranks \( R_j \) exceeds the critical difference defined by
+$${\rm CD} = q_\alpha\sqrt{\frac{K(K+1)}{6N}},$$
+where $q_\alpha $ is the critical value of the Studentized range statistic based on significance level $\alpha$, which can be obtained from Table 5 by \cite{Dem06}.  As for the significance level, we take $\alpha = 0.05$ as done by \cite{Wang21,Zhu22,Wang23,Wang24}.
+
+Based on the average rank \( R_j \) given in Table \ref{tab06} and according to Friedman's test, we can obtain P-value$=6.65\times10^{-6}$. As the value is significantly less than the significant level $\alpha = 0.05$, the eight classifiers are significantly different from the perspective of the ACCU.
+
+To make a Nemenyi post hoc test on the ACCU, we again take significant level $\alpha = 0.05$. Then by Table 5 given by \cite{Dem06}, it follows from $K =8$, $N= 20$ that the critical value $q_\alpha=3.031$, ${\rm CD} = 2.347$. Combining this with the mean rank of the ACCU, we can obtain the comparison results via Nemenyi posthoc test which are listed in the left figure of Fig.\ref{f502}. It is evident that the absolute value of difference between the mean rank of the HSLDM classifier and the mean ranks of the other classifiers except GRSVM are greater than CD value. Hence, there exists a significant statistical difference in ACCU between the HSLDM classifier and most of the other seven classifiers.
+
+Now, we make a Friedman test and a Nemenyi post hoc test from the perspective of CPU time. For this, by the ranks of the CPU time for the eight classifiers listed in Table \ref{tab07}, it follows from the Friedman test that P-value=$5.6712\times10^{-15}$ which is also significantly less than the significant level $\alpha = 0.05$. This says that there are significant differences in CPU time for these classifiers by Friedman test. Substituting the values of $K $, $N$ and $q_\alpha$ into CD yields that ${\rm CD} = 2.347$. Combining this with the mean rank of the CPU time, we can obtain the results of the Nemenyi posthoc test which are shown in the right figure of Fig.\ref{f502}. It is shown that the absolute value of differences between the mean rank of the HSLDM classifier and the mean ranks of the other classifiers are all greater than CD, and this indicates that there is a significant statistical difference in CPU time between the HSLDM classifier and the other seven classifiers by Nemenyi post hoc test.
+
+\begin{figure*}[!ht]
+%\centering
+\qquad\qquad \includegraphics[width=0.35\textwidth]{H_test_1.eps}\qquad\qquad\includegraphics[width=0.35\textwidth]{H_test_2.eps}
+\caption{Nemenyi posthoc test results on ACCU (left) and CPU Time(right)}
+\label{f502}
+\end{figure*}\vskip -8mm
+
+\subsection{Numerical experiments on large-scale datasets}
+In this subsection, we will make some numerical comparisons of our proposed classifier with the selected seven classifiers on eight large-scale  datasets from  the UCI open database \citep{li13} and the LIBSVM database \citep{chang01}. Related information of the datasets are described in Table \ref{tab08} and the numerical results are given in Table \ref{tab09}, where "---" indicates a failure of the classifier to obtain a valid result. From the table, we can see that our classifier has a higher accuracy rate for most datasets and has a numerical superiority compared with the other classifiers.
+
+To further show the numerical efficiency of Algorithm 4.1, we make a numerical convergence analysis. Let $\Omega^k\stackrel{\triangle}{=} \{\w^k, b^k, \bm{\xi}^k\}$ and use $\frac{\|\Omega^k-\Omega^{k-1}\|}{\|\Omega^{k-1}\|}$ to measure the convergence rate of the algorithm. The numerical convergence results of Algorithm 4.1 on eight datasets are plotted in Fig.\ref{f503} from which we can see its higher efficiency.
+
+To investigate the impact of sample size on CPU time and convergence rate of our established classifier, we conduct some experiments on samples randomly drawn from \texttt{cov} and \texttt{susy} whose size respectively ranges from $2\times10^4$ to $2\times10^5$ and $2\times10^5$ to $2\times10^6$. The numerical results are plotted in Fig.\ref{f504} which shows that the CPU time of our algorithm gradually rises with the increase of the quantity of samples and yet the number of iterations shows a decreasing trend. Thus, the classifier can be applied to classification problem with a large number of samples.
+
+\begin{table}[!ht]
+    \centering
+    \caption{Descriptions of eight large-scale datasets}
+    \renewcommand{\arraystretch}{0.6}
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{0.5\columnwidth}{!}{
+    \begin{tabular}{llccccccc}\hline
+        Data Set & Data set & Features & Size & Ratio  \\ \hline
+        \texttt{a6a} & A6a & 123 & 11220 & 0.316  \\
+        \texttt{a7a} & A7a & 123 & 16100 & 0.321  \\
+        \texttt{a8a} & A8a & 123 & 22696 & 0.320  \\
+        \texttt{w6a} & W6a & 300 & 17188 & 0.032  \\
+        \texttt{a7a} & W7a & 300 & 24692 & 0.031 \\
+        \texttt{a8a} & W8a & 300 & 49749 & 0.031  \\
+        \texttt{cov} & Covtype.Binary & 54 & 495000 & 0.437  \\
+        \texttt{susy} & SUSY & 18 & 5000000 & 0.493 \\\hline
+    \end{tabular}}
+\label{tab08}
+\end{table}
+
+\begin{table}[!ht]
+    \centering
+    \caption{Numerical comparisons of accuracy (\%) and CPU time (s) for eight solvers on eight large-scale datasets}
+    \renewcommand{\arraystretch}{0.6}
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{1.0\columnwidth}{!}{
+    \begin{tabular}{l|ccccccccccc}
+    \hline
+        Dataset &  HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\ \hline
+        \texttt{a6a} & 84.99 $\pm$ 0.28 & 84.46  $\pm$ 0.25 & 83.96  $\pm$ 0.38 & 83.69  $\pm$ 0.24 & 82.89  $\pm$ 0.38 & 84.67  $\pm$ 0.28  & \bf85.01  $\pm$ 0.10  &  \bf85.01  $\pm$ 0.10 \\
+        ~ & 0.03 & 10.34 & 93.51 & 70.13 & 2.80  & 1.63  & 1.74  & 2.22 \\
+        \texttt{a7a} & \bf84.81  $\pm$ 0.42 & 84.47  $\pm$ 0.97 & 83.94  $\pm$ 0.31 & 84.22  $\pm$ 0.62 & 84.22  $\pm$ 0.88 & 84.74  $\pm$ 0.14  & 84.48  $\pm$ 1.53  & 84.79 $\pm$ 0.26  \\
+        ~ & 0.04 & 16.78 & 289.75 & 192.14 & 8.11  & 2.60  & 2.48  & 3.54  \\
+        \texttt{a8a} & \bf84.83  $\pm$ 0.19 & 83.79  $\pm$ 0.25 & 84.75  $\pm$ 0.75 & 84.98  $\pm$ 0.25 & 83.98  $\pm$ 0.66 & 84.72  $\pm$ 0.20  & 84.63  $\pm$ 0.33  & 84.77  $\pm$ 0.28  \\
+        ~ & 0.06 & 36.16 & 829.98 & 607.84 & 12.77  & 3.41  & 2.96  & 5.35  \\
+        \texttt{w6a} & 98.27  $\pm$ 0.03 & 98.05  $\pm$ 0.20 & 97.73  $\pm$ 0.14 & 98.01  $\pm$ 0.18 & 97.93  $\pm$ 0.11 & 97.19  $\pm$ 0.15  & 97.29  $\pm$ 0.01  & \bf98.62  $\pm$ 0.14   \\
+        ~ & 0.11 & 2.13 & 184.1 & 152.49  & 2.45  & 0.76  & 0.77  & 0.85  \\
+        \texttt{w7a} & 97.75  $\pm$ 0.08 & 97.47  $\pm$ 0.16 & 97.14  $\pm$ 0.01 & \bf98.17  $\pm$ 0.11 & 97.78  $\pm$ 0.17 & 97.51  $\pm$ 0.35  & 97.65  $\pm$ 0.03  & 97.87  $\pm$ 0.06  \\
+        ~ & 0.16 & 3.63 & 401.36 & 356.73 & 3.89  & 1.15  & 1.30  & 1.27  \\
+        \texttt{w8a} & \bf98.70  $\pm$ 0.02 & 97.51  $\pm$ 0.00 & 97.64  $\pm$ 0.15 & 97.97 $\pm$ 0.13 & 98.12  $\pm$ 0.21 & 97.75  $\pm$ 0.54  & \bf98.70  $\pm$ 0.02  & 97.54  $\pm$ 0.03   \\
+        ~ & 0.33 & 6.14 & 1021.86 & 869.75 & 4.12  & 3.39  & 3.59  & 1.53  \\
+        \texttt{cov} &\bf78.97  $\pm$ 0.81 & 77.515$\pm$ 0.43  & --- &--- &  77.99  $\pm$ 0.50  & 77.86  $\pm$ 1.05  & 77.86  $\pm$ 0.84 &78.20 $\pm$0.73  \\
+        ~ & 0.55  & 1115.30 & &  & 6.89 & 9.87 & 6.90 & 4.68 \\
+        \texttt{susy} &\bf78.66  $\pm$ 0.64  & --- & --- & ---& 78.32  $\pm$ 0.76  & 76.06  $\pm$ 0.67  & 76.06  $\pm$ 1.01 &78.17  $\pm$ 0.93  \\
+        ~ & 2.61 &  &  & & 146.22& 19.28 & 19.32 & 27.07  \\ \hline
+         ACCU(average)  & 88.395 & 89.8125 & 89.8267 & 91.0067 & 88.8538 & 88.1875 & 88.215 & 89.1138 \\ \hline
+        {\small CPU Time(average)} & \( 4.16 \times 10^{-1}\) & \( 1.96 \times 10^{2}\) & \( 4.57 \times 10^{2}\) & \(3.62 \times 10^{2}\) & \( 2.25 \times 10^{1}\) & \( 5.29 \times 10^{0}\) & \( 5.24 \times 10^{0}\) & \(5.61 \times 10^{0}\) \\ \hline
+    \end{tabular}}
+    \label{tab09}
+\end{table}
+
+
+\begin{table}[!ht]
+    \centering
+    \caption{Numerical results of F1-score on eight large-scale datasets.}
+    \label{tab:large_scale_comparison}
+    \resizebox{\textwidth}{!}{%
+    \setlength{\tabcolsep}{3pt} % 设置列间距
+    \renewcommand{\arraystretch}{0.7} % 增加行高，提升可读性
+    \begin{tabular}{l|cccccccc}
+        \hline
+        Dataset & HSLDM & HSVM & HLDM & OMDM & 0-1SVM & HTSVM & THSVM & GRSVM \\
+        \hline
+        a6a  & \bf 0.64 $\pm$ 0.03 & 0.62 $\pm$ 0.02 & \bf 0.64 $\pm$ 0.01 & 0.63 $\pm$ 0.02 & 0.62 $\pm$ 0.03 & 0.62 $\pm$ 0.02 & 0.63 $\pm$ 0.01 & 0.62 $\pm$ 0.02 \\
+        a7a  & \bf 0.65 $\pm$ 0.03 & 0.63 $\pm$ 0.02 & 0.64 $\pm$ 0.02 & 0.63 $\pm$ 0.02 & 0.63 $\pm$ 0.03 & 0.63 $\pm$ 0.02 & 0.63 $\pm$ 0.01 & 0.62 $\pm$ 0.02 \\
+        a8a  & \bf 0.65 $\pm$ 0.03 & 0.63 $\pm$ 0.02 & 0.64 $\pm$ 0.02 & 0.63 $\pm$ 0.02 & 0.63 $\pm$ 0.03 & 0.62 $\pm$ 0.02 & 0.63 $\pm$ 0.01 & 0.63 $\pm$ 0.02 \\
+        w6a  & 0.70 $\pm$ 0.08 & 0.69 $\pm$ 0.02 & \bf 0.71 $\pm$ 0.03 & 0.69 $\pm$ 0.02 & 0.67 $\pm$ 0.08 & 0.68 $\pm$ 0.02 & 0.70 $\pm$ 0.03 & 0.68 $\pm$ 0.02 \\
+        w7a  & \bf 0.70 $\pm$ 0.08 & \bf 0.70 $\pm$ 0.02 & \bf 0.70 $\pm$ 0.04 & \bf 0.70 $\pm$ 0.02 & 0.68 $\pm$ 0.08 & 0.69 $\pm$ 0.02 & \bf 0.70 $\pm$ 0.03 & 0.69 $\pm$ 0.02 \\
+        w8a  & \bf0.71 $\pm$ 0.08 & 0.69 $\pm$ 0.02 &  0.70 $\pm$ 0.03 & 0.70 $\pm$ 0.02 & 0.68 $\pm$ 0.08 & 0.69 $\pm$ 0.02 & 0.70 $\pm$ 0.03 & 0.68 $\pm$ 0.02 \\
+        cov  & \bf 0.75 $\pm$ 0.00 & \bf 0.75 $\pm$ 0.01 & --- & ---& 0.74 $\pm$ 0.00 & 0.74 $\pm$ 0.01 & 0.74 $\pm$ 0.00 & 0.74 $\pm$ 0.01 \\
+        susy & \bf 0.76 $\pm$ 0.00 & --- & ---& --- & \bf 0.76 $\pm$ 0.00 & 0.74 $\pm$ 0.00 & 0.75 $\pm$ 0.00 & 0.74 $\pm$ 0.00 \\
+        \hline
+    \end{tabular}  }
+\end{table}
+
+
+
+
+%\begin{table}[!ht]
+%    \centering
+%    \caption{Descriptions of eight large-scale datasets}
+%    \renewcommand{\arraystretch}{0.9}
+%    \setlength{\tabcolsep}{6pt}
+%    \resizebox{0.7\columnwidth}{!}{
+%    \begin{tabular}{l|ccccc}\hline
+%        Dataset & $\|\w\|_1$ & ACCU (\%) & F1-Score & CPU Time (s) \\
+%        \hline
+%        a6a  & 9.02$\pm$0.00 & 84.86$\pm$0.00 & 0.65$\pm$0.00 & 0.03$\pm$0.01 \\
+%        a7a  & 8.85$\pm$0.00 & 84.25$\pm$0.00 & 0.64$\pm$0.00 & 0.05$\pm$0.02 \\
+%        a8a  & 10.02$\pm$0.00 & 85.22$\pm$0.00 & 0.65$\pm$0.00 & 0.06$\pm$0.02 \\
+%        w6a  & 8.24$\pm$0.00 & 98.99$\pm$0.00 & 0.69$\pm$0.00 & 0.17$\pm$0.03 \\
+%        w7a  & 10.86$\pm$0.00 & 98.95$\pm$0.00 & 0.69$\pm$0.00 & 0.24$\pm$0.02 \\
+%        w8a  & 12.14$\pm$0.00 & 98.94$\pm$0.00 & 0.69$\pm$0.00 & 0.35$\pm$0.03 \\
+%        cov  & 4.24$\pm$0.00 & 78.75$\pm$0.00 & 0.76$\pm$0.00 & 0.88$\pm$0.13 \\
+%        susy & 14.99$\pm$0.00 & 79.75$\pm$0.00 & 0.76$\pm$0.00 & 3.41$\pm$1.57 \\
+%        \hline
+%    \end{tabular}%
+%    }
+%\end{table}
+
+
+\begin{figure*}[!ht]
+ \centering
+\quad
+\includegraphics[width=0.45\textwidth]{f541.eps}
+\caption{Convergence of HSLDM on eight large-scale  datasets}
+\label{f503}
+\end{figure*}
+
+\begin{figure*}[!ht]
+ \centering
+\quad
+\includegraphics[width=0.35\textwidth]{f542.eps}\qquad \includegraphics[width=0.35\textwidth]{f543.eps}
+\caption{Impact of sample size on CPU time and iteration number of the HSLDM}
+\label{f504}
+\end{figure*}
+
+\newpage\subsection{Numerical experiments on MNIST dataset with outilers}
+This subsection will numerically evaluate the robustness of the HSLDM classifier against outliers on the MNIST dataset \citep{Yann98}. To this end, first, we randomly take 10 sets of 200 images labeled by one digital among 0-9 from MNIST dataset, and then synthesize these images two by two to produce abnormal samples. Second, randomly take 1000 images from images labeled by one digital among 0-9 from the MNIST dataset again to construct a clean set in which 800 images are used for training and 200 images are used for testing.
+Third, select two sets of clean images with two different labels from the training set, e.g., 0,1, and use the HSVM classifier to classify these two images to obtain an initial classifier. Forth, use the classifier to classify the abnormal samples synthesized by 0 and 1 generated in the first step, and then flip the labels of all involved images, i.e., all the labels output by the classifier are replaced by the opposite ones. Fifth, add twenty abnormal samples step-by-step to the clean training set to generate a contaminated training dataset. Sixth, respectively apply the HSLDM, HSVM, 0-1SVM, THSVM and GRSVM optimization model to this contaminated training dataset to obtain five specific classifiers. Finally, apply these five classifiers to the testing data to generate their accuracy rates. The numerical results are shown in Fig.\ref{f505} from which we can see that the accuracy rate of these five classifiers decreases with the increase of outlier number. However, the HSLDM classifier exhibits a strong robustness against outliers as it maintains a high accuracy rate with an increasing number of outliers.
+
+\section{Conclusion}
+This paper established a novel version of the SVM optimization model based on margin distribution and hillside loss function which has a good analytic property. The given numerical experiments made on the benchmark and synthetic datasets show the superiority of the proposed model and proposed method. The Matlab code of Algorithm 4.1 can be found at https://github.com/QFDJK/Magin\_LD.
+
+For the obtained classifier, there is much room for improvement and refinement, for instance, extending the model to the case of nonlinear classification and exploring the integration of the proposed model with deep learning techniques to further enhance the classifier's performance. These are interesting topics for future research.
+
+\section*{Acknowledgments.}
+The authors thank three anonymous referees for their careful reading of the paper and helpful comments and suggestions which greatly improved the presentation.
+This work is supported by the Natural Science Foundations of China (12471292, 12271131).
+
+
+
+\begin{figure}[H]
+    \centering
+    \subcaptionbox{0 vs 1}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{100.eps}}
+    \hfill
+    \subcaptionbox{1 vs 2}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{12.eps}}
+    \hfill
+    \subcaptionbox{1 vs 3}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{13.eps}}
+    \hfill
+    \subcaptionbox{1 vs 4}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{14.eps}}
+     \hfill
+    \subcaptionbox{1 vs 5}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{15.eps}}
+    \hfill
+    \subcaptionbox{1 vs 6}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{16.eps}}
+    \hfill
+    \subcaptionbox{1 vs 7}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{17.eps}}
+    \hfill
+    \subcaptionbox{1 vs 8}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{18.eps}}
+     \hfill
+    \subcaptionbox{1 vs 9}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{19.eps}}
+    \hfill
+    \subcaptionbox{2 vs 0}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{20.eps}}
+    \hfill
+    \subcaptionbox{2 vs 3}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{23.eps}}
+    \hfill
+    \subcaptionbox{2 vs 6}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{26.eps}}
+    \hfill
+    \subcaptionbox{2 vs 7}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{27.eps}}
+    \hfill
+    \subcaptionbox{3 vs 0}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{30.eps}}
+    \hfill
+    \subcaptionbox{3 vs 7}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{37.eps}}
+     \hfill
+    \subcaptionbox{4 vs 5}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{45.eps}}
+    \hfill
+    \subcaptionbox{4 vs 6}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{46.eps}}
+    \hfill
+    \subcaptionbox{4 vs 7}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{47.eps}}
+    \hfill
+    \subcaptionbox{4 vs 8}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{48.eps}}
+     \hfill
+    \subcaptionbox{5 vs 7}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{57.eps}}
+     \hfill
+    \subcaptionbox{6 vs 0}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{70.eps}}
+    \hfill
+    \subcaptionbox{6 vs 8}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{68.eps}}
+    \hfill
+    \subcaptionbox{7 vs 0}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{80.eps}}
+    \hfill
+    \subcaptionbox{7 vs 8}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{78.eps}}
+     \hfill
+    \subcaptionbox{9 vs 0}[0.186\textwidth]
+    {\includegraphics[width=0.186\linewidth]{90.eps}}
+    \caption{Numerical effect of the number of outliers on the classification accuracy of different classifiers}
+    \label{f505}
+\end{figure}
+
+\begin{thebibliography}{50}
+
+%\href{https://link.springer.com/article/10.1007/s10107-011-0484-9}
+\bibitem[Attouch et~al.(2013)]{Atto13}{
+Attouch, H., Bolte, J., \& Svaiter, B. F. (2013). \newblock Convergence of descent methods for semi-algebraic and tame problems: proximal algorithms, forward–backward splitting, and regularized gauss–seidel methods. \newblock {\em Mathematical Programming}, 137(1), 91-129.}
+
+\bibitem[Anguita et~al.(2003)]{Ang03}\href{https://www.sciencedirect.com/science/article/abs/pii/S089360800300087X}{
+Anguita, D., Ridella, S., Rivieccio, F., \& Zunino, R. (2003). \newblock Quantum optimization for training support vector machines. {\em Neural Networks}, 16(5-6), 763--770.}
+
+\bibitem[Anwar et~al.(2018)]{anwar18}\href{https://link.springer.com/article/10.1007/s10916-018-1088-1}{
+Anwar, S. M., Majid, M., Qayyum, A., Awais, M., Alnowami, M., \& Khan, M. K. (2018). \newblock Medical image analysis using convolutional neural networks: a review. \newblock {\em Journal of Medical Systems}, 42, 1--13.}
+
+\bibitem[Attouch et~al.(2010)]{atto10}\href{https://pubsonline.informs.org/doi/abs/10.1287/moor.1100.0449}{
+Attouch, H., Bolte, J., Redont, P., \& Soubeyran, A. (2010). \newblock Proximal alternating minimization and projection methods for nonconvex problems: An approach based on the Kurdyka-{\l}ojasiewicz inequality. \newblock {\em Mathematics of Operations Research}, 35(2), 438--457.}
+
+\bibitem[Baldomero-Naranjo et~al.(2020)]{Bal20}\href{https://www.sciencedirect.com/science/article/abs/pii/S037722172030237X}{
+Baldomero-Naranjo, M., Mart{\'\i}nez-Merino, L. I., \& Rodr{\'\i}guez-Ch{\'\i}a, A. M. (2020) \newblock Tightening big Ms in integer programming formulations for support vector machines with ramp loss. \newblock {\em European Journal of Operational Research}, 286(1), 84-100.}
+
+\bibitem[Bartlett \& Mendelson(2002)]{Bar02}\href{https://dl.acm.org/doi/10.5555/944919.944944}{
+Bartlett, P., \& Mendelson, S. (2002). \newblock Rademacher and Gaussian complexities: Risk bounds and structural results. \newblock {\em Journal of Machine Learning Research}, 3(11), 463--482.}
+
+\bibitem[Beck(2017)]{Beck17}\href{https://epubs.siam.org/doi/book/10.1137/1.9781611974997}{
+Beck, A. (2017). \newblock {\em First-order methods in optimization}. \newblock SIAM.}
+
+\bibitem[Boser et~al.(1992)]{bose92}\href{https://dl.acm.org/doi/10.1145/130385.130401}{
+Boser, B. E., Guyon, I. M., \& Vapnik, V. N. (1992). \newblock A training algorithm for optimal margin classifiers. \newblock In {\em Proceedings of the Fifth Annual Workshop on Computational Learning Theory} (pp. 144--152).}
+
+\bibitem[Brooks(2011)]{Brook11}\href{https://pubsonline.informs.org/doi/abs/10.1287/opre.1100.0854}{
+Brooks, J. P. (2011). \newblock Support vector machines with the ramp loss and the hard margin loss. \newblock {\em Operations Research}, 59(2), 467-479.}
+
+\bibitem[Chang \& Lin(2011)]{chang01} \href{https://www.csie.ntu.edu.tw/~cjlin/libsvm}{
+Chang, C. C., \& Lin, C. J. (2011). \newblock A library for support vector machines. \newblock {\em ACM Transactions on Intelligent Systems and Technology}, 2(3), 1--27.}
+
+\bibitem[Collobert et~al.(2006)]{Col06}\href{https://dl.acm.org/doi/10.1145/1143844.1143870}{
+Collobert, R., Sinz, F., Weston, J., \& Bottou, L. (2006). \newblock Trading convexity for scalability. \newblock In {\em Proceedings of The 23rd International Conference on Machine Learning} (pp. 201--208).}
+
+\bibitem[Cortes \& Vapnik(1995)]{Cor95}\href{https://link.springer.com/article/10.1007/BF00994018}{
+Cortes, C., \& Vapnik, V. N. (1995). \newblock Support-vector networks. \newblock {\em Machine Learning}, 20, 273--297.}
+
+\bibitem[Dem{\v{s}}ar(2006)]{Dem06}\href{https://dl.acm.org/doi/10.5555/1248547.1248548}{
+Dem{\v{s}}ar, J. (2006). \newblock Statistical comparisons of classifiers over multiple data sets. \newblock {\em Journal of Machine Learning Research}, 7(1), 1-30.}
+
+\bibitem[Gambella et~al.(2021)]{gam21} \href{https://www.sciencedirect.com/science/article/pii/S037722172030758X} {Gambella, C., Ghaddar, B., \& Naoum-Sawaya, J. (2021).\newblock Optimization problems for machine learning: A survey. \newblock {\em European Journal of Operational Research}, 290(3), 807--828.}
+
+\bibitem[Gao \& Zhou(2013)]{gao13}\href{https://www.sciencedirect.com/science/article/pii/S0004370213000684}{
+Gao, W., \& Zhou, Z. H. (2013). \newblock On the doubt about margin explanation of boosting. \newblock {\em Artificial Intelligence}, 203, 1--18.}
+
+\bibitem[Gao et~al.(2021)]{Gao21}\href{https://www.sciencedirect.com/science/article/abs/pii/S0377221720309176}{
+Gao, Z. M., Fang, S. C., Luo, J., \& Medhin, N. (2021). \newblock A kernel-free double well potential support vector machine with applications. \newblock {\em European Journal of Operational Research}, 290(1), 248-262.}
+
+\bibitem[Haagerup(1981)]{Haa81}\href{https://bibliotekanauki.pl/articles/1388864}{
+Haagerup, U. (1981). \newblock The best constants in the Khintchine inequality. \newblock {\em Studia Mathematica}, 70(3), 231--283.}
+
+\bibitem[Hu et~al.(2024)]{Hu25}\href{https://ieeexplore.ieee.org/document/10387468}{
+Hu, K., Xiao, Y. Y., Zheng, W. G., Zhu, W. X., \& Hsu, C. H. (2024). \newblock Multiview large margin distribution machine. \newblock {\em IEEE Transactions on Neural Networks and Learning Systems}, 36(2), 2395-2409.}
+
+\bibitem[Islip et~al.(2025)]{Islip25}\href{https://www.sciencedirect.com/science/article/abs/pii/S0377221724008919}{
+Islip, D., Kwon, R. H., \& Kim, S. (2025). \newblock Integration of support vector machines and mean-variance optimization for capital allocation. \newblock {\em European Journal of Operational Research}, 322(3), 1045-1058.}
+
+\bibitem[Jain \& Rastogi(2024)]{Jain24}\href{https://link.springer.com/article/10.1007/s10994-022-06238-0}{
+Jain, S., \& Rastogi, R. (2024). \newblock Parametric non-parallel support vector machines for pattern classification. \newblock {\em Machine Learning}, 113(4), 1567-1594.}
+
+\bibitem[Jumutc et~al.(2013)]{Jumu13}\href{https://ieeexplore.ieee.org/document/6706864}{
+Jumutc, V., Huang, X., \& Suykens, J. A. K. (2013). \newblock Fixed-size Pegasos for hinge and pinball loss SVM.  \newblock In {\em Proceedings of the 2013 International Joint Conference on Neural Networks} (pp. 1-7). IEEE.}
+
+%\href{https://www.numdam.org/item/AIF_1998__48_3_769_0/}
+\bibitem[Kurdyka(1998)]{kurd98}{
+Kurdyka, K. (1998). \newblock On gradients of functions definable in o-minimal structures. \newblock {\em Annales de l'Institut Fourier}, 48(3), 769-783.}
+
+\bibitem[Kelly et~al.(2013)]{li13}\href{ https://archive.ics.uci.edu}{
+Kelly, M., Longjohn, R., \& Nottingham, K. (2013). \newblock The UCI Machine Learning Repository. https://archive.ics.uci.edu.}
+
+\bibitem[Li et~al.(2018)]{Li18}\href{https://www.sciencedirect.com/science/article/abs/pii/S095070511830176X}{
+Li, Y., Wang, Y., Bi, C., \& Jiang, X. (2018). \newblock Revisiting transductive support vector machines with margin distribution embedding. \newblock {\em Knowledge-Based Systems}, 152, 200-214.}
+
+\bibitem[Nocedal \& Wright(2006)]{Noce06}\href{https://link.springer.com/book/10.1007/978-0-387-40065-5}
+{Nocedal, J., Wright, S.T.(2006). \newblock {\em Numerical Optimization.} \newblock Second Edition, Springer, New York.}
+
+\bibitem[Oneto et~al.(2012)]{One12}\href{https://link.springer.com/chapter/10.1007/978-3-642-33266-1_61}{
+Oneto, L., Anguita, D., Ghio, A., \& Ridella, S. (2012). \newblock Rademacher complexity and structural risk minimization: an application to human gene expression datasets. \newblock In {\em Artificial Neural Networks and Machine Learning--ICANN 2012: 22nd International Conference on Artificial Neural Networks, Lausanne, Switzerland, September 11-14, Proceedings, Part II 22} (pp. 491--498).}
+
+\bibitem[Reyzin \& Schapire(2006)]{rey06}\href{https://dl.acm.org/doi/abs/10.1145/1143844.1143939}{
+Reyzin, L., \& Schapire, R. E. (2006). \newblock How boosting the margin can also boost classifier complexity. \newblock In {\em Proceedings of the 23rd international conference on Machine learning} (pp. 753--760).}
+
+\bibitem[Rudin(1976)]{Rudi76}{
+Rudin, W. \newblock {\em Principles of mathematical analysis}, 3rd Ed. \newblock 1976.}
+
+\bibitem[Santana et~al.(2025)]{san25}\href{https://link.springer.com/article/10.1007/s10898-025-01483-8}{
+Santana, {\'I}., Serrano, B., Schiffer, M., \& Vidal, T. (2025). \newblock Support vector machines with the hard-margin loss: optimal training via combinatorial Benders' cuts. \newblock {\em Journal of Global Optimization}, 92, 205--225.}
+
+\bibitem[Shao et~al.(2011)]{Shao11}\href{https://ieeexplore.ieee.org/document/5762620}{
+Shao, Y. H., Zhang, C. H., Wang, X. B., \& Deng, N. Y. (2011). \newblock Improvements on twin support vector machines. \newblock {\em IEEE Transactions on Neural Networks}, 22(6), 962--968.}
+
+\bibitem[Talagrand(2005)]{Tala05}\href{https://link.springer.com/book/10.1007/3-540-27499-5}{
+Talagrand, M. (2005). \newblock The generic chaining: upper and lower bounds of stochastic processes. Springer Science \& Business Media.}
+
+\bibitem[Vapnik(1995)]{Vap95}\href{https://link.springer.com/book/10.1007/978-1-4757-3264-1}{
+Vapnik,V.N. (1995). \newblock The Nature of Statistical Learning Theory. \newblock Springer, New York, 1995.}
+
+\bibitem[Wang et~al.(2022)]{Wang21}\href{https://ieeexplore.ieee.org/document/9464733}{
+Wang, H. J., Shao, Y. H., Zhou, S. L., Zhang, C., \& Xiu, N. H. (2022). \newblock Support vector machine classifier via $l_{0/1}$ soft-margin loss. \newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence}, 44(10), 7253--7265.}
+
+\bibitem[Wang \& Zhou(2022)]{Wang22}\href{https://ieeexplore.ieee.org/document/9360311}{
+Wang, J., \& Zhou, Z. H. (2022). \newblock Margin distribution analysis. \newblock {\em IEEE Transactions on Neural Networks and Learning Systems}, 33(8), 3948--3960.}
+
+\bibitem[Wang \& Shao(2023)]{Wang23}\href{Fast truncated Huber loss SVM for large scale classification}{
+Wang, H. J., \& Shao, Y. H. (2023). \newblock Fast truncated Huber loss SVM for large scale classification. \newblock {\em Knowledge-Based Systems}, 260, 110074.}
+
+\bibitem[Wang \& Shao(2024)]{Wang24}\href{https://www.sciencedirect.com/science/article/abs/pii/S0031320323006854}{
+Wang, H. J., \& Shao, Y. H. (2024). \newblock Fast generalized ramp loss support vector machine for pattern classification. \newblock {\em Pattern Recognition}, 146, 109987.}
+
+\bibitem[Wang et~al.(2008)]{Wang08}\href{https://pubmed.ncbi.nlm.nih.gov/18175770}{
+Wang, L., Zhu, J., \& Zou, H. (2008). \newblock Hybrid huberized support vector machines for microarray classification and gene selection. \newblock {\em Bioinformatics}, 24(3), 412--419.}
+
+\bibitem[Wang et~al.(2025)]{wang25}\href{https://link.springer.com/article/10.1007/s10878-024-01250-7}{Wang, J. G., Guo, F. F, \& Shen, J. (2025). \newblock An {\it L\_}2 regularization reduced quadratic surface support vector machine model. \newblock {\em Journal of Combinatorial Optimization}, 49(2), 29.}
+
+\bibitem[Wang et~al.(2015)]{Wang15}\href{https://onlinelibrary.wiley.com/doi/abs/10.1002/nla.1996}{
+Wang, Y. J., Caccetta, L., \& Zhou, G. L. (2015). \newblock Convergence analysis of a block improvement method for polynomial optimization over unit spheres. \newblock {\em Numerical Linear Algebra with Applications}, 22, 1059-1076.}
+
+%\href{https://www.jstor.org/stable/2152916}
+\bibitem[Wilkie(1996)]{Wilk96}{
+Wilkie, A. J. (1996). \newblock Model completeness results for expansions of the ordered field of real numbers by restricted pfaffian functions and the exponential function. \newblock {\em Journal of the American Mathematical Society}, 9(4), 1051-1094.}
+
+\bibitem[Wu \& Liu(2007)]{Wu07}\href{https://www.tandfonline.com/doi/abs/10.1198/016214507000000617}{
+Wu,Y.C., \& Liu,Y.F.(2007). \newblock Robust truncated hinge loss support vector machines. \newblock {\em Journal of the American Statistical Association}, 102(479), 974--983.}
+
+\bibitem[Yann(1998)]{Yann98} \href{http://yann.lecun.com/exdb}{
+Yann, L. C. (1998). \newblock The MNIST database of handwritten digits.http://yann.lecun.com/exdb.}
+
+\bibitem[Zhang \& Zhou(2014)]{zhang14}\href{https://dl.acm.org/doi/10.1145/2623330.2623710}{
+Zhang, T., \& Zhou, Z. H. (2014). \newblock Large margin distribution machine. \newblock In {\em Proceedings of The 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining} (pp. 313--322).}
+
+\bibitem[Zhang \& Zhou(2019)]{zhang19}\href{https://ieeexplore.ieee.org/document/8638559}{
+Zhang, T., \& Zhou, Z. H.(2019). \newblock Optimal margin distribution machine. \newblock {\em IEEE Transactions on Knowledge and Data Engineering}, 32(6), 1143--1156.}
+
+\bibitem[Zhou \& Zhou(2016)]{Zhou16}\href{https://ieeexplore.ieee.org/document/7420732}{
+Zhou, Y. H., \& Zhou, Z. H. (2016). \newblock Large margin distribution learning with cost interval and unlabeled data. \newblock {\em IEEE Transactions on Knowledge and Data Engineering}, 28(7), 1749--1763.}
+
+\bibitem[Zhu et~al.(2022)]{Zhu22}\href{https://www.sciencedirect.com/science/article/abs/pii/S0965997822001119}{
+Zhu, W. X., Song, Y. Y., \& Xiao, Y. Y. (2022). \newblock Huberized one-class support vector machine with truncated loss function in the primal space. \newblock {\em Advances in Engineering Software}, 173, 103208.}
+
+
+\end{thebibliography}
+
+
+
+
+
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-harv.tex'.
+\begin{proof}
+Second, we consider the updating scheme for $\w$. The subproblem is given by:
+$$ \w^{k+1} = \arg\min_{\w \in \mathcal{S}} \left\{ F_\w(\w) \triangleq \frac{1}{2}\w^\top\bm{H} \w + \bm{v}_k^\top \w \right\},$$
+where $\mathcal{S} = \{ \w \mid \|\w\| = 1 \}$ denotes the unit sphere constraint.
+The matrix is $\bm{H} = \Q + \sigma\A^\top\A + \sigma \bm{I}$ and the vector is $\bm{v}_k = -\g_1 + b^k\g_2 + \sigma\A^\top(b^k\y - \e + \bm{\xi}^{k+1} - \s^k)- \sigma \w^k$.
+
+To derive the descent condition, we reformulate the objective function by isolating the proximal term.
+First, we separate the term $\frac{\sigma}{2}\|\w\|^2$ from the quadratic form and the term $-\sigma \w^k$ from the linear vector. Let the base function be:
+$$ G(\w) \triangleq \frac{1}{2}\w^\top (\Q + \sigma\A^\top\A) \w + \left(\bm{v}_k + \sigma \w^k\right)^\top \w. $$
+We observe that on the unit sphere $\mathcal{S}$, the term $\|\w\|^2 = 1$ is constant. Thus, we can algebraically complete the square for the term $\frac{\sigma}{2}\|\w - \w^k\|^2$:
+\begin{align*}
+    F_\w(\w) &= \frac{1}{2}\w^\top (\Q + \sigma\A^\top\A) \w + \frac{\sigma}{2}\|\w\|^2 + (\bm{v}_k + \sigma \w^k)^\top \w - \sigma \w^{k\top}\w \\
+    &= G(\w) + \frac{\sigma}{2} - \sigma \w^\top \w^k \\
+    &= G(\w) + \frac{\sigma}{2} (\|\w\|^2 - 2\w^\top \w^k + \|\w^k\|^2) - \frac{\sigma}{2}\|\w^k\|^2 \\
+    &= G(\w) + \frac{\sigma}{2} \|\w - \w^k\|^2 - \frac{\sigma}{2}.
+\end{align*}
+(Note: We used $\|\w\|=1$ and $\|\w^k\|=1$).
+Because the constant $-\frac{\sigma}{2}$ does not affect the optimization, solving $\min_{\w \in \mathcal{S}} F_\w(\w)$ is equivalent to solving:
+$$ \w^{k+1} = \arg\min_{\w \in \mathcal{S}} \left\{ \Phi(\w) \triangleq G(\w) + \frac{\sigma}{2} \|\w - \w^k\|^2 \right\}. $$
+
+Now, we utilize the definition of the minimum.
+Since $\w^{k+1}$ is the global minimizer of $\Phi(\w)$ over $\mathcal{S}$, and the previous iterate $\w^k$ is a feasible point (i.e., $\w^k \in \mathcal{S}$), it must hold that:
+$$ \Phi(\w^{k+1}) \le \Phi(\w^k). $$
+Expanding this inequality:
+$$ G(\w^{k+1}) + \frac{\sigma}{2} \|\w^{k+1} - \w^k\|^2 \le G(\w^k) + \frac{\sigma}{2} \|\w^k - \w^k\|^2. $$
+The term $\|\w^k - \w^k\|^2$ is zero. Rearranging the terms yields:
+$$ G(\w^k) - G(\w^{k+1}) \ge \frac{\sigma}{2} \|\w^{k+1} - \w^k\|^2. $$
+Since $F_\w(\w)$ differs from $G(\w)$ only by a constant on the sphere, the same descent magnitude applies to $F_\w$:
+$$ F_\w(\w^k) - F_\w(\w^{k+1}) \ge \frac{\sigma}{2} \|\w^{k+1} - \w^k\|^2. $$
+This proves the sufficient descent condition with $\rho_{\w} = \sigma$.
+$$P_\sigma(\bm{\xi}^{k+1}, \w^k, b^k, \s^k) - P_\sigma(\bm{\xi}^{k+1}, \w^{k+1}, b^k, \s^k) \ge \frac{\rho_{\w}}{2} \|\w^{k+1} - \w^k\|^2.$$ \qed
+\end{proof}
+
+
+
+

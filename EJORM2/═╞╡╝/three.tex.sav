@@ -1,0 +1,231 @@
+%%
+%% Copyright 2007-2024 Elsevier Ltd
+%%
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%%
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%%
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%%
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+%\documentclass[preprint,10pt,authoryear]{elsarticle}
+\documentclass[final,1p,times,authoryear]{elsarticle}
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times,authoryear]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+
+\usepackage{natbib}
+\usepackage{amssymb,amsmath,graphicx,acronym,amsfonts,color,epstopdf,longtable,caption,makecell,amsthm,bm}
+\usepackage{amsfonts,ifpdf,dsfont,slashbox,longtable,booktabs}
+\usepackage[noend]{algpseudocode}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[colorlinks,linkcolor=red,anchorcolor=blue, citecolor=green]{hyperref}
+\biboptions{numbers,sort&compress}
+
+
+
+\renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
+\renewcommand{\thesection}{\arabic{section}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{AssFumption}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{algorithm}{Algorithm}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{definition}{Definition}
+\newtheorem{assum}{Assumption}[section]
+\newtheorem{problem}{Problem}[section]
+
+\renewcommand{\theassumption}{\arabic{section}.\arabic{assumption}}
+\renewcommand{\thetheorem}{\arabic{section}.\arabic{theorem}}
+\renewcommand{\thealgorithm}{\arabic{section}.\arabic{algorithm}}
+\renewcommand{\theexample}{\arabic{section}.\arabic{example}}
+\renewcommand{\theconjecture}{\arabic{section}.\arabic{conjecture}}
+\renewcommand{\thecorollary}{\arabic{section}.\arabic{corollary}}
+\renewcommand{\theproposition}{\arabic{section}.\arabic{proposition}}
+\renewcommand{\thelemma}{\arabic{section}.\arabic{lemma}}
+\renewcommand{\thedefinition}{\arabic{section}.\arabic{definition}}
+\renewcommand{\theproblem}{\arabic{section}.\arabic{problem}}
+\renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+\newtheorem{Remark}{Remark}[section]\renewcommand{\thetheorem}{\arabic{section}.\arabic{theorem}}
+
+\setlength{\topmargin}{-20pt} \setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt} \setlength{\textwidth}{480pt}
+\setlength{\textheight}{600pt}
+\renewcommand{\baselinestretch}{1.5}
+\def\qed{\hfill {$\Box$} \medskip}
+\def\proof{{\noindent\bf Proof.~~}}
+\def\qed{\hfill {$\Box$} \medskip}
+\def\R{\mathbb{R}}
+\def\A{\textbf{\textit{A}}}
+\def\B{\textbf{\textit{B}}}
+\def\G{\textbf{\textit{G}}}
+\def\Q{\textbf{\textit{Q}}}
+\def\I{\textbf{\textit{I}}}
+\def\X{\textbf{\textit{X}}}
+\def\Y{\textbf{\textit{Y}}}
+\def\M{\textbf{\textit{M}}}
+%\def\L{\textbf{\textit{L}}}
+\def\b{\textbf{\textit{b}}}
+\def\d{\textbf{\textit{d}}}
+
+\def\0{{\bf 0}}
+\def\e{{\bf e}}
+\def\P{\mathbb{P}}
+\def\N{\mathbb{N}}
+\def\tr{{\rm tr}}
+\def\x{\textbf{\textit{x}}}
+\def\y{\textbf{\textit{y}}}
+\def\w{\textbf{\textit{w}}}
+\def\U{\textbf{\textit{U}}}
+\def\C{\textbf{\textit{C}}}
+\def\u{\textbf{\textit{u}}}
+%\def\v{\textbf{\textit{v}}}
+\def\z{\textbf{\textit{z}}}
+\def\s{\textbf{\textit{s}}}
+\def\PP{{\mathcal{P}}}
+\def\RR{{\mathcal{R}}}
+\def\H{{\mathcal{H}}}
+\def\Prox{{\rm Prox}}
+
+\newcommand{\xxi}{\bm{\xi}}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{European Journal of Operational Research}
+
+\begin{document}
+
+
+\setcounter{equation}{0}
+\section{Solution method and convergence}
+In this section, we propose a numerical algorithm to solve SVM optimization model (3.4). To make the model be more easily tractable, we introduce nonnegative variable $\s$ into the inequality constraint to yield
+
+$$\begin{aligned}
+\min_{\w,b,\bm\xi,\s}\quad& \frac12\w^\top \Q \w - \w^\top \G_1+b\w^\top \G_2 + \frac12\lambda_1 b^2- \lambda_2 b+C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}\\
+ {\rm s.t.}~\quad& \|\w\|^2 =1\\
+ &\A\w + b\y -\e + \bm\xi = \s\\
+  \quad &\bm\xi\geqslant 0, \s \geqslant 0
+\end{aligned}$$
+
+This constrained minimization problem is smooth, hence it can be efficiently solved by the state-of-the-art optimization method \citep{Noce06}. However, as the scale of the problem may be huge and the optimization model has a special structure, we will combine the proximal point operator and alternating minimization method with the exterior penalty function to solve it. To this end, we associate a nonnegative parameter $\sigma$ with the linear equality constraint to yield the following exterior-penalty-function-based optimization version
+$$\begin{aligned}\label{e402}\min_{\w\in {\bf B}_{\bm 0, 1},b\in \mathbb{R}\atop\bm\xi\geqslant 0, \s \geqslant 0}&\ P_\sigma(\bm\w,b,\bm\xi,\s)\stackrel{\triangle}{=}\frac12\w^\top \Q \w - \w^\top \G_1+b\w^\top \G_2 + \frac12\lambda_1 b^2- \lambda_2 b+C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}+\frac\sigma2 \|\A\w + b\y -\e + \bm\xi - \s\|^2\end{aligned}\eqno(4.1)$$
+where ${\bf B}_{\0, 1}$ denotes the unit sphere in $\R^n$.
+
+For this problem, based on the alternating minimization technique \citep{Beck17}, we can obtain the following update scheme for solving problem (4.1):
+$$\qquad\qquad\qquad\qquad\begin{aligned}
+\bm\xi^{k+1}=&\arg\min_{\bm\xi\in\R_{+}^m} P_{\sigma}(\w^k,b^k,\bm\xi,\s^k)=\arg\min_{\bm\xi\in\R_{+}^m} C \sum_{i=1}^m\xi_i e^{-\tau\xi_i}+\frac{\sigma}2 \|\A\w + b\y -\e + \bm\xi - \s\|^2,&\quad\qquad(4.2)\\
+\w^{k+1}=&\arg\min_{\w\in {\bf B}_{\bm 0, 1}} P_{\sigma}(\w,b^k,\bm\xi^{k+1},\s^k),&(4.3)\\
+b^{k+1}=&\arg\min_{b\in\R} P_{\sigma}(\w^{k+1},b,\bm\xi^{k+1},\s^k),&(4.4)\\
+\s^{k+1}=&\arg\min_{\s\in\R_{+}^m} P_{\sigma}(\w^{k+1},b^{k+1},\bm\xi^{k+1},\s).&(4.5)
+\end{aligned}$$
+
+
+
+Denote ,
+Let the total objective function be $P_\sigma(\X)$, where $\X = (\xxi, \w, b, \s)$.
+\begin{equation} \label{eq:obj}
+P_\sigma(\X) \triangleq \underbrace{\frac{1}{2}\w^\top \Q \w - \w^\top \G_1+b\w^\top \G_2 + \frac{1}{2}\lambda_1 b^2- \lambda_2 b}_{\text{Quadratic Part } f_1} + \underbrace{C \sum_{i=1}^m \xi_i e^{-\tau\xi_i}}_{\text{Exp Part } f_2} + \underbrace{\frac{\sigma}{2} \|\A\w + b\y -\e + \xxi - \s\|^2}_{\text{Penalty Part } h}
+\end{equation}
+subject to $\w \in \B$, $\xxi \ge \bm{0}$, $\s \ge \bm{0}$.
+
+Let $\delta_{\mathcal{C}}(\cdot)$ be the indicator function and define $\X = (\xxi, \w, b, \s)$. The unconstrained regularized version of problem \eqref{e401} transform to
+$$ \Psi(\X) := P_\sigma(\X) + \delta_{\B}(\w) + \delta_{\R^m_+}(\xxi) + \delta_{\R^m_+}(\s). $$
+
+
+\begin{lemma}[KL Property of $\Psi$]
+The function $\Psi(\X)$ satisfies the Kurdyka-\L ojasiewicz (K\L) property on its domain.
+\end{lemma}
+
+\begin{proof}
+By the result of Wilkie (1996), the real exponential structure $\mathcal{R}_{\exp} = (\R, +, \cdot, <, \exp)$ is an o-minimal structure.
+The function $\Psi(\X)$ is a sum of the quadratic terms, compositions of polynomial and exponential functions $\xi_i e^{-\tau\xi_i}$, and indicator functions of semi-algebraic sets  $\delta_{\B}$ and $\delta_{\R^m_+}$.
+Since all these components are definable in $\mathcal{R}_{\exp}$, their sum $\Psi(\X)$ is also a definable function. Therefore, invoking the Theorem 1 in [?], any definable function in an o-minimal structure satisfies the K\L property, which concludes the proof.\qed
+\end{proof}
+
+\begin{lemma}\label{sec:descent}
+Let $\{\bm{X}^k = (\xxi^k, \w^k, b^k, \s^k)\}$ be the sequence by algorithm. There exists a constant $\rho > 0$ such that:
+\begin{equation}
+    P_\sigma(\X^k) - P_\sigma(\X^{k+1}) \ge \frac{\rho}{2} \|\X^{k+1} - \X^k\|^2
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+For  subproblem (4.2),
+$$\xxi^{k+1} = \arg\min\limits_{\xxi \ge 0} \Big\{ F_{\xxi}(\xxi)\triangleq C \sum \phi_i(\xi_i)+\frac{\sigma}2 \|\A\w^k + b^k \y -\e + \bm\xi - \s^k \|^2\Big\}$$
+where $\phi_i(\xi) = C \xi e^{-\tau\xi}$.   It second derivative is $\phi_i''(\xi) = C\tau e^{-\tau\xi}(\tau\xi - 2)$, which statifis $|\phi_i''(\xi)| \le M$ for some $M > 0$ on $\xi \ge 0$.
+
+The Hessian of $F_{\xxi}(\xxi)$  is $\nabla^2 F_{\xxi} = \text{diag}(\phi_i'') + \sigma \bm{I}$.
+If we choose $\sigma > M$, then the minimum eigenvalue $\lambda_{\min}(\nabla^2 F_{\xxi}) \ge \sigma - M > 0$.
+Thus, the subproblem is $\rho_{\xxi}$-strongly convex with $\rho_{\xxi} = \sigma - M$.
+By the property of strong convexity
+$$ P_\sigma(\xxi^k, \w^k, b^k, \s^k) - P_\sigma(\xxi^{k+1}, \w^k, b^k, \s^k) \ge \frac{\rho_{\xxi}}{2} \|\xxi^{k+1} - \xxi^k\|^2$$
+
+For  subproblem (4.3),
+$$ \w^{k+1} = \arg\min_{\w \in \B} \left\{ F_\w(\w) \triangleq \frac{1}{2}\w^\top(\Q + \sigma\A^\top\A)\w + \bm{v}_k^\top \w \right\}$$
+where $\bm{H} = \Q + \sigma\A^\top\A$ and  $ \bm{v}_k = -\G_1 + b^k\G_2 + \sigma\A^\top(b^k\y - \e + \xxi^{k+1} - \s^k)$.
+
+Since $F_\w$ is quadratic, its Taylor expansion at $\w^{k+1}$ is exact
+\begin{equation} \label{eq:taylor_w}
+    F_\w(\w^k) - F_\w(\w^{k+1}) = -\nabla F_\w(\w^{k+1})^\top (\w^{k+1} - \w^k) - \frac{1}{2} (\w^{k+1} - \w^k)^\top \bm{H} (\w^{k+1} - \w^k)
+\end{equation}
+The first-order optimality condition (KKT condition) for minimization on the sphere implies that the gradient is parallel to the normal vector $\w^{k+1}$:
+$$\nabla F_\w(\w^{k+1}) = \bm{H}\w^{k+1} + \bm{v}_k = \lambda \w^{k+1}$$
+where $\lambda$ is the Lagrange multiplier. Substituting this into (\ref{eq:taylor_w}) and noting that on the unit sphere $\|\w^k-\w^{k+1}\|^2 = 2 - 2\w^{k+1\top}\w^k$:
+\begin{align*}
+    -\nabla F_\w(\w^{k+1})^\top (\w^{k+1} - \w^k) &= -\lambda \w^{k+1\top} (\w^{k+1} - \w^k) = \lambda (1 - \w^{k+1\top}\w^k) \\
+    &= \frac{\lambda}{2} \|\w^{k+1} - \w^k\|^2
+\end{align*}
+Combining terms, we obtain:
+$$F_\w(\w^k) - F_\w(\w^{k+1}) = \frac{1}{2} (\w^{k+1} - \w^k)^\top (\bm{H} - \lambda \bm{I}) (\w^{k+1} - \w^k)$$
+Here, for sufficiently large $\sigma$, the minimum eigenvalue of the E $\bm{H} = \Q + \sigma\A^\top\A$ dominates the curvature term $\lambda$. Specifically, we assume $\sigma$ is large enough such that
+$$\lambda_{\min}(\bm{H} - \lambda \bm{I}) \ge \rho_{\w} > 0$$
+Under this condition, the objective is effectively strictly convex in the tangent space of the constraint. Thus:
+$$P_\sigma(\xxi^{k+1}, \w^k, b^k, \s^k) - P_\sigma(\xxi^{k+1}, \w^{k+1}, b^k, \s^k) \ge \frac{\rho_{\w}}{2} \|\w^{k+1} - \w^k\|^2.$$
+
+The subproblem for $b$ is a quadratic with Hessian $\lambda_1 + \sigma\|\y\|^2 > 0$. Let $\rho_b = \lambda_1 + \sigma\|\y\|^2$. The subproblem for $\s$ is a projection onto the convex set $\R^m_+$ with Hessian $\sigma \bm{I}$. Let $\rho_s = \sigma$.
+Standard strong convexity yields:
+\begin{align*}
+    P_\sigma(\dots, b^k, \s^k) - P_\sigma(\dots, b^{k+1}, \s^k) &\ge \frac{\rho_b}{2} |b^{k+1} - b^k|^2 \\
+    P_\sigma(\dots, \s^k) - P_\sigma(\dots, \s^{k+1}) &\ge \frac{\rho_s}{2} \|\s^{k+1} - \s^k\|^2
+\end{align*}
+
+Summing all inequalities, let $\rho = \min(\rho_{\xxi}, \rho_{\w}, \rho_b, \rho_s)$, it holds that
+$$ P_\sigma(\X^k) - P_\sigma(\X^{k+1}) \ge \frac{\rho}{2} \|\X^{k+1} - \X^k\|^2$$
+\end{proof}
+
+
+
+
+
+\end{document}
