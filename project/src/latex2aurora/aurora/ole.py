@@ -112,15 +112,46 @@ def build_aurora_ole(
         updates[107] = preamble
 
     new_stream = rebuild_property_set(old_stream, updates)
-    if len(new_stream) >= cfb.mini_cutoff:
-        raise ValueError(
-            f"Aurora property stream is {len(new_stream)} bytes; this prototype keeps it below "
-            f"the CFB mini-stream cutoff ({cfb.mini_cutoff} bytes)."
-        )
-
+    raw = bytearray(cfb.data)
+    fat_sector_id = cfb.fat_sectors[0]
+    fat_offset = (fat_sector_id + 1) * cfb.sector_size
+    fat_count = cfb.sector_size // 4
+    fat = list(struct.unpack_from(f"<{fat_count}I", raw, fat_offset))
     mini_size = cfb.mini_sector_size
     private_mini_count = math.ceil(len(new_stream) / mini_size)
     private_start = private["start"]
+
+    if len(new_stream) >= cfb.mini_cutoff:
+        private_count = math.ceil(len(new_stream) / cfb.sector_size)
+        current_sector_count = (len(raw) - 512) // cfb.sector_size
+        if current_sector_count + private_count >= fat_count:
+            raise ValueError("formula exceeds the one-FAT-sector prototype capacity")
+        private_sectors = list(range(current_sector_count, current_sector_count + private_count))
+        raw += b"\0" * (private_count * cfb.sector_size)
+        for i, sector_id in enumerate(private_sectors):
+            fat[sector_id] = private_sectors[i + 1] if i + 1 < private_count else END
+        fat[fat_sector_id] = FATSECT
+        struct.pack_into(f"<{fat_count}I", raw, fat_offset, *fat)
+        for i, sector_id in enumerate(private_sectors):
+            chunk = new_stream[i * cfb.sector_size : (i + 1) * cfb.sector_size]
+            if len(chunk) < cfb.sector_size:
+                chunk += b"\0" * (cfb.sector_size - len(chunk))
+            offset = (sector_id + 1) * cfb.sector_size
+            raw[offset : offset + cfb.sector_size] = chunk
+
+        private_offset = cfb.directory_entry_file_offset(private["index"])
+        struct.pack_into("<I", raw, private_offset + 116, private_sectors[0])
+        struct.pack_into("<Q", raw, private_offset + 120, len(new_stream))
+
+        minifat_offset = (cfb.first_minifat + 1) * cfb.sector_size
+        minifat_count = cfb.sector_size // 4
+        minifat = [FREE] * minifat_count
+        for entry in cfb.entries:
+            if entry["type"] == 2 and entry["size"] < cfb.mini_cutoff and entry["start"] < private_start:
+                minifat[entry["start"]] = END
+        struct.pack_into(f"<{minifat_count}I", raw, minifat_offset, *minifat)
+        return bytes(raw)
+
     mini_count_needed = private_start + private_mini_count
     if mini_count_needed > len(cfb.minifat):
         raise ValueError("formula exceeds the one-MiniFAT-sector prototype capacity")
@@ -128,12 +159,6 @@ def build_aurora_ole(
     new_root_size = mini_count_needed * mini_size
     root_sector_count_needed = math.ceil(new_root_size / cfb.sector_size)
     root_chain = cfb.chain_ids(cfb.root["start"])
-
-    raw = bytearray(cfb.data)
-    fat_sector_id = cfb.fat_sectors[0]
-    fat_offset = (fat_sector_id + 1) * cfb.sector_size
-    fat_count = cfb.sector_size // 4
-    fat = list(struct.unpack_from(f"<{fat_count}I", raw, fat_offset))
 
     # Allocate extra normal sectors for the root mini-stream when needed.
     while len(root_chain) < root_sector_count_needed:

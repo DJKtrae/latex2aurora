@@ -5,10 +5,25 @@ from lxml import etree
 
 from latex2aurora import ConversionConfig, convert
 from latex2aurora.aurora.ole import inspect_aurora_ole
+from latex2aurora.docx.patcher import _collect_math_slots
 
 M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 O = "urn:schemas-microsoft-com:office:office"
 NS = {"m": M, "o": O}
+
+
+def test_collect_math_slots_includes_raw_tex_runs():
+    root = etree.fromstring(
+        f'''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:m="{M}">
+            <w:body><w:p>
+                <w:r><w:t>$x^2$</w:t></w:r>
+                <m:oMath><m:r/></m:oMath>
+                <w:r><w:t>\\[y\\]</w:t></w:r>
+            </w:p></w:body>
+        </w:document>'''.encode()
+    )
+    assert len(_collect_math_slots(root)) == 3
 
 
 def _config(tmp_path, fake_microtex, fake_microtex_metrics, cache_name):

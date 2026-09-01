@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import copy
-import json
 import re
 import tempfile
 import zipfile
@@ -11,6 +10,7 @@ from lxml import etree
 
 from ..aurora.ole import AURORA_PROGID, build_aurora_ole
 from ..models import Formula, FormulaPatchRecord
+from ..preamble import compact_preamble
 from ..preview.microtex import MicroTexRenderer
 from .styles import WordStyleResolver
 
@@ -20,6 +20,11 @@ R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 V = "urn:schemas-microsoft-com:vml"
 O = "urn:schemas-microsoft-com:office:office"
 NS = {"w": W, "m": M, "r": R, "v": V, "o": O}
+
+RAW_MATH_RE = re.compile(
+    r"^(?:\$(?:.|\n)+\$|\\\((?:.|\n)+\\\)|\\\[(?:.|\n)+\\\])$",
+    re.DOTALL,
+)
 
 OLE_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject"
 IMAGE_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
@@ -83,6 +88,19 @@ def _center_paragraph(paragraph) -> None:
     jc.set(f"{{{W}}}val", "center")
 
 
+def _collect_math_slots(document_root) -> list:
+    slots = document_root.xpath(
+        "//m:oMath[not(ancestor::m:oMathPara)] | //m:oMathPara", namespaces=NS
+    )
+    for run in document_root.xpath("//w:r", namespaces=NS):
+        text = "".join(run.xpath("./w:t/text()", namespaces=NS))
+        if RAW_MATH_RE.match(text):
+            slots.append(run)
+    order = {id(node): index for index, node in enumerate(document_root.iter())}
+    slots.sort(key=lambda node: order[id(node)])
+    return slots
+
+
 class DocxAuroraPatcher:
     def __init__(
         self,
@@ -112,12 +130,11 @@ class DocxAuroraPatcher:
         rels_root = etree.fromstring(parts["word/_rels/document.xml.rels"][1])
         styles_xml = parts["word/styles.xml"][1]
         resolver = WordStyleResolver(styles_xml, fallback_pt=self.fallback_font_size_pt)
-        math_nodes = document_root.xpath(
-            "//m:oMath[not(ancestor::m:oMathPara)] | //m:oMathPara", namespaces=NS
-        )
+        math_nodes = _collect_math_slots(document_root)
         if len(math_nodes) != len(formulas):
             raise ValueError(
-                f"Pandoc AST/DOCX formula count mismatch: AST={len(formulas)}, DOCX={len(math_nodes)}"
+                f"Pandoc AST/DOCX formula count mismatch: "
+                f"AST={len(formulas)}, DOCX={len(math_nodes)}"
             )
 
         content_types_xml = parts["[Content_Types].xml"][1].decode("utf-8")
@@ -149,7 +166,7 @@ class DocxAuroraPatcher:
                     self.ole_template,
                     formula.aurora_latex,
                     font_size=aurora_font_size,
-                    preamble=preamble,
+                    preamble=compact_preamble(preamble),
                 )
 
                 ole_part = f"word/embeddings/auroraOle{formula.index:04d}.bin"
