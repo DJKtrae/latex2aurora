@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.cache/
+dist/
+build/
+*.report.json
+_backup_2026-11-12/

@@ -9,7 +9,7 @@ from pathlib import Path
 def require_executable(name_or_path: str) -> str:
     candidate = Path(name_or_path)
     if candidate.is_file():
-        return str(candidate)
+        return str(candidate.resolve())
     found = shutil.which(name_or_path)
     if not found:
         raise FileNotFoundError(f"required executable not found: {name_or_path}")

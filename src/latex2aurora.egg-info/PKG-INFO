@@ -1,8 +1,0 @@
-Metadata-Version: 2.4
-Name: latex2aurora
-Version: 0.1.0
-Summary: Pandoc-first TeX/Markdown to DOCX converter with direct Aurora OLE formulas
-Requires-Python: >=3.11
-Requires-Dist: lxml>=5.0
-Provides-Extra: dev
-Requires-Dist: pytest>=8.0; extra == "dev"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "latex2aurora"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pandoc-first TeX/Markdown to DOCX converter with direct Aurora OLE formulas"
 requires-python = ">=3.11"
 dependencies = ["lxml>=5.0"]

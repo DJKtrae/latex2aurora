@@ -12,7 +12,6 @@ class Formula:
     index: int
     latex: str
     kind: MathKind
-    section: str = ""
 
     @property
     def aurora_latex(self) -> str:
@@ -23,21 +22,17 @@ class Formula:
 
 
 @dataclass(frozen=True)
-class FormulaFailure:
-    index: int
-    kind: MathKind
-    section: str
-    latex: str
-    error: str
-
-
-@dataclass(frozen=True)
 class PreviewResult:
     path: Path
     width_pt: float
     height_pt: float
     depth_pt: float
     font_size_pt: float
+    baseline_source: str = "unknown"
+    formula_engine: str = "microtex"
+    preview_renderer: str = "unknown"
+    preview_fallback: bool = False
+    preview_fallback_reason: str | None = None
 
     @property
     def baseline_shift_half_points(self) -> int:
@@ -51,7 +46,6 @@ class PreviewResult:
 class FormulaPatchRecord:
     index: int
     kind: MathKind
-    section: str
     source_latex: str
     aurora_latex: str
     font_size_pt: float
@@ -59,5 +53,11 @@ class FormulaPatchRecord:
     height_pt: float
     depth_pt: float
     baseline_shift_half_points: int
+    baseline_source: str
     ole_part: str
     preview_part: str
+    success: bool = True
+    formula_engine: str = "microtex"
+    preview_renderer: str = "unknown"
+    preview_fallback: bool = False
+    preview_fallback_reason: str | None = None

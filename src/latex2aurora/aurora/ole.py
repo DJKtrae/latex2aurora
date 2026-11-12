@@ -112,26 +112,21 @@ def build_aurora_ole(
         updates[107] = preamble
 
     new_stream = rebuild_property_set(old_stream, updates)
-
     raw = bytearray(cfb.data)
     fat_sector_id = cfb.fat_sectors[0]
     fat_offset = (fat_sector_id + 1) * cfb.sector_size
     fat_count = cfb.sector_size // 4
     fat = list(struct.unpack_from(f"<{fat_count}I", raw, fat_offset))
     mini_size = cfb.mini_sector_size
+    private_mini_count = math.ceil(len(new_stream) / mini_size)
     private_start = private["start"]
 
     if len(new_stream) >= cfb.mini_cutoff:
-        # CFB requires streams at or above the mini-stream cutoff to live in
-        # regular FAT sectors, so grow the file and store the property stream
-        # there.  Lifts the earlier fixed-mini-stream prototype capacity.
         private_count = math.ceil(len(new_stream) / cfb.sector_size)
         current_sector_count = (len(raw) - 512) // cfb.sector_size
         if current_sector_count + private_count >= fat_count:
             raise ValueError("formula exceeds the one-FAT-sector prototype capacity")
-        private_sectors = list(
-            range(current_sector_count, current_sector_count + private_count)
-        )
+        private_sectors = list(range(current_sector_count, current_sector_count + private_count))
         raw += b"\0" * (private_count * cfb.sector_size)
         for i, sector_id in enumerate(private_sectors):
             fat[sector_id] = private_sectors[i + 1] if i + 1 < private_count else END
@@ -143,25 +138,20 @@ def build_aurora_ole(
                 chunk += b"\0" * (cfb.sector_size - len(chunk))
             offset = (sector_id + 1) * cfb.sector_size
             raw[offset : offset + cfb.sector_size] = chunk
-        # Repoint the private directory entry at the new FAT chain.
+
         private_offset = cfb.directory_entry_file_offset(private["index"])
         struct.pack_into("<I", raw, private_offset + 116, private_sectors[0])
         struct.pack_into("<Q", raw, private_offset + 120, len(new_stream))
-        # Free the private stream's old mini-sectors; keep other mini-streams.
+
         minifat_offset = (cfb.first_minifat + 1) * cfb.sector_size
         minifat_count = cfb.sector_size // 4
         minifat = [FREE] * minifat_count
         for entry in cfb.entries:
-            if (
-                entry["type"] == 2
-                and entry["size"] < cfb.mini_cutoff
-                and entry["start"] < private_start
-            ):
+            if entry["type"] == 2 and entry["size"] < cfb.mini_cutoff and entry["start"] < private_start:
                 minifat[entry["start"]] = END
         struct.pack_into(f"<{minifat_count}I", raw, minifat_offset, *minifat)
         return bytes(raw)
 
-    private_mini_count = math.ceil(len(new_stream) / mini_size)
     mini_count_needed = private_start + private_mini_count
     if mini_count_needed > len(cfb.minifat):
         raise ValueError("formula exceeds the one-MiniFAT-sector prototype capacity")
