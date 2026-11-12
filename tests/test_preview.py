@@ -1,6 +1,33 @@
 from pathlib import Path
 
 from latex2aurora.preview import MicroTexRenderer, NativeEmfConverter, NativeEmfError, emf_size_points
+from latex2aurora.preview.microtex import _microtex_fragment
+
+
+def test_microtex_fragment_maps_bm_to_boldsymbol():
+    fragment = _microtex_fragment(r"\bm\Sigma + \bm{x}", "display")
+    assert r"\newcommand{\bm}[1]{\boldsymbol{#1}}" in fragment
+    assert fragment.count(r"\newcommand{\bm}") == 1
+    assert r"\displaystyle{\bm\Sigma + \bm{x}}" in fragment
+
+
+def test_microtex_fragment_keeps_user_bm_definition():
+    fragment = _microtex_fragment(r"\newcommand{\bm}[1]{#1}\bm{x}", "inline")
+    assert fragment.count(r"\newcommand{\bm}") == 1
+
+
+def test_microtex_fragment_strips_equation_metadata():
+    fragment = _microtex_fragment(r"a+b\label{eq:x}\notag\eqno(2.3)", "display")
+    assert "\\label" not in fragment
+    assert "\\notag" not in fragment
+    assert "\\eqno" not in fragment
+    assert r"\displaystyle{a+b}" in fragment
+
+
+def test_microtex_fragment_keeps_box_after_eqno():
+    fragment = _microtex_fragment(r"a\eqno\Box", "display")
+    assert "\\eqno" not in fragment
+    assert "\\Box" in fragment
 
 
 def test_microtex_preview_and_exact_metrics(tmp_path, fake_microtex, fake_microtex_metrics):
@@ -14,6 +41,8 @@ def test_microtex_preview_and_exact_metrics(tmp_path, fake_microtex, fake_microt
     assert result.width_pt > 0
     assert result.height_pt > 0
     assert result.depth_pt == 12.0 * 0.18
+    assert result.padding_pt > 0
+    assert result.baseline_shift_half_points == -round((result.depth_pt + result.padding_pt) * 2.0)
     assert emf_size_points(out)[0] == result.width_pt
 
 

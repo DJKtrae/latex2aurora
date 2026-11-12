@@ -33,13 +33,16 @@ class PreviewResult:
     preview_renderer: str = "unknown"
     preview_fallback: bool = False
     preview_fallback_reason: str | None = None
+    padding_pt: float = 0.0
 
     @property
     def baseline_shift_half_points(self) -> int:
         # Word's w:position is in half-points.  An inline object is naturally
         # bottom-aligned to the text baseline, while TeX math can extend below
-        # its baseline by depth_pt.  Lower the object by that depth.
-        return -max(0, round(self.depth_pt * 2.0))
+        # its baseline by depth_pt.  The preview image also carries bottom
+        # padding, so include it in the shift to keep the formula baseline on
+        # the text baseline.
+        return -max(0, round((self.depth_pt + self.padding_pt) * 2.0))
 
 
 @dataclass(frozen=True)

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import re
 import shutil
 import subprocess
 import tempfile
@@ -12,12 +14,38 @@ from ..pandoc.runner import require_executable
 from .renderer import EmfRenderer
 
 
+# Equation metadata is not part of the visual formula.  MicroTeX renders
+# unsupported control sequences as red literal text, so strip the metadata and
+# provide a small compatibility layer for macros that Aurora/bm.sty accepts but
+# MicroTeX does not implement natively.
+_LABEL_RE = re.compile(r"\\label\s*\{[^{}]*\}")
+_NOTAG_RE = re.compile(r"\\(?:notag|nonumber)\b")
+_EQNO_ARG_RE = re.compile(r"\\eqno\s*(?:\{[^{}]*\}|\([^)]*\)|[0-9.]+)")
+_EQNO_RE = re.compile(r"\\eqno\b")
+_TAG_RE = re.compile(r"\\tag\*?\s*\{[^{}]*\}")
+_BM_USE_RE = re.compile(r"\\bm(?![A-Za-z])")
+_BM_DEF_RE = re.compile(r"\\(?:newcommand|renewcommand)\s*\{\s*\\bm\s*\}")
+_BM_PRELUDE = r"\newcommand{\bm}[1]{\boldsymbol{#1}}"
+
+
+def _microtex_normalize(latex: str) -> str:
+    body = _LABEL_RE.sub("", latex)
+    body = _NOTAG_RE.sub("", body)
+    body = _EQNO_ARG_RE.sub("", body)
+    body = _EQNO_RE.sub("", body)
+    body = _TAG_RE.sub("", body)
+    return body.strip()
+
+
 def _microtex_fragment(latex: str, kind: MathKind) -> str:
     """Force the math style explicitly because the MicroTeX CLI has no inline/display switch."""
-    body = latex.strip()
+    body = _microtex_normalize(latex)
+    prelude = ""
+    if _BM_USE_RE.search(body) and not _BM_DEF_RE.search(body):
+        prelude = _BM_PRELUDE
     if kind == "inline":
-        return r"\textstyle{" + body + "}"
-    return r"\displaystyle{" + body + "}"
+        return prelude + r"\textstyle{" + body + "}"
+    return prelude + r"\displaystyle{" + body + "}"
 
 
 class MicroTexRenderer:
@@ -73,7 +101,7 @@ class MicroTexRenderer:
     def _cache_key(self, latex: str, kind: MathKind, font_size_pt: float, renderer: str) -> str:
         payload = json.dumps(
             {
-                "version": 4,
+                "version": 6,
                 "renderer": renderer,
                 "latex": latex,
                 "kind": kind,
@@ -111,6 +139,7 @@ class MicroTexRenderer:
                 preview_renderer=str(meta.get("preview_renderer", self.preview_renderer)),
                 preview_fallback=bool(meta.get("preview_fallback", False)),
                 preview_fallback_reason=meta.get("preview_fallback_reason"),
+                padding_pt=float(meta.get("padding_pt", 0.0)),
             )
         except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
             return None
@@ -132,6 +161,7 @@ class MicroTexRenderer:
                     "preview_renderer": result.preview_renderer,
                     "preview_fallback": result.preview_fallback,
                     "preview_fallback_reason": result.preview_fallback_reason,
+                    "padding_pt": result.padding_pt,
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -193,6 +223,12 @@ class MicroTexRenderer:
 
         fragment = _microtex_fragment(latex, kind)
         depth_pt, _baseline_pt, baseline_source = self._metrics(fragment, kind, effective_size)
+        # MicroTeX's SVG viewport hugs the advance width and clips italic
+        # overhangs (e.g. the final "I" in \bm\Sigma=0.1\textbf{\textit{I}}).
+        # A small padding keeps the last glyph and the top/bottom strokes
+        # inside the EMF; include the bottom padding in the baseline shift.
+        padding_px = max(2, math.ceil(effective_size * 0.2))
+        padding_pt = padding_px * 72.0 / 96.0
 
         with tempfile.TemporaryDirectory(prefix="latex2aurora_microtex_") as temp_dir:
             temp = Path(temp_dir)
@@ -204,7 +240,7 @@ class MicroTexRenderer:
                 f"-output={svg_path}",
                 f"-textsize={effective_size:.4f}",
                 "-foreground=black",
-                "-padding=0",
+                f"-padding={padding_px}",
                 f"-maxwidth={self.max_width_px}",
             ]
             result = subprocess.run(
@@ -240,6 +276,7 @@ class MicroTexRenderer:
             emf_result.renderer,
             emf_result.fallback,
             emf_result.fallback_reason,
+            padding_pt,
         )
         actual_key = self._cache_key(latex, kind, effective_size, emf_result.renderer)
         self._store_cache(actual_key, result_obj)
