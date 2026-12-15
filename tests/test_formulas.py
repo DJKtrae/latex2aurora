@@ -3,6 +3,13 @@ from latex2aurora.pandoc.formulas import collect_formulas
 from latex2aurora.pandoc.runner import PandocRunner
 
 
+def test_display_equation_environment_is_unwrapped():
+    for env in ("equation", "equation*"):
+        latex = "\\begin{" + env + "}\n x^2\n\\end{" + env + "}"
+        ast = {"t": "Math", "c": [{"t": "DisplayMath"}, latex]}
+        assert collect_formulas(ast) == [Formula(1, "x^2", "display")]
+
+
 def test_collect_formulas():
     ast = PandocRunner().read_ast("tests/fixtures/sample.md")
     formulas = collect_formulas(ast)

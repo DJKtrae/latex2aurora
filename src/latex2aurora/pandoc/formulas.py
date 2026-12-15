@@ -76,5 +76,10 @@ def collect_formulas(ast: dict) -> list[Formula]:
         else:
             raise ValueError(f"unknown Pandoc math type: {tag!r}")
         cleaned = _wrap_bm_group(_strip_equation_numbers(str(latex)))
+        # Pandoc 3.8 may retain the environment. Renderers add their own delimiters.
+        if kind == "display":
+            match = re.fullmatch(r"\\begin\{(equation\*?)\}(.*?)\\end\{\1\}", cleaned, re.S)
+            if match:
+                cleaned = match.group(2).strip()
         formulas.append(Formula(len(formulas) + 1, cleaned, kind))
     return formulas
