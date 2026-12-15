@@ -1,16 +1,14 @@
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 from pathlib import Path
 
+from ..doctor import find_executable
+
 
 def require_executable(name_or_path: str) -> str:
-    candidate = Path(name_or_path)
-    if candidate.is_file():
-        return str(candidate.resolve())
-    found = shutil.which(name_or_path)
+    found = find_executable(name_or_path)
     if not found:
         raise FileNotFoundError(f"required executable not found: {name_or_path}")
     return found

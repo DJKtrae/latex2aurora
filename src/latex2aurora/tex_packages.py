@@ -7,6 +7,8 @@ import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from .doctor import find_executable
+
 _USEPACKAGE_RE = re.compile(
     r"\\(?:usepackage|RequirePackage)\s*(?:\[[^\]]*\])?\s*\{([^}]+)\}"
 )
@@ -81,10 +83,12 @@ def tlmgr_package_for(name: str) -> str | None:
 
 def kpsewhich_executable(pdflatex: str | None = None) -> str | None:
     if pdflatex:
-        sibling = Path(pdflatex).expanduser().with_name("kpsewhich")
-        if sibling.is_file():
-            return str(sibling)
-    return shutil.which("kpsewhich")
+        base = Path(pdflatex).expanduser()
+        for name in ("kpsewhich", "kpsewhich.exe"):
+            sibling = base.with_name(name)
+            if sibling.is_file():
+                return str(sibling)
+    return find_executable("kpsewhich")
 
 
 def _texinputs(tex_package_dirs: tuple[Path, ...]) -> dict[str, str]:

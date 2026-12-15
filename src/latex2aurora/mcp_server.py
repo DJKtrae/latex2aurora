@@ -4,10 +4,6 @@ import base64
 import binascii
 import json
 import os
-import platform
-import shutil
-import subprocess
-import sys
 import zipfile
 from dataclasses import MISSING, fields
 from pathlib import Path
@@ -18,6 +14,7 @@ from mcp.server.fastmcp import FastMCP
 from .aurora.ole import inspect_aurora_ole as _inspect_aurora_ole
 from .config import ConversionConfig
 from .converter import check_document_packages, convert
+from .doctor import check_toolchain
 from .tex_packages import MissingPackagesError
 
 _MCP_HOST = os.environ.get("LATEX2AURORA_MCP_HOST", "127.0.0.1")
@@ -104,33 +101,6 @@ def _default_tex_package_dir() -> Path:
     return _resolve_path(Path.cwd() / "tex-packages")
 
 
-def _program_info(executable: str) -> dict[str, Any]:
-    if Path(executable).expanduser().is_file():
-        path = str(Path(executable).expanduser().resolve())
-    else:
-        found = shutil.which(executable)
-        path = found or None
-    if path is None:
-        return {"found": False, "path": None, "version": None}
-    version: str | None = None
-    try:
-        result = subprocess.run(
-            [path, "--version"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=5,
-        )
-        lines = (result.stdout or "").strip().splitlines()
-        if lines:
-            version = lines[0].strip()
-    except Exception:
-        pass
-    return {"found": True, "path": path, "version": version}
-
-
 def _sibling_report(docx_path: Path) -> dict[str, Any] | None:
     report_path = docx_path.with_suffix(".report.json")
     if not report_path.is_file():
@@ -165,23 +135,9 @@ def _failed_formulas(report: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def check_environment() -> dict[str, Any]:
-    """Check the local toolchain and return executable paths and versions."""
+    """Check the local toolchain and return executable paths, versions, and readiness."""
     try:
-        programs = {
-            name: _program_info(name)
-            for name in ("pandoc", "pdflatex", "pdfcrop", "tlmgr", "inkscape", "LaTeX")
-        }
-        vendored = _vendored_microtex()
-        return {
-            "ok": True,
-            "python": sys.version.splitlines()[0],
-            "platform": platform.platform(),
-            "programs": programs,
-            "microtex_vendored": {
-                "found": vendored is not None,
-                "path": str(vendored) if vendored is not None else None,
-            },
-        }
+        return check_toolchain(vendored_microtex=_vendored_microtex())
     except Exception as exc:  # noqa: BLE001 - MCP tools return structured errors
         return _error(exc)
 

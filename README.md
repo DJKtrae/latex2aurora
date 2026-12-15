@@ -1,4 +1,4 @@
-# latex2aurora — LaTeX / Markdown 转 Word Aurora OLE 公式工具（含 MCP Server）
+# latex2aurora — LaTeX / Markdown 转 Word Aurora OLE 公式工具（含 MCP Server 与 AI Skill）
 
 把 `.tex` / `.md` 转成 Word（`.docx`），并将数学公式替换成可在 Windows Word 中**双击用 Aurora 编辑**的 `Equation.Ribbit` OLE 对象，同时嵌入高精度 EMF 矢量预览；也支持输出 Word 原生 OMML 公式（`--formula-format omml`）。
 
@@ -9,9 +9,9 @@
 - 默认 `pdflatex` 引擎：完整加载 preamble、宏包与自定义宏（已通过 365 公式论文实测，365/365 成功、0 失败）
 - 支持 `\bm`、`\be`、`\RR` 等自定义宏与宏包命令
 - 支持 Word 原生 OMML 模式（`--formula-format omml`）
-- 内置宏包预检（`--check-packages`）、用户 `tex-packages/` 目录、可选 `tlmgr` 自动装包（`--install-missing-packages`）
-- 内置 MCP Server（`latex2aurora-mcp`）：6 个 Tool + 2 个 Resource，支持 `stdio` 与 `streamable-http` / `sse`
-- 测试套件：`41 passed`
+- 内置一键环境自检（`latex2aurora --doctor`）、宏包预检（`--check-packages`）、用户 `tex-packages/` 目录、可选 `tlmgr` 自动装包（`--install-missing-packages`）
+- 内置 MCP Server（`latex2aurora-mcp`）：6 个 Tool + 2 个 Resource，并附带配套 AI Skill（`skills/latex2aurora/SKILL.md`）
+- 测试套件：`41+` 单元测试与端到端测试
 
 ---
 
@@ -44,16 +44,96 @@ Pandoc
 
 ---
 
-## 1. 快速安装（三种方式）
+## 1. 快速安装
 
-### 方式一：Docker 一键部署（最推荐，免配 TeX / Pandoc / Inkscape）
+### 方式一：本机安装（推荐，支持 Windows / macOS / Linux）
 
-镜像已内置 Python、Pandoc、TinyTeX、Inkscape、Xvfb 和项目本身，适合跨平台零配置使用或部署为远程 HTTP MCP 服务。
+#### 1) 克隆仓库并运行一键安装脚本
+
+- **Linux / macOS**：
+  ```bash
+  git clone https://github.com/DJKtrae/latex2aurora.git
+  cd latex2aurora
+  bash scripts/install-local.sh
+  ```
+- **Windows（PowerShell）**：
+  ```powershell
+  git clone https://github.com/DJKtrae/latex2aurora.git
+  cd latex2aurora
+  powershell -ExecutionPolicy Bypass -File scripts\install-local.ps1
+  ```
+  > Windows 可加 `-InstallWingetDeps` 参数通过 `winget` 自动安装 Pandoc、Inkscape 与 Strawberry Perl（仍需自行安装 TinyTeX 或 MiKTeX）。
+
+也可直接手动通过 `pip` 安装：
 
 ```bash
-git clone https://github.com/DJKtrae/latex2aurora.git
-cd latex2aurora
+# 仅 CLI
+pip install -e .
+
+# CLI + MCP Server（推荐给 AI 客户端使用）
+pip install -e '.[mcp]'
+
+# 或直接从 GitHub 安装
+pip install "git+https://github.com/DJKtrae/latex2aurora.git[mcp]"
 ```
+
+#### 2) 安装系统依赖
+
+默认 `pdflatex` 模式需要以下程序（工具会自动探测各平台常见默认安装目录，即使暂未加入 `PATH` 也可自动找到）：
+
+- **Python** 3.11+
+- **Pandoc**
+- **TeX 发行版**（含 `pdflatex`、`pdfcrop`、`kpsewhich`、`tlmgr`）：推荐 TinyTeX 或 TeX Live（Windows 亦可用 MiKTeX）
+- **Inkscape**（用于 PDF → EMF 矢量转换）
+
+> 只需要 Word 原生 OMML（`--formula-format omml`）时，仅需 **Python 3.11+ 与 Pandoc**，无需安装 TeX 或 Inkscape。
+
+各平台参考安装命令：
+
+- **Ubuntu / Debian**
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y pandoc inkscape python3 python3-pip
+  # TeX 推荐安装 TinyTeX：
+  curl -fsSL "https://yihui.org/tinytex/install-bin-unix.sh" | sh
+  # 或安装 apt 包：sudo apt-get install -y texlive-latex-extra texlive-extra-utils
+  ```
+- **macOS**
+  ```bash
+  brew install pandoc inkscape
+  curl -fsSL "https://yihui.org/tinytex/install-bin-unix.sh" | sh
+  # 或：brew install --cask mactex-no-gui
+  ```
+- **Windows**
+  ```powershell
+  winget install JohnMacFarlane.Pandoc
+  winget install Inkscape.Inkscape
+  winget install StrawberryPerl.StrawberryPerl   # pdfcrop 依赖 Perl
+  # 再安装 TinyTeX（或 MiKTeX）：
+  iwr "https://yihui.org/tinytex/install-bin-windows.bat" -OutFile install-tinytex.bat
+  .\install-tinytex.bat
+  ```
+  > 注意：仓库自带的 `vendor/microtex/` 为 Linux 二进制，Windows 请使用默认 `pdflatex` 或 `omml` 模式。
+
+#### 3) 环境自检与快速验证
+
+```bash
+# 检查所有依赖是否就绪（缺失项会直接给出对应系统的安装命令）
+latex2aurora --doctor
+
+# 转换自带示例
+latex2aurora examples/demo.tex -o demo.docx
+
+# 如需运行测试套件
+pip install -e '.[dev]'
+pytest -q
+```
+
+---
+
+### 方式二：Docker 一键部署（可选：零本机 TeX / Pandoc / Inkscape 环境）
+
+镜像已内置 Python、Pandoc、TinyTeX、Inkscape、Xvfb 和项目本身。
 
 > Ubuntu 24.04 如尚未安装 Docker，可执行 `sudo bash scripts/install-docker.sh`，然后重新登录或运行 `newgrp docker`。
 
@@ -80,74 +160,6 @@ docker run --rm -v "$PWD/workspace:/data" latex2aurora:0.3.0-tinytex \
 
 ---
 
-### 方式二：本机直接安装（CLI / 本地 stdio MCP）
-
-#### 1) 安装系统依赖
-
-默认 `pdflatex` 模式需要以下系统程序（均可在命令行 `PATH` 中找到）：
-
-- **Python** 3.11+
-- **Pandoc**
-- **TeX 发行版**（含 `pdflatex`、`pdfcrop`、`kpsewhich`、`tlmgr`）：推荐 TinyTeX 或完整 TeX Live（Windows 亦可用 MiKTeX）
-- **Inkscape**（用于 PDF → EMF 矢量转换）
-
-> 只需要 Word 原生 OMML（`--formula-format omml`）时，仅需 **Python 3.11+ 与 Pandoc**，无需安装 TeX 或 Inkscape。
-
-各平台参考安装方式：
-
-- **Ubuntu / Debian**
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y pandoc inkscape python3 python3-pip
-  # TeX 推荐安装 TinyTeX 或 texlive-latex-extra + texlive-extra-utils（含 pdfcrop）
-  ```
-- **macOS**
-  ```bash
-  brew install pandoc inkscape
-  # 再安装 TinyTeX 或 MacTeX（确保 pdflatex 与 pdfcrop 在 PATH 中）
-  ```
-- **Windows**
-  ```powershell
-  winget install JohnMacFarlane.Pandoc
-  winget install Inkscape.Inkscape
-  # 再安装 TinyTeX 或 MiKTeX（注意 pdfcrop 需要 Perl 环境，例如 Strawberry Perl；
-  # 仓库自带的 vendor/microtex/ 为 Linux 二进制，Windows 请使用默认 pdflatex 或 omml 模式）
-  ```
-
-#### 2) 安装 Python 包
-
-**从源码安装（推荐开发或本地使用）：**
-
-```bash
-git clone https://github.com/DJKtrae/latex2aurora.git
-cd latex2aurora
-
-# 仅安装 CLI
-pip install -e .
-
-# 安装 CLI + MCP Server（推荐给 AI 客户端使用）
-pip install -e '.[mcp]'
-```
-
-**直接通过 Git URL 安装（仅装命令行与 MCP）：**
-
-```bash
-pip install "git+https://github.com/DJKtrae/latex2aurora.git[mcp]"
-```
-
-#### 3) 快速验证
-
-```bash
-# 运行自带示例
-latex2aurora examples/demo.tex -o demo.docx
-
-# 如已克隆源码并安装了 dev 依赖，可运行测试
-pip install -e '.[dev]'
-pytest -q
-```
-
----
-
 ### 方式三：MicroTeX 快速模式（仅 Linux，无 TeX 依赖）
 
 仓库 `vendor/microtex/` 中附带了 Linux x86_64 预编译的 `LaTeX` 与 `microtex_metrics` 二进制：
@@ -168,6 +180,10 @@ latex2aurora examples/demo.tex -o demo.docx \
 ### 常用命令
 
 ```bash
+# 检查本地工具链依赖
+latex2aurora --doctor
+latex2aurora --doctor --json
+
 # 默认 pdflatex 模式（推荐）
 latex2aurora paper.tex -o paper.docx
 
@@ -233,6 +249,7 @@ latex2aurora paper.tex -o paper.docx --formula-format omml
 
 | 选项 | 作用 |
 |---|---|
+| `--doctor` / `--json` | 检查本地工具链依赖并输出报告（可选 JSON） |
 | `--preview-engine pdflatex\|microtex` | 公式预览渲染引擎（默认 `pdflatex`） |
 | `--formula-format aurora\|omml` | 输出 Aurora OLE 对象（默认）或 Word 原生 OMML |
 | `--reference-doc` | 指定 Word 样式参考模板 |
@@ -253,11 +270,11 @@ latex2aurora paper.tex -o paper.docx --formula-format omml
 
 ---
 
-## 3. MCP Server 接入（供 AI 调用）
+## 3. MCP Server 与配套 AI Skill（供 AI 调用）
 
 安装 `.[mcp]` 后提供 `latex2aurora-mcp` 命令行入口，支持 `stdio`（本地客户端）和 `streamable-http` / `sse`（Docker 或远程服务端）。
 
-### 方式 A：本地 stdio 接入（适合本机已装依赖）
+### 方式 A：本地 stdio 接入（推荐搭配本机安装）
 
 Claude Code 一键添加：
 
@@ -277,7 +294,7 @@ claude mcp add latex2aurora -- latex2aurora-mcp
 }
 ```
 
-### 方式 B：Docker HTTP MCP 接入（适合跨环境/零本地 TeX 配置）
+### 方式 B：Docker HTTP MCP 接入
 
 启动 `docker compose up -d --build` 后，MCP endpoint 为 `http://127.0.0.1:8000/mcp`。
 
@@ -300,21 +317,36 @@ claude mcp add --transport http latex2aurora http://127.0.0.1:8000/mcp
 }
 ```
 
-#### 远程访问安全提示
+> 安全提示：`docker-compose.yml` 默认仅绑定 `127.0.0.1`。从其他机器访问时请通过 SSH 隧道（`ssh -L 8000:127.0.0.1:8000 user@your-server`）或带鉴权的反向代理/VPN，**不要直接把未鉴权的 MCP 端口暴露到公网**。
 
-`docker-compose.yml` 默认仅绑定 `127.0.0.1`。从其他机器访问时，推荐使用 SSH 隧道：
+### 安装配套 AI Skill（`skills/latex2aurora/SKILL.md`）
 
-```bash
-ssh -L 8000:127.0.0.1:8000 user@your-server
-```
+配套 Skill 规范了 AI 调用流程：环境检查 → 宏包预检与宏文件兜底 → 转换 → 核查 `inspect_docx` 与失败公式自动修复。
 
-或通过反向代理 / VPN 暴露并加上身份认证。**不要直接把未鉴权的 MCP 端口暴露到公网**；`LATEX2AURORA_MCP_ALLOWED_ROOTS` 只限制文件读写路径范围，不提供身份认证。
+- **Linux / macOS（符号链接，随仓库更新）**：
+  ```bash
+  # Antigravity / Codex / 通用 Agent Skills
+  mkdir -p ~/.agents/skills
+  ln -sfn "$PWD/skills/latex2aurora" ~/.agents/skills/latex2aurora
+
+  # Claude Code
+  mkdir -p ~/.claude/skills
+  ln -sfn "$PWD/skills/latex2aurora" ~/.claude/skills/latex2aurora
+  ```
+- **Windows（PowerShell 复制到用户目录）**：
+  ```powershell
+  New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+  Copy-Item -Recurse -Force skills\latex2aurora "$HOME\.agents\skills\latex2aurora"
+
+  New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+  Copy-Item -Recurse -Force skills\latex2aurora "$HOME\.claude\skills\latex2aurora"
+  ```
 
 ### 暴露的 Tools 与 Resources
 
 | Tool | 作用 |
 |---|---|
-| `check_environment` | 检查 `pandoc` / `pdflatex` / `pdfcrop` / `tlmgr` / `inkscape` / `LaTeX` 可用性与版本 |
+| `check_environment` | 检查 `pandoc` / `pdflatex` / `pdfcrop` / `tlmgr` / `inkscape` / `perl` / `LaTeX` 可用性、模式就绪度与安装提示 |
 | `convert_document` | 转换 `.tex`/`.md` 为 DOCX；支持 Aurora OLE / OMML、宏文件、用户包目录、自动装包 |
 | `check_packages` | 预检 preamble 宏包：`installed` / `auto_installable` / `manual` |
 | `install_tex_package` | 通过 base64 上传 `.sty`/`.cls`/字体文件到用户 TeX 包目录 |
@@ -330,11 +362,11 @@ Resources：
 
 ```json
 {
-  "input_path": "/data/paper.tex",
-  "output_path": "/data/paper.docx",
+  "input_path": "paper.tex",
+  "output_path": "paper.docx",
   "preview_engine": "pdflatex",
   "formula_format": "aurora",
-  "macro_file": "/data/macros.tex",
+  "macro_file": "macros.tex",
   "install_missing_packages": false
 }
 ```
@@ -399,14 +431,15 @@ docker compose -f docker-compose.dev.yml watch
 
 ```text
 .
-├─ src/latex2aurora/        # Pandoc / DOCX patch / Aurora OLE / pdflatex / MicroTeX / MCP
+├─ src/latex2aurora/        # Pandoc / DOCX patch / Aurora OLE / pdflatex / MicroTeX / doctor / MCP
+├─ skills/latex2aurora/     # 配套 AI Skill（SKILL.md）
 ├─ tests/                   # 单元测试 + 端到端测试
 ├─ tools/                   # microtex_metrics 辅助程序源码与构建说明
 ├─ vendor/microtex/         # 可选 Linux x86_64 MicroTeX runtime（LaTeX + metrics + res）
 ├─ vendor/tex/              # vendored TeX 样式（如 slashbox.sty）
 ├─ examples/                # demo.tex / demo.md
 ├─ docs/                    # 计划与设计文档
-├─ scripts/                 # install-docker.sh 等辅助脚本
+├─ scripts/                 # install-local.sh / install-local.ps1 / install-docker.sh
 ├─ .devcontainer/           # VS Code Dev Container 配置
 ├─ Dockerfile               # 完整 TeX Live 镜像
 ├─ Dockerfile.tinytex       # TinyTeX 小体积镜像（compose 默认）

@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import tempfile
 from dataclasses import asdict
 from importlib.resources import files
 from pathlib import Path
 
 from .config import ConversionConfig
+from .doctor import find_executable
 from .docx.patcher import DocxAuroraPatcher
 from .pandoc.formulas import collect_formulas
 from .pandoc.runner import PandocRunner
@@ -45,10 +45,7 @@ def _resolve_package_dir(input_path: Path, config: ConversionConfig) -> Path | N
 
 
 def _tlmgr_path(config: ConversionConfig) -> str | None:
-    candidate = Path(config.tlmgr).expanduser()
-    if candidate.is_file():
-        return str(candidate)
-    return shutil.which(config.tlmgr)
+    return find_executable(config.tlmgr)
 
 
 def check_document_packages(

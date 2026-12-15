@@ -2,12 +2,26 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from .config import ConversionConfig
 from .converter import check_document_packages, convert
+from .doctor import check_toolchain, format_doctor_report
 from .tex_packages import MissingPackagesError
+
+
+def _detect_vendored_microtex() -> Path | None:
+    configured = os.environ.get("LATEX2AURORA_MICROTEX")
+    if configured:
+        candidate = Path(configured).expanduser()
+        return candidate if candidate.is_file() else None
+    for root in (Path.cwd(), Path(__file__).resolve().parents[2]):
+        candidate = root / "vendor" / "microtex" / "LaTeX"
+        if candidate.is_file():
+            return candidate
+    return None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -19,7 +33,17 @@ def build_parser() -> argparse.ArgumentParser:
             "Word/Aurora automation is not used."
         ),
     )
-    parser.add_argument("input", type=Path)
+    parser.add_argument("input", type=Path, nargs="?", default=None)
+    parser.add_argument(
+        "--doctor",
+        action="store_true",
+        help="Check local toolchain dependencies (Pandoc, pdflatex, pdfcrop, Inkscape, etc.) and exit",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Output machine-readable JSON (used with --doctor)",
+    )
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--reference-doc", type=Path)
     parser.add_argument("--preamble-file", type=Path)
@@ -121,7 +145,17 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.doctor:
+        info = check_toolchain(vendored_microtex=_detect_vendored_microtex())
+        if args.json:
+            print(json.dumps(info, ensure_ascii=False, indent=2))
+        else:
+            print(format_doctor_report(info))
+        return 0 if info["readiness"]["pdflatex"] else 1
+    if args.input is None:
+        parser.error("the following arguments are required: input")
     output = args.output or args.input.with_suffix(".docx")
     report = args.report or output.with_suffix(".report.json")
     config = ConversionConfig(
