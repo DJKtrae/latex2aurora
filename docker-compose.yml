@@ -1,0 +1,18 @@
+services:
+  latex2aurora-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.tinytex
+    image: latex2aurora:0.3.0-tinytex
+    init: true
+    ports:
+      # Bound to localhost. Use an SSH tunnel, VPN, or reverse proxy for remote access.
+      - "127.0.0.1:8000:8000"
+    environment:
+      LATEX2AURORA_MCP_TRANSPORT: streamable-http
+      LATEX2AURORA_MCP_HOST: 0.0.0.0
+      LATEX2AURORA_MCP_PORT: "8000"
+      LATEX2AURORA_MCP_ALLOWED_ROOTS: /data
+    volumes:
+      - ./workspace:/data
+    restart: unless-stopped

@@ -9,6 +9,13 @@ _DOCUMENTCLASS_RE = re.compile(
     r"\\documentclass(?:\[[^\]]*\])?\{[^}]+\}\s*", re.MULTILINE
 )
 
+#: Class-specific glue that has no effect on math rendering and is undefined
+#: under the preview's standalone/article classes (e.g. elsarticle's
+#: \biboptions).  It must not reach pdflatex or the preview fails.
+_JOURNAL_GLUE_RE = re.compile(
+    r"^\s*\\(?:biboptions|bibliographystyle|journal)\b[^\n]*\n?", re.MULTILINE
+)
+
 
 def tex_document_preamble(path: str | Path) -> str:
     r"""Return a reusable formula preamble from a .tex document.
@@ -23,6 +30,7 @@ def tex_document_preamble(path: str | Path) -> str:
         return DEFAULT_PREAMBLE
     prefix = text.split(marker, 1)[0]
     prefix = _DOCUMENTCLASS_RE.sub("", prefix, count=1).strip()
+    prefix = _JOURNAL_GLUE_RE.sub("", prefix)
     if not prefix:
         return DEFAULT_PREAMBLE
     return DEFAULT_PREAMBLE + "\r\n" + prefix.replace("\n", "\r\n") + "\r\n"
@@ -77,9 +85,20 @@ def compact_preamble(preamble: str) -> str:
     return "\n".join(lines).strip()
 
 
-def resolve_preamble(input_path: str | Path, override_file: str | Path | None = None) -> str:
+def resolve_preamble(
+    input_path: str | Path,
+    override_file: str | Path | None = None,
+    macro_file: str | Path | None = None,
+) -> str:
     if override_file is not None:
-        return Path(override_file).read_text(encoding="utf-8", errors="replace")
-    if Path(input_path).suffix.lower() == ".tex":
-        return tex_document_preamble(input_path)
-    return DEFAULT_PREAMBLE
+        base = Path(override_file).read_text(encoding="utf-8", errors="replace")
+    elif Path(input_path).suffix.lower() == ".tex":
+        base = tex_document_preamble(input_path)
+    else:
+        base = DEFAULT_PREAMBLE
+
+    if macro_file is not None:
+        extra = Path(macro_file).read_text(encoding="utf-8", errors="replace").strip()
+        if extra:
+            base = base.rstrip() + "\r\n" + extra + "\r\n"
+    return base

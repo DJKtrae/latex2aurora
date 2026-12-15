@@ -212,6 +212,8 @@ class MicroTexRenderer:
         kind: MathKind,
         font_size_pt: float,
         output_path: str | Path,
+        *,
+        preamble: str = "",
     ) -> PreviewResult:
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)

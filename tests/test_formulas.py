@@ -12,3 +12,25 @@ def test_collect_formulas():
     ]
     assert formulas[0].aurora_latex == "$x^2+y^2=z^2$"
     assert formulas[1].aurora_latex.startswith("\\[")
+
+
+def test_collect_formulas_strips_equation_numbers_and_groups_bm():
+    ast = {
+        "meta": {},
+        "blocks": [
+            {
+                "t": "Para",
+                "c": [
+                    {
+                        "t": "Math",
+                        "c": [
+                            {"t": "DisplayMath"},
+                            r"\bm\textbf{\textit{w}} = 1\eqno(2.3)\notag",
+                        ],
+                    }
+                ],
+            }
+        ],
+    }
+    formulas = collect_formulas(ast)
+    assert formulas[0].latex == r"\bm{\textbf{\textit{w}}} = 1"

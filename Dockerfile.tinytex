@@ -1,0 +1,78 @@
+FROM python:3.12-slim-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    HOME=/home/app \
+    TINYTEX_INSTALLER=TinyTeX-1 \
+    LATEX2AURORA_PROJECT_ROOT=/app \
+    LATEX2AURORA_MICROTEX=/app/vendor/microtex/LaTeX \
+    LATEX2AURORA_MCP_TRANSPORT=streamable-http \
+    LATEX2AURORA_MCP_HOST=0.0.0.0 \
+    LATEX2AURORA_MCP_PORT=8000 \
+    LATEX2AURORA_MCP_ALLOWED_ROOTS=/data \
+    LATEX2AURORA_TEX_PACKAGE_DIR=/data/tex-packages \
+    LATEX2AURORA_MCP_ALLOW_PACKAGE_INSTALL=1
+
+# Build with PREINSTALL_TEX_PACKAGES=0 for the smallest image.  The first
+# conversion then installs packages through tlmgr (the retry loop handles
+# multiple missing preamble packages).
+ARG PREINSTALL_TEX_PACKAGES=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        pandoc \
+        inkscape \
+        xvfb \
+        xauth \
+        perl \
+        curl \
+        xz-utils \
+        ca-certificates \
+        fontconfig \
+        libfontconfig1 \
+        libfreetype6 \
+        libpng16-16 \
+        libpaper-utils \
+        poppler-utils \
+        ghostscript \
+        fonts-dejavu-core \
+    && fc-cache -f \
+    && rm -rf /var/lib/apt/lists/*
+
+# Inkscape in a slim container may need an X display even for CLI exports.
+RUN printf '#!/bin/sh\nexec xvfb-run -a /usr/bin/inkscape "$@"\n' > /usr/local/bin/inkscape \
+    && chmod +x /usr/local/bin/inkscape
+
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src ./src
+COPY vendor ./vendor
+RUN pip install '.[mcp]'
+
+RUN useradd --create-home --uid 1000 app \
+    && chown -R app:app /app \
+    && mkdir -p /data \
+    && chown app:app /data
+
+USER app
+# TinyTeX-1 bundle.  By default install a curated package set; build with
+# PREINSTALL_TEX_PACKAGES=0 to rely on runtime tlmgr auto-install instead.
+RUN mkdir -p /home/app/.local/bin \
+    && curl -fsSL "https://yihui.org/tinytex/install-bin-unix.sh" | sh -s \
+    && if [ "$PREINSTALL_TEX_PACKAGES" = "1" ]; then \
+           /home/app/.TinyTeX/bin/x86_64-linux/tlmgr install \
+               amsmath amsfonts amscls natbib acronym graphics xcolor \
+               epstopdf epstopdf-pkg tools caption makecell doublestroke \
+               booktabs algorithmicx float hyperref standalone preview lm \
+               mathtools iftex pdfcrop; \
+       fi \
+    && /home/app/.TinyTeX/bin/x86_64-linux/tlmgr install pdfcrop \
+    && mkdir -p /home/app/.TinyTeX/texmf-local/tex/latex \
+    && cp /app/vendor/tex/slashbox.sty /home/app/.TinyTeX/texmf-local/tex/latex/slashbox.sty \
+    && /home/app/.TinyTeX/bin/x86_64-linux/mktexlsr
+
+ENV PATH="/home/app/.TinyTeX/bin/x86_64-linux:/home/app/.local/bin:${PATH}"
+
+WORKDIR /data
+EXPOSE 8000
+CMD ["latex2aurora-mcp"]

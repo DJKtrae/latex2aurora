@@ -152,83 +152,113 @@ class DocxAuroraPatcher:
         with tempfile.TemporaryDirectory(prefix="latex2aurora_patch_") as tmpdir:
             temp = Path(tmpdir)
             for formula, node in zip(formulas, math_nodes):
-                font_size_pt = resolver.formula_size(node)
-                preview_name = f"aurora_formula_{formula.index:04d}.emf"
-                preview_path = temp / preview_name
-                preview = self.renderer.render(
-                    formula.latex,
-                    formula.kind,
-                    font_size_pt,
-                    preview_path,
-                )
-                aurora_font_size = max(1, int(round(font_size_pt)))
-                ole_payload = build_aurora_ole(
-                    self.ole_template,
-                    formula.aurora_latex,
-                    font_size=aurora_font_size,
-                    preamble=compact_preamble(preamble),
-                )
+                font_size_pt = self.fallback_font_size_pt
+                try:
+                    font_size_pt = resolver.formula_size(node)
+                    preview_name = f"aurora_formula_{formula.index:04d}.emf"
+                    preview_path = temp / preview_name
+                    preview = self.renderer.render(
+                        formula.latex,
+                        formula.kind,
+                        font_size_pt,
+                        preview_path,
+                        preamble=preamble,
+                    )
+                    aurora_font_size = max(1, int(round(font_size_pt)))
+                    ole_payload = build_aurora_ole(
+                        self.ole_template,
+                        formula.aurora_latex,
+                        font_size=aurora_font_size,
+                        preamble=compact_preamble(preamble),
+                    )
 
-                ole_part = f"word/embeddings/auroraOle{formula.index:04d}.bin"
-                image_part = f"word/media/{preview_name}"
-                ole_rid = f"rIdAuroraOle{formula.index:04d}"
-                image_rid = f"rIdAuroraImg{formula.index:04d}"
+                    ole_part = f"word/embeddings/auroraOle{formula.index:04d}.bin"
+                    image_part = f"word/media/{preview_name}"
+                    ole_rid = f"rIdAuroraOle{formula.index:04d}"
+                    image_rid = f"rIdAuroraImg{formula.index:04d}"
 
-                rel_ns = etree.QName(rels_root).namespace
-                rel1 = etree.SubElement(rels_root, f"{{{rel_ns}}}Relationship")
-                rel1.set("Id", ole_rid)
-                rel1.set("Type", OLE_REL_TYPE)
-                rel1.set("Target", ole_part.removeprefix("word/"))
-                rel2 = etree.SubElement(rels_root, f"{{{rel_ns}}}Relationship")
-                rel2.set("Id", image_rid)
-                rel2.set("Type", IMAGE_REL_TYPE)
-                rel2.set("Target", image_part.removeprefix("word/"))
+                    rel_ns = etree.QName(rels_root).namespace
+                    rel1 = etree.Element(f"{{{rel_ns}}}Relationship")
+                    rel1.set("Id", ole_rid)
+                    rel1.set("Type", OLE_REL_TYPE)
+                    rel1.set("Target", ole_part.removeprefix("word/"))
+                    rel2 = etree.Element(f"{{{rel_ns}}}Relationship")
+                    rel2.set("Id", image_rid)
+                    rel2.set("Type", IMAGE_REL_TYPE)
+                    rel2.set("Target", image_part.removeprefix("word/"))
 
-                inline = formula.kind == "inline"
-                run = _object_run(
-                    index=formula.index,
-                    object_serial=object_serial,
-                    ole_rid=ole_rid,
-                    image_rid=image_rid,
-                    width_pt=preview.width_pt,
-                    height_pt=preview.height_pt,
-                    baseline_half_points=preview.baseline_shift_half_points,
-                    inline=inline,
-                )
-                object_serial += 1
-                parent = node.getparent()
-                if parent is None:
-                    raise ValueError("math node has no parent")
-                if not inline:
-                    paragraph = parent
-                    while paragraph is not None and etree.QName(paragraph).localname != "p":
-                        paragraph = paragraph.getparent()
-                    if paragraph is not None:
-                        _center_paragraph(paragraph)
-                parent.replace(node, run)
-
-                generated.append((ole_part, ole_payload))
-                generated.append((image_part, preview_path.read_bytes()))
-                records.append(
-                    FormulaPatchRecord(
+                    inline = formula.kind == "inline"
+                    run = _object_run(
                         index=formula.index,
-                        kind=formula.kind,
-                        source_latex=formula.latex,
-                        aurora_latex=formula.aurora_latex,
-                        font_size_pt=font_size_pt,
+                        object_serial=object_serial,
+                        ole_rid=ole_rid,
+                        image_rid=image_rid,
                         width_pt=preview.width_pt,
                         height_pt=preview.height_pt,
-                        depth_pt=preview.depth_pt,
-                        baseline_shift_half_points=(preview.baseline_shift_half_points if inline else 0),
-                        baseline_source=preview.baseline_source,
-                        ole_part=ole_part,
-                        preview_part=image_part,
-                        formula_engine=preview.formula_engine,
-                        preview_renderer=preview.preview_renderer,
-                        preview_fallback=preview.preview_fallback,
-                        preview_fallback_reason=preview.preview_fallback_reason,
+                        baseline_half_points=preview.baseline_shift_half_points,
+                        inline=inline,
                     )
-                )
+                    image_bytes = preview_path.read_bytes()
+                    parent = node.getparent()
+                    if parent is None:
+                        raise ValueError("math node has no parent")
+                    if not inline:
+                        paragraph = parent
+                        while paragraph is not None and etree.QName(paragraph).localname != "p":
+                            paragraph = paragraph.getparent()
+                        if paragraph is not None:
+                            _center_paragraph(paragraph)
+                    parent.replace(node, run)
+                    rels_root.append(rel1)
+                    rels_root.append(rel2)
+                    object_serial += 1
+
+                    generated.append((ole_part, ole_payload))
+                    generated.append((image_part, image_bytes))
+                    records.append(
+                        FormulaPatchRecord(
+                            index=formula.index,
+                            kind=formula.kind,
+                            source_latex=formula.latex,
+                            aurora_latex=formula.aurora_latex,
+                            font_size_pt=font_size_pt,
+                            width_pt=preview.width_pt,
+                            height_pt=preview.height_pt,
+                            depth_pt=preview.depth_pt,
+                            baseline_shift_half_points=(preview.baseline_shift_half_points if inline else 0),
+                            baseline_source=preview.baseline_source,
+                            ole_part=ole_part,
+                            preview_part=image_part,
+                            formula_engine=preview.formula_engine,
+                            preview_renderer=preview.preview_renderer,
+                            preview_fallback=preview.preview_fallback,
+                            preview_fallback_reason=preview.preview_fallback_reason,
+                        )
+                    )
+                except Exception as exc:  # noqa: BLE001 - one bad formula must not abort the document
+                    records.append(
+                        FormulaPatchRecord(
+                            index=formula.index,
+                            kind=formula.kind,
+                            source_latex=formula.latex,
+                            aurora_latex=formula.aurora_latex,
+                            font_size_pt=font_size_pt,
+                            width_pt=0.0,
+                            height_pt=0.0,
+                            depth_pt=0.0,
+                            baseline_shift_half_points=0,
+                            baseline_source="failed",
+                            ole_part="",
+                            preview_part="",
+                            success=False,
+                            formula_engine="none",
+                            preview_renderer="none",
+                            preview_fallback=False,
+                            preview_fallback_reason=(
+                                str(exc).splitlines()[0] if str(exc) else type(exc).__name__
+                            ),
+                        )
+                    )
 
         parts["word/document.xml"] = (
             parts["word/document.xml"][0],

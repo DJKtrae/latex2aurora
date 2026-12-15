@@ -1,0 +1,10 @@
+.git
+.pytest_cache
+__pycache__
+*.py[cod]
+.cache
+output
+workspace
+_backup_2026-11-12
+*.docx
+*.report.json

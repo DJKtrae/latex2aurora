@@ -1,6 +1,15 @@
+import shutil
 from pathlib import Path
 
-from latex2aurora.preview import MicroTexRenderer, NativeEmfConverter, NativeEmfError, emf_size_points
+import pytest
+
+from latex2aurora.preview import (
+    MicroTexRenderer,
+    NativeEmfConverter,
+    NativeEmfError,
+    PdfLatexRenderer,
+    emf_size_points,
+)
 from latex2aurora.preview.microtex import _microtex_fragment
 
 
@@ -133,3 +142,100 @@ def test_fallback_cache_keeps_native_retryable(tmp_path, fake_microtex):
     assert result.preview_fallback is True
     assert first_fallback.calls == 1
     assert second_fallback.calls == 0
+
+
+@pytest.mark.skipif(
+    not all(shutil.which(name) for name in ("pdflatex", "pdfcrop", "inkscape")),
+    reason="pdflatex, pdfcrop and inkscape are required for the pdflatex preview test",
+)
+def test_pdflatex_preview_handles_bm_without_bm_package(tmp_path):
+    out = tmp_path / "formula.emf"
+    result = PdfLatexRenderer().render(
+        r"\bm\Sigma=0.1\textbf{\textit{I}}",
+        "inline",
+        12.0,
+        out,
+        preamble="\\usepackage{amsmath}\n\\usepackage{amssymb}",
+    )
+    assert out.exists()
+    assert result.formula_engine == "pdflatex"
+    assert result.preview_renderer == "inkscape"
+    assert result.width_pt > 0
+    assert result.height_pt > 0
+    assert result.depth_pt >= 0
+
+
+def test_missing_package_parser():
+    output = (
+        "! LaTeX Error: File `foo.sty' not found.\n"
+        "! I can't find file `bar.cls'.\n"
+        "! LaTeX Error: File `foo.sty' not found.\n"
+    )
+    assert PdfLatexRenderer._missing_packages(output) == ["foo", "bar"]
+
+
+def test_missing_package_aliases():
+    output = (
+        "! LaTeX Error: File `dsfont.sty' not found.\n"
+        "! LaTeX Error: File `subcaption.sty' not found.\n"
+        "! LaTeX Error: File `bm.sty' not found.\n"
+        "! LaTeX Error: File `ifpdf.sty' not found.\n"
+    )
+    assert PdfLatexRenderer._missing_packages(output) == [
+        "doublestroke",
+        "caption",
+        "tools",
+        "iftex",
+    ]
+
+
+@pytest.mark.skipif(
+    not all(shutil.which(name) for name in ("pdflatex", "pdfcrop", "inkscape")),
+    reason="pdflatex, pdfcrop and inkscape are required for the pdflatex preview test",
+)
+def test_pdflatex_uses_tex_package_dir(tmp_path):
+    package_dir = tmp_path / "tex-packages"
+    package_dir.mkdir()
+    (package_dir / "mypkg.sty").write_text(
+        "\\newcommand{\\hello}{H}\n",
+        encoding="utf-8",
+    )
+    out = tmp_path / "formula.emf"
+    result = PdfLatexRenderer(tex_package_dirs=[package_dir]).render(
+        r"\hello",
+        "inline",
+        12.0,
+        out,
+        preamble="\\usepackage{amsmath}\n\\usepackage{mypkg}",
+    )
+    assert out.exists()
+    assert result.width_pt > 0
+
+
+def test_install_missing_packages_invokes_tlmgr(tmp_path):
+    def fake_exe(name: str) -> str:
+        path = tmp_path / name
+        path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        path.chmod(0o755)
+        return str(path)
+
+    args_file = tmp_path / "args.txt"
+    tlmgr = tmp_path / "tlmgr"
+    tlmgr.write_text(
+        "#!/usr/bin/env python3\n"
+        "import pathlib, sys\n"
+        f"pathlib.Path({str(args_file)!r}).write_text('\\n'.join(sys.argv[1:]))\n",
+        encoding="utf-8",
+    )
+    tlmgr.chmod(0o755)
+
+    renderer = PdfLatexRenderer(
+        pdflatex=fake_exe("pdflatex"),
+        pdfcrop=fake_exe("pdfcrop"),
+        inkscape=fake_exe("inkscape"),
+        tlmgr=str(tlmgr),
+        install_missing_packages=True,
+    )
+    assert renderer._install_missing(["foo", "bar"]) is True
+    assert args_file.read_text(encoding="utf-8").splitlines() == ["install", "foo", "bar"]
+    assert renderer._install_missing(["foo"]) is False

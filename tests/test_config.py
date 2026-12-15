@@ -7,9 +7,45 @@ from latex2aurora.pandoc.runner import require_executable
 
 def test_preview_and_external_tex_defaults():
     config = ConversionConfig()
+    assert config.preview_engine == "pdflatex"
+    assert config.formula_format == "aurora"
+    assert config.pdflatex == "pdflatex"
+    assert config.pdfcrop == "pdfcrop"
+    assert config.tlmgr == "tlmgr"
+    assert config.install_missing_packages is False
+    assert config.macro_file is None
+    assert config.tex_package_dir is None
+    assert config.strict_packages is False
     assert config.preview_renderer == "native_emf"
     assert config.inkscape_fallback is True
     assert config.external_tex_enabled is False
+
+
+def test_preview_engine_switch():
+    assert ConversionConfig(preview_engine="microtex").preview_engine == "microtex"
+    assert ConversionConfig(formula_format="omml").formula_format == "omml"
+    args = build_parser().parse_args(
+        [
+            "input.md",
+            "--preview-engine",
+            "microtex",
+            "--macro-file",
+            "macros.tex",
+            "--install-missing-packages",
+            "--tex-package-dir",
+            "tex-packages",
+            "--check-packages",
+            "--strict-packages",
+        ]
+    )
+    assert args.preview_engine == "microtex"
+    assert str(args.macro_file) == "macros.tex"
+    assert str(args.tex_package_dir) == "tex-packages"
+    assert args.check_packages is True
+    assert args.strict_packages is True
+    assert args.install_missing_packages is True
+    args = build_parser().parse_args(["input.md", "--formula-format", "omml"])
+    assert args.formula_format == "omml"
 
 
 def test_native_renderer_alias_and_cli_switches():

@@ -1,0 +1,6 @@
+services:
+  latex2aurora-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: latex2aurora:0.3.0

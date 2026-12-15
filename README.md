@@ -1,10 +1,23 @@
-# latex2aurora v0.2 — Pandoc + MicroTeX + Native EMF + Aurora OLE
+# latex2aurora — LaTeX / Markdown 转 Word Aurora OLE 公式工具（含 MCP Server）
 
-这是 `latex2aurora` 的**唯一主链路**，旧 v0.1（pdflatex + pdfcrop + Inkscape）已隔离到 `_backup_2026-11-12/legacy_v0.1/`，不再参与构建与运行。
+把 `.tex` / `.md` 转成 Word（`.docx`），并将数学公式替换成可在 Windows Word 中**双击用 Aurora 编辑**的 `Equation.Ribbit` OLE 对象，同时嵌入高精度 EMF 矢量预览；也支持输出 Word 原生 OMML 公式（`--formula-format omml`）。
 
-**当前验证状态**：用 365 个公式的完整 EJOR-25 论文做端到端压力测试，365/365 成功，365 个全部由 Native EMF 渲染，0 回退、0 失败，行内基线指标全部来自 MicroTeX 精确测量。
+转换过程**不启动 Microsoft Word，不启动 Aurora，不使用 COM，也不使用 GUI 自动化**。Aurora 仅在最终 Windows 用户双击公式继续编辑时才需要安装并注册 `Equation.Ribbit`。
 
-主链路：
+**当前版本（v0.3.0）能力与验证状态：**
+
+- 默认 `pdflatex` 引擎：完整加载 preamble、宏包与自定义宏（已通过 365 公式论文实测，365/365 成功、0 失败）
+- 支持 `\bm`、`\be`、`\RR` 等自定义宏与宏包命令
+- 支持 Word 原生 OMML 模式（`--formula-format omml`）
+- 内置宏包预检（`--check-packages`）、用户 `tex-packages/` 目录、可选 `tlmgr` 自动装包（`--install-missing-packages`）
+- 内置 MCP Server（`latex2aurora-mcp`）：6 个 Tool + 2 个 Resource，支持 `stdio` 与 `streamable-http` / `sse`
+- 测试套件：`41 passed`
+
+---
+
+## 主链路
+
+默认预览引擎为 **pdflatex**（TinyTeX / TeX Live / MiKTeX），用于完整还原文档 preamble、宏包和自定义宏：
 
 ```text
 .tex / .md
@@ -13,277 +26,404 @@ Pandoc
    ├─ 文档主体 → DOCX / OMML
    └─ Math AST → 原始 LaTeX
                     ↓
-             ┌──────┴────────┐
-             │               │
-             ▼               ▼
-      Aurora OLE Builder   MicroTeX
-             │               ↓
-             │              SVG
-             │               ↓
-             │        Native SVG→EMF
-             │               │
-             │        失败时回退 Inkscape
-             │               ↓
-             │              EMF
-             └──────┬────────┘
+       ┌────────────┴────────────┐
+       ▼                         ▼
+ Aurora OLE Builder        pdflatex（默认）
+       │                         ↓
+       │                      PDF → pdfcrop → Inkscape
+       │                         ↓
+       │                        EMF（矢量预览 + 精确基线）
+       └────────────┬────────────┘
                     ↓
              替换 Pandoc OMML
                     ↓
                final.docx
 ```
 
-转换过程**不启动 Microsoft Word，不启动 Aurora，不使用 COM，也不使用 GUI 自动化**。
+可选快速路径为 **MicroTeX**（仅限 Linux x86_64，无 TeX 依赖，速度快，但仅支持 LaTeX 子集）。
 
-## 1. 运行依赖
+---
 
-### 必需
+## 1. 快速安装（三种方式）
 
-- Python 3.11+
-- Pandoc
-- 仓库内置的 MicroTeX Linux headless runtime（`vendor/microtex/`）
-- Inkscape（仅 Native EMF 失败时的回退，正常转换不需要）
+### 方式一：Docker 一键部署（最推荐，免配 TeX / Pandoc / Inkscape）
 
-### 不再需要
-
-- TeX Live
-- `pdflatex`
-- `pdfcrop`
-- Microsoft Word（转换端）
-- Aurora（转换端）
-- `pywin32`
-- `pywinauto`
-
-Aurora 只在最终 Windows 用户**双击公式继续编辑**时需要安装并注册 `Equation.Ribbit`。
-
-## 2. MicroTeX
-
-MicroTeX 官方 Linux headless CLI 支持：
+镜像已内置 Python、Pandoc、TinyTeX、Inkscape、Xvfb 和项目本身，适合跨平台零配置使用或部署为远程 HTTP MCP 服务。
 
 ```bash
-./LaTeX -headless \
-  '-input=\frac{a+b}{c}' \
-  -output=formula.svg \
-  -textsize=12 \
-  -padding=0
+git clone https://github.com/DJKtrae/latex2aurora.git
+cd latex2aurora
 ```
 
-`-textsize` 单位是 pt，所以程序可以直接把 Pandoc DOCX 中解析到的 Word 字号传给 MicroTeX。
+> Ubuntu 24.04 如尚未安装 Docker，可执行 `sudo bash scripts/install-docker.sh`，然后重新登录或运行 `newgrp docker`。
 
-本项目已把可用的 MicroTeX runtime 内置在：
-
-```text
-vendor/microtex/
-├─ LaTeX                 # headless 渲染器
-├─ microtex_metrics       # 精确基线指标，可选但推荐
-└─ res/                   # 字体与资源
-```
-
-`latex2aurora` 默认把 MicroTeX 可执行文件所在目录作为工作目录，因此 `vendor/microtex/res/` 会被自动找到。若要使用自己编译的 MicroTeX，用 `--microtex` 与 `--microtex-cwd` 覆盖即可。
-
-预览默认使用内置 Native EMF 后端，不调用 Inkscape；Native 无法转换某个 SVG 时自动回退到 Inkscape。
-
-## 3. 精确行内基线
-
-MicroTeX 的 `TeXRender` API 本身提供：
-
-```text
-getWidth()
-getHeight()
-getDepth()
-getBaseline()
-```
-
-但官方 headless CLI 不直接输出这些指标。
-
-因此本项目提供：
-
-```text
-tools/microtex_metrics.cpp
-```
-
-把它链接到 MicroTeX 的 `LaTeX` target 后，会输出 JSON，例如：
-
-```json
-{
-  "width_pt": 42,
-  "height_pt": 14,
-  "depth_pt": 3,
-  "baseline_pt": 11
-}
-```
-
-程序随后使用：
-
-```text
-Word w:position = -round(depth_pt × 2)
-```
-
-进行行内公式基线校正。
-
-如果没有安装 `microtex_metrics`，转换仍然可运行，第一版使用：
-
-```text
-depth_pt = font_size_pt × 0.20
-```
-
-作为明确的回退值；报告中的 `baseline_source` 会标记为 `ratio-fallback`，不会伪装成精确指标。
-
-详见：
-
-```text
-tools/MICROTEX_METRICS_BUILD.md
-```
-
-## 4. 安装 Python 包
+#### 启动 HTTP MCP 服务（默认 TinyTeX 镜像）
 
 ```bash
+mkdir -p workspace
+# Linux 宿主机需确保容器内 app 用户 (UID 1000) 对挂载目录有写权限：
+sudo chown -R 1000:1000 workspace
+
+docker compose up -d --build
+```
+
+启动后 MCP 服务监听在 `http://127.0.0.1:8000/mcp`，工作目录挂载在 `./workspace`（容器内对应 `/data`）。
+
+#### 一次性 CLI 转换
+
+将需要转换的 `paper.tex` 放入 `./workspace/` 后运行：
+
+```bash
+docker run --rm -v "$PWD/workspace:/data" latex2aurora:0.3.0-tinytex \
+  latex2aurora /data/paper.tex -o /data/paper.docx
+```
+
+---
+
+### 方式二：本机直接安装（CLI / 本地 stdio MCP）
+
+#### 1) 安装系统依赖
+
+默认 `pdflatex` 模式需要以下系统程序（均可在命令行 `PATH` 中找到）：
+
+- **Python** 3.11+
+- **Pandoc**
+- **TeX 发行版**（含 `pdflatex`、`pdfcrop`、`kpsewhich`、`tlmgr`）：推荐 TinyTeX 或完整 TeX Live（Windows 亦可用 MiKTeX）
+- **Inkscape**（用于 PDF → EMF 矢量转换）
+
+> 只需要 Word 原生 OMML（`--formula-format omml`）时，仅需 **Python 3.11+ 与 Pandoc**，无需安装 TeX 或 Inkscape。
+
+各平台参考安装方式：
+
+- **Ubuntu / Debian**
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y pandoc inkscape python3 python3-pip
+  # TeX 推荐安装 TinyTeX 或 texlive-latex-extra + texlive-extra-utils（含 pdfcrop）
+  ```
+- **macOS**
+  ```bash
+  brew install pandoc inkscape
+  # 再安装 TinyTeX 或 MacTeX（确保 pdflatex 与 pdfcrop 在 PATH 中）
+  ```
+- **Windows**
+  ```powershell
+  winget install JohnMacFarlane.Pandoc
+  winget install Inkscape.Inkscape
+  # 再安装 TinyTeX 或 MiKTeX（注意 pdfcrop 需要 Perl 环境，例如 Strawberry Perl；
+  # 仓库自带的 vendor/microtex/ 为 Linux 二进制，Windows 请使用默认 pdflatex 或 omml 模式）
+  ```
+
+#### 2) 安装 Python 包
+
+**从源码安装（推荐开发或本地使用）：**
+
+```bash
+git clone https://github.com/DJKtrae/latex2aurora.git
+cd latex2aurora
+
+# 仅安装 CLI
 pip install -e .
+
+# 安装 CLI + MCP Server（推荐给 AI 客户端使用）
+pip install -e '.[mcp]'
 ```
 
-测试：
+**直接通过 Git URL 安装（仅装命令行与 MCP）：**
 
 ```bash
+pip install "git+https://github.com/DJKtrae/latex2aurora.git[mcp]"
+```
+
+#### 3) 快速验证
+
+```bash
+# 运行自带示例
+latex2aurora examples/demo.tex -o demo.docx
+
+# 如已克隆源码并安装了 dev 依赖，可运行测试
+pip install -e '.[dev]'
 pytest -q
 ```
 
-快速验证（仓库自带示例）：
+---
+
+### 方式三：MicroTeX 快速模式（仅 Linux，无 TeX 依赖）
+
+仓库 `vendor/microtex/` 中附带了 Linux x86_64 预编译的 `LaTeX` 与 `microtex_metrics` 二进制：
 
 ```bash
-latex2aurora examples/demo.tex \
-  -o /tmp/demo.docx \
+latex2aurora examples/demo.tex -o demo.docx \
+  --preview-engine microtex \
   --microtex vendor/microtex/LaTeX \
   --microtex-metrics vendor/microtex/microtex_metrics
 ```
 
-## 5. 转换 Markdown
+注意：MicroTeX 不加载 `.sty` 宏包与自定义 preamble，仅适合简单公式或无 TeX 环境快速预览。
+
+---
+
+## 2. CLI 使用指南
+
+### 常用命令
 
 ```bash
-latex2aurora paper.md \
-  -o paper.docx \
-  --microtex vendor/microtex/LaTeX
-```
+# 默认 pdflatex 模式（推荐）
+latex2aurora paper.tex -o paper.docx
 
-显式选择预览后端：
-
-```bash
-latex2aurora paper.md \
-  --microtex vendor/microtex/LaTeX \
-  --preview-renderer native \
-  --external-tex off
-```
-
-`--preview-renderer` 支持 `native`、`native_emf` 和 `inkscape`。`--external-tex` 当前只允许保持为 `off`；外部 TeX 环境检测与路由不在本版本调用链中。
-
-## 6. 转换 TeX
-
-```bash
-latex2aurora paper.tex \
-  -o paper.docx \
-  --microtex vendor/microtex/LaTeX
-```
-
-## 7. 推荐正式命令
-
-```bash
-latex2aurora paper.tex \
-  -o paper.docx \
-  --microtex vendor/microtex/LaTeX \
-  --microtex-metrics vendor/microtex/microtex_metrics \
+# 指定 Word 样式模板 + 预览缓存目录（二次转换显著加速）
+latex2aurora paper.tex -o paper.docx \
   --reference-doc reference.docx \
   --cache-dir .cache/formulas
+
+# 追加自定义宏文件
+latex2aurora paper.tex -o paper.docx --macro-file macros.tex
+
+# 转换前仅预检 preamble 宏包，不执行转换
+latex2aurora paper.tex --check-packages
+
+# 自动安装缺失的 CTAN 宏包（仅 TinyTeX / TeX Live 的 tlmgr 有效）
+latex2aurora paper.tex -o paper.docx --install-missing-packages
+
+# 输出 Word 原生可编辑公式（OMML，不生成 Aurora OLE）
+latex2aurora paper.tex -o paper.docx --formula-format omml
 ```
 
-## 8. 字号处理
+### 预览引擎对比
 
-字号不是写死的。
+| 特性 | `pdflatex`（默认） | `microtex`（可选，仅 Linux） |
+|---|---|---|
+| LaTeX 覆盖 | 完整 LaTeX，加载 preamble、宏包、自定义宏 | 子集，不加载 `.sty` |
+| `\bm` / 自定义宏 | 原生支持 | 兼容层处理 `\bm`；其他宏可能红色报错 |
+| 速度 | 较慢（每个公式编译一次，可用 `--cache-dir` 缓存） | 极快 |
+| 依赖 | TinyTeX / TeX Live / MiKTeX + Inkscape | 内置 MicroTeX + Inkscape 回退 |
+| 适用场景 | 正式论文、复杂宏、投稿文档 | 简单公式、无 TeX 环境、快速预览 |
 
-程序先读取 Pandoc DOCX 中公式位置对应的有效 Word 字号：
+### 自定义宏与 Preamble 处理
 
-```text
-Word 10.5 pt → MicroTeX 10.5 pt
-Word 12 pt   → MicroTeX 12 pt
-Word 14 pt   → MicroTeX 14 pt
-```
+- `.tex` 的 preamble 会被浅提取：保留 `\usepackage`、`\newcommand`、`\def` 等，去掉 `\documentclass`，并剔除 `\biboptions`、`\journal`、`\bibliographystyle` 等预览环境不存在的期刊命令。
+- `--macro-file macros.tex` 会**追加**到文档 preamble 之后（不覆盖原有 preamble），同时作用于 pdflatex 预览与 Aurora OLE 的 PID 107 preamble：
+  ```latex
+  % macros.tex
+  \newcommand{\mysym}{\star}
+  \newcommand{\RR}{\mathbb{R}}
+  \def\A{\textbf{\textit{A}}}
+  ```
+- `--preamble-file custom.tex` 会**整体替换**原有 preamble。
+- MicroTeX 模式不加载宏文件，复杂宏请使用 `pdflatex` 模式。
 
-同一个值也写入 Aurora OLE 的字号属性。
+### 宏包预检与用户包目录
 
-如 MicroTeX 数学字体与 Word 正文字体在视觉上略有差异，可用：
+转换前会检查 preamble 中的 `\usepackage` / `\RequirePackage`，并分类为：
+
+- `installed`：本机 TeX 环境已找到
+- `auto_installable`：`tlmgr` 仓库中存在，可通过 `--install-missing-packages` 自动安装
+- `manual`：仓库中未找到，需要用户手动提供 `.sty` / `.cls`
+
+将私有 `.sty` / `.cls` 放入文档同目录的 `tex-packages/`（或通过 `--tex-package-dir DIR` 指定），程序会通过 `TEXINPUTS` 自动注入 `pdflatex`，无需手动 `mktexlsr`。配合 `--strict-packages` 可在存在 `manual` 缺失包时中止转换。
+
+> 安全提示：`.sty` / `.cls` 是会被 TeX 执行的代码，请仅放入或上传可信文件。
+
+### 精确行内基线与字号继承
+
+- **行内基线**：`pdflatex` 模式在同一次 TeX 编译中测量公式 box 的 `width` / `height` / `depth`，并将 `depth` 写入 Word 行内偏移 `w:position = -round(depth_pt * 2)`；MicroTeX 模式优先调用 `microtex_metrics` 获取精确深度，缺失时回退到 `font_size_pt * 0.20` 并在报告中如实标记 `baseline_source = ratio-fallback`。
+- **字号继承**：程序自动读取 Pandoc 生成的 DOCX 中公式所在位置的 Word 有效字号（如 `10.5 pt`、`12 pt`、`14 pt`），同步写入 Aurora OLE 的 PID 103 与预览渲染器；视觉大小略有偏差时可通过 `--visual-scale 0.98` 全局微调。
+
+### 常用 CLI 参数速查
+
+| 选项 | 作用 |
+|---|---|
+| `--preview-engine pdflatex\|microtex` | 公式预览渲染引擎（默认 `pdflatex`） |
+| `--formula-format aurora\|omml` | 输出 Aurora OLE 对象（默认）或 Word 原生 OMML |
+| `--reference-doc` | 指定 Word 样式参考模板 |
+| `--preamble-file` | 整体替换 preamble |
+| `--macro-file` | 追加自定义宏文件 |
+| `--tex-package-dir` | 用户 `.sty`/`.cls` 目录（注入 `TEXINPUTS`） |
+| `--check-packages` | 仅检查 preamble 宏包状态并退出 |
+| `--strict-packages` | 存在无法自动安装的缺失包时中止转换 |
+| `--install-missing-packages` | 缺包时调用 `tlmgr install` 自动安装并重试 |
+| `--pdflatex` / `--pdfcrop` / `--tlmgr` / `--pandoc` / `--inkscape` | 指定对应外部程序路径 |
+| `--microtex` / `--microtex-cwd` / `--microtex-metrics` | 指定 MicroTeX 可执行文件与指标工具路径 |
+| `--preview-renderer` / `--inkscape-fallback` | MicroTeX 模式的 EMF 后端选项 |
+| `--cache-dir` | 公式预览磁盘缓存目录 |
+| `--visual-scale` | 公式预览全局视觉缩放系数（默认 `1.0`） |
+| `--fallback-font-size` | 解析不到 Word 字号时的回退字号（默认 `12.0` pt） |
+| `--fallback-depth-ratio` | 无精确基线时的深度比例（默认 `0.20`） |
+| `--report` | 指定转换报告 JSON 输出路径（默认 `<output>.report.json`） |
+
+---
+
+## 3. MCP Server 接入（供 AI 调用）
+
+安装 `.[mcp]` 后提供 `latex2aurora-mcp` 命令行入口，支持 `stdio`（本地客户端）和 `streamable-http` / `sse`（Docker 或远程服务端）。
+
+### 方式 A：本地 stdio 接入（适合本机已装依赖）
+
+Claude Code 一键添加：
 
 ```bash
---visual-scale 0.98
+claude mcp add latex2aurora -- latex2aurora-mcp
 ```
 
-做全局微调，而不改变正文样式。
+或在通用 `.mcp.json` 中配置：
 
-## 9. 公式显示与编辑分离
-
-最终 Word 中每个公式仍然由两个部分组成：
-
-```text
-word/embeddings/auroraOleXXXX.bin
-    → Aurora 可编辑内容
-
-word/media/aurora_formula_XXXX.emf
-    → Word 页面矢量预览
+```json
+{
+  "mcpServers": {
+    "latex2aurora": {
+      "command": "latex2aurora-mcp"
+    }
+  }
+}
 ```
 
-所以：
+### 方式 B：Docker HTTP MCP 接入（适合跨环境/零本地 TeX 配置）
 
-- 打开 Word 不需要实时调用 Aurora；
-- 页面显示依赖 EMF；
-- 双击公式时 Windows 才把 OLE 交给 Aurora。
+启动 `docker compose up -d --build` 后，MCP endpoint 为 `http://127.0.0.1:8000/mcp`。
 
-每条公式的报告会记录 `formula_engine`、`preview_renderer`、`preview_fallback` 和回退原因；报告根节点的 `preview_summary` 汇总 Native、Inkscape fallback 和失败数量。
+Claude Code 接入：
 
-## 10. MicroTeX 的边界
+```bash
+claude mcp add --transport http latex2aurora http://127.0.0.1:8000/mcp
+```
 
-MicroTeX 的定位是数学公式渲染器，不是完整 TeX 引擎。复杂自定义宏、非常规 package 命令可能无法直接渲染。
+或 `.mcp.json`：
 
-当前项目原则：
+```json
+{
+  "mcpServers": {
+    "latex2aurora": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    }
+  }
+}
+```
 
-1. 文档语法交给 Pandoc；
-2. Aurora OLE 保存公式 LaTeX；
-3. MicroTeX 只渲染单个 Math AST；
-4. 遇到 MicroTeX 不支持的公式，明确报错并记录，不静默改写公式。
+#### 远程访问安全提示
 
-## 11. 许可证提醒
+`docker-compose.yml` 默认仅绑定 `127.0.0.1`。从其他机器访问时，推荐使用 SSH 隧道：
 
-MicroTeX 主代码是 MIT License，但仓库中的字体和 XML 资源存在各自许可证。若未来要把 MicroTeX 二进制与 `res/` 一起内置到商业发行包，必须逐项核对对应资源许可证。
+```bash
+ssh -L 8000:127.0.0.1:8000 user@your-server
+```
 
-## 12. 项目结构
+或通过反向代理 / VPN 暴露并加上身份认证。**不要直接把未鉴权的 MCP 端口暴露到公网**；`LATEX2AURORA_MCP_ALLOWED_ROOTS` 只限制文件读写路径范围，不提供身份认证。
+
+### 暴露的 Tools 与 Resources
+
+| Tool | 作用 |
+|---|---|
+| `check_environment` | 检查 `pandoc` / `pdflatex` / `pdfcrop` / `tlmgr` / `inkscape` / `LaTeX` 可用性与版本 |
+| `convert_document` | 转换 `.tex`/`.md` 为 DOCX；支持 Aurora OLE / OMML、宏文件、用户包目录、自动装包 |
+| `check_packages` | 预检 preamble 宏包：`installed` / `auto_installable` / `manual` |
+| `install_tex_package` | 通过 base64 上传 `.sty`/`.cls`/字体文件到用户 TeX 包目录 |
+| `inspect_docx` | 检查生成 DOCX 的 OLE / EMF / OMML 数量与报告摘要 |
+| `inspect_aurora_ole` | 读取指定 DOCX 或 `.bin` 内 Aurora OLE 的 CLSID、FMTID、公式、preamble、字号 |
+
+Resources：
+
+- `latex2aurora://readme`：项目 README 文档
+- `latex2aurora://config-schema`：`ConversionConfig` 字段与默认值 JSON
+
+`convert_document` 示例参数：
+
+```json
+{
+  "input_path": "/data/paper.tex",
+  "output_path": "/data/paper.docx",
+  "preview_engine": "pdflatex",
+  "formula_format": "aurora",
+  "macro_file": "/data/macros.tex",
+  "install_missing_packages": false
+}
+```
+
+### MCP 环境变量
+
+| 变量 | 本地默认 | Docker 镜像内默认 | 作用 |
+|---|---|---|---|
+| `LATEX2AURORA_MCP_TRANSPORT` | `stdio` | `streamable-http` | `stdio` / `sse` / `streamable-http` |
+| `LATEX2AURORA_MCP_HOST` | `127.0.0.1` | `0.0.0.0` | HTTP 监听地址 |
+| `LATEX2AURORA_MCP_PORT` | `8000` | `8000` | HTTP 端口 |
+| `LATEX2AURORA_MCP_ALLOWED_ROOTS` | 空（不限） | `/data` | 允许读写的目录白名单（以系统路径分隔符拼接） |
+| `LATEX2AURORA_TEX_PACKAGE_DIR` | `./tex-packages` | `/data/tex-packages` | 用户 `.sty`/`.cls` 存放目录 |
+| `LATEX2AURORA_MCP_ALLOW_PACKAGE_INSTALL` | `1` | TinyTeX `1` / Full `0` | 是否允许通过 MCP 触发 `tlmgr` 装包 |
+
+---
+
+## 4. Docker 镜像变体与源码开发
+
+### 镜像变体选择
+
+| 变体 | 命令 | 特点 |
+|---|---|---|
+| TinyTeX（默认） | `docker compose up -d --build` | `Dockerfile.tinytex`，预装常用宏包并保留 `tlmgr` 与内置 `slashbox.sty` |
+| TinyTeX slim | `docker compose -f docker-compose.yml -f docker-compose.slim.yml up -d --build` | 体积最小，不预装额外 TeX 宏包；配合持久化卷按需自动 `tlmgr install` |
+| 完整 TeX Live | `docker compose -f docker-compose.yml -f docker-compose.full.yml up -d --build` | `Dockerfile`，包含完整 TeX Live（含 `dsfont` 等额外字体，约 3 GB） |
+
+### 在容器内实时调试源码
+
+`docker-compose.dev.yml` 将宿主机仓库挂载到容器 `/app` 并设置 `PYTHONPATH=/app/src`，可在本地无需完整安装 TeX 环境的情况下修改源码并测试：
+
+```bash
+# 方式一：VS Code 安装 Dev Containers 扩展后，执行 "Dev Containers: Reopen in Container"
+# 方式二：手动启动开发容器（MCP 监听 127.0.0.1:8001）
+docker compose -f docker-compose.dev.yml up -d
+docker compose -f docker-compose.dev.yml watch
+```
+
+---
+
+## 5. 公式格式与工作原理
+
+### Aurora OLE 显示与编辑分离
+
+最终 DOCX 中每个公式由两部分组成：
+
+- `word/embeddings/auroraOleXXXX.bin`：Aurora OLE 对象（原始 LaTeX + preamble + 字号）
+- `word/media/aurora_formula_XXXX.emf`：Word 页面展示用的矢量 EMF 预览图
+
+因此打开 Word 不需要调用 Aurora，页面直接显示高精度矢量预览；仅在 Windows Word 中双击公式时，才由系统把 OLE 对象交给本机已安装的 Aurora 编辑。
+
+每条公式的转换结果与回退原因都会记录在 `<output>.report.json` 中（单个公式渲染失败不会中断整篇文档，失败公式会保留为 Word OMML）。
+
+### 其他格式支持情况
+
+- **Word 原生 OMML**：使用 `--formula-format omml`（跳过 Aurora patcher，直接保留 Pandoc 生成的 OMML）。优点是不依赖 Aurora；缺点是 Pandoc/texmath 对复杂宏支持有限。
+- **MathType**：暂不支持直接生成 MathType OLE，可先输出 OMML 再在 Word 中使用 MathType 的 Convert Equations 批量转换。
+
+---
+
+## 6. 项目结构
 
 ```text
 .
-├─ src/latex2aurora/        # 主实现：Pandoc / DOCX patch / Aurora OLE / MicroTeX / Native EMF
+├─ src/latex2aurora/        # Pandoc / DOCX patch / Aurora OLE / pdflatex / MicroTeX / MCP
 ├─ tests/                   # 单元测试 + 端到端测试
 ├─ tools/                   # microtex_metrics 辅助程序源码与构建说明
-├─ vendor/microtex/         # 内置 MicroTeX headless runtime（LaTeX + metrics + res）
-├─ examples/                # demo.tex / demo.md，可直接转换验证
-├─ docs/                    # v0.2 计划与 Native EMF 设计文档
+├─ vendor/microtex/         # 可选 Linux x86_64 MicroTeX runtime（LaTeX + metrics + res）
+├─ vendor/tex/              # vendored TeX 样式（如 slashbox.sty）
+├─ examples/                # demo.tex / demo.md
+├─ docs/                    # 计划与设计文档
+├─ scripts/                 # install-docker.sh 等辅助脚本
+├─ .devcontainer/           # VS Code Dev Container 配置
+├─ Dockerfile               # 完整 TeX Live 镜像
+├─ Dockerfile.tinytex       # TinyTeX 小体积镜像（compose 默认）
+├─ docker-compose.yml       # HTTP MCP 服务（默认 TinyTeX）
+├─ docker-compose.full.yml  # 切换到完整 TeX Live
+├─ docker-compose.slim.yml  # 最小 TinyTeX + 运行时自动装包
+├─ docker-compose.dev.yml   # 源码热同步开发容器
 ├─ pyproject.toml
 └─ README.md
 ```
 
-## 13. 备份与旧链路
+---
 
-`_backup_2026-11-12/` 保存了本次清理前的全部内容：
+## 7. 已知边界与许可证提醒
 
-```text
-_backup_2026-11-12/
-├─ original_repo_snapshot.tar.gz   # 整理前的完整快照
-├─ legacy_v0.1/                    # 旧 v0.1 链路（pdflatex + pdfcrop + Inkscape）
-├─ samples/EJORM2/                 # EJOR-25 论文源码、转换结果与报告
-├─ archives/                       # 旧 zip 归档
-└─ caches/                         # .cache / .omo / 旧 CodeGraph 索引等
-```
-
-旧 v0.1 链路仅作备份，不参与当前项目的安装、测试或转换。若需要重新启用，可从备份目录取回。
-
-重新跑 365 公式压力验证：
-
-```bash
-latex2aurora "_backup_2026-11-12/samples/EJORM2/EJOR-25.tex" \
-  -o /tmp/EJOR-25.docx \
-  --microtex vendor/microtex/LaTeX \
-  --microtex-metrics vendor/microtex/microtex_metrics
-```
+- 当前 patcher 只处理 `word/document.xml` 主文档正文；脚注、尾注、页眉页脚中的公式尚未覆盖。
+- 极长公式仍受 Aurora OLE 的 CFB 写入器容量限制。
+- 整篇文档的解析上限取决于 Pandoc 的 LaTeX Reader；复杂文档类或自定义环境可能需要在 Pandoc 侧微调。
+- Aurora 双击编辑需要目标 Windows 机器已安装并注册 `Equation.Ribbit`。
+- **许可证提醒**：MicroTeX 主代码采用 MIT License，但 `vendor/microtex/res/` 中的字体和 XML 资源以及 `vendor/tex/slashbox.sty` 各自带有原始许可证。若计划将它们打包进商业闭源发行版，请逐项核对对应资源许可证。

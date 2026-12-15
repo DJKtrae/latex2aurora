@@ -1,0 +1,14 @@
+services:
+  latex2aurora-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.tinytex
+      args:
+        PREINSTALL_TEX_PACKAGES: "0"
+    image: latex2aurora:0.3.0-tinytex-slim
+    volumes:
+      # Persist tlmgr-installed packages across container recreation.
+      - tinytex-data:/home/app/.TinyTeX
+
+volumes:
+  tinytex-data:

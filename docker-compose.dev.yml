@@ -1,0 +1,42 @@
+# Development stack: the project directory is bind-mounted into the container,
+# so VSCode (or any editor) edits the host files and the container sees them
+# immediately.  No image rebuild or file upload is needed.
+#
+#   docker compose -f docker-compose.dev.yml up -d
+#   docker compose -f docker-compose.dev.yml watch    # restart on src changes
+#
+# The MCP server is published on 127.0.0.1:8001 so it can run next to the
+# production-ish stack on 8000.
+services:
+  latex2aurora-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.tinytex
+      args:
+        PREINSTALL_TEX_PACKAGES: "0"
+    image: latex2aurora:0.3.0-tinytex-slim
+    init: true
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      LATEX2AURORA_MCP_TRANSPORT: streamable-http
+      LATEX2AURORA_MCP_HOST: 0.0.0.0
+      LATEX2AURORA_MCP_PORT: "8000"
+      LATEX2AURORA_MCP_ALLOWED_ROOTS: /data
+      LATEX2AURORA_TEX_PACKAGE_DIR: /data/tex-packages
+      LATEX2AURORA_MCP_ALLOW_PACKAGE_INSTALL: "1"
+      # Import the live source tree instead of the copy in site-packages.
+      PYTHONPATH: /app/src
+    volumes:
+      - .:/app
+      - ./workspace:/data
+      - tinytex-data-dev:/home/app/.TinyTeX
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./src
+          target: /app/src
+    restart: unless-stopped
+
+volumes:
+  tinytex-data-dev:
