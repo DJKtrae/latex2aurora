@@ -78,8 +78,11 @@ def collect_formulas(ast: dict) -> list[Formula]:
         cleaned = _wrap_bm_group(_strip_equation_numbers(str(latex)))
         # Pandoc 3.8 may retain the environment. Renderers add their own delimiters.
         if kind == "display":
-            match = re.fullmatch(r"\\begin\{(equation\*?)\}(.*?)\\end\{\1\}", cleaned, re.S)
+            match = re.fullmatch(r"\\begin\{((?:equation|align)\*?)\}(.*?)\\end\{\1\}", cleaned, re.S)
             if match:
                 cleaned = match.group(2).strip()
+                if match.group(1).startswith("align"):
+                    cleaned = r"\begin{aligned}" + cleaned + r"\end{aligned}"
+            cleaned = re.sub(r"\\label\{[^{}]*\}", "", cleaned).strip()
         formulas.append(Formula(len(formulas) + 1, cleaned, kind))
     return formulas

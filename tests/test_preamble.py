@@ -46,3 +46,13 @@ def test_macro_file_appends_custom_symbols(tmp_path):
     preamble = resolve_preamble(source, macro_file=macros)
     assert "\\usepackage{amsmath}" in preamble
     assert "\\newcommand{\\mysym}{\\star}" in preamble
+
+def test_commented_class_does_not_hide_active_class(tmp_path):
+    source = tmp_path / "paper.tex"
+    source.write_text(
+        "%\\documentclass{article}\n  \\documentclass[final]{elsarticle}\n"
+        "\\usepackage{bm}\n\\begin{document}\n", encoding="utf-8"
+    )
+    preamble = resolve_preamble(source)
+    assert "elsarticle" not in preamble
+    assert "\\usepackage{bm}" in preamble

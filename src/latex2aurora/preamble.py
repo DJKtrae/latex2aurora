@@ -6,7 +6,7 @@ from pathlib import Path
 from .aurora.ole import DEFAULT_PREAMBLE
 
 _DOCUMENTCLASS_RE = re.compile(
-    r"\\documentclass(?:\[[^\]]*\])?\{[^}]+\}\s*", re.MULTILINE
+    r"^[ \t]*\\documentclass(?:\[[^\]]*\])?\{[^}]+\}\s*", re.MULTILINE
 )
 
 #: Class-specific glue that has no effect on math rendering and is undefined
