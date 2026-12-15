@@ -1,6 +1,8 @@
 param(
     [switch]$NoMcp,
-    [switch]$InstallWingetDeps
+    [switch]$InstallWingetDeps,
+    [switch]$InstallSkill,
+    [switch]$RegisterClaudeMcp
 )
 
 $ErrorActionPreference = "Stop"
@@ -40,26 +42,50 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-Write-Host ""
-Write-Host "== MCP setup (Claude Code / .mcp.json) =="
-Write-Host "Claude Code CLI:"
-Write-Host "  claude mcp add latex2aurora -- latex2aurora-mcp"
-Write-Host ""
-Write-Host "Or .mcp.json:"
-Write-Host '{'
-Write-Host '  "mcpServers": {'
-Write-Host '    "latex2aurora": {'
-Write-Host '      "command": "latex2aurora-mcp"'
-Write-Host '    }'
-Write-Host '  }'
-Write-Host '}'
+if ($InstallSkill) {
+    Write-Host ""
+    Write-Host "== Installing AI Skill into .agents\skills and .claude\skills =="
+    New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+    Copy-Item -Recurse -Force "$RepoDir\skills\latex2aurora" "$HOME\.agents\skills\latex2aurora"
+    New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+    Copy-Item -Recurse -Force "$RepoDir\skills\latex2aurora" "$HOME\.claude\skills\latex2aurora"
+    Write-Host "Copied skill to $HOME\.agents\skills\latex2aurora and $HOME\.claude\skills\latex2aurora"
+}
 
-Write-Host ""
-Write-Host "== Optional: install accompanying AI Skill =="
-Write-Host "  New-Item -ItemType Directory -Force `"`$HOME\.agents\skills`" | Out-Null"
-Write-Host "  Copy-Item -Recurse -Force `"$RepoDir\skills\latex2aurora`" `"`$HOME\.agents\skills\latex2aurora`""
-Write-Host "  New-Item -ItemType Directory -Force `"`$HOME\.claude\skills`" | Out-Null"
-Write-Host "  Copy-Item -Recurse -Force `"$RepoDir\skills\latex2aurora`" `"`$HOME\.claude\skills\latex2aurora`""
+if ($RegisterClaudeMcp) {
+    Write-Host ""
+    Write-Host "== Registering latex2aurora-mcp in Claude Code =="
+    if (Get-Command claude -ErrorAction SilentlyContinue) {
+        & claude mcp add latex2aurora -- latex2aurora-mcp
+    } else {
+        Write-Host "Note: 'claude' CLI not found in PATH; register latex2aurora-mcp in your client config manually."
+    }
+}
+
+if ((-not $InstallSkill) -or (-not $RegisterClaudeMcp)) {
+    Write-Host ""
+    Write-Host "== MCP setup (Claude Code / .mcp.json) =="
+    Write-Host "Claude Code CLI:"
+    Write-Host "  claude mcp add latex2aurora -- latex2aurora-mcp"
+    Write-Host ""
+    Write-Host "Or .mcp.json:"
+    Write-Host '{'
+    Write-Host '  "mcpServers": {'
+    Write-Host '    "latex2aurora": {'
+    Write-Host '      "command": "latex2aurora-mcp"'
+    Write-Host '    }'
+    Write-Host '  }'
+    Write-Host '}'
+
+    if (-not $InstallSkill) {
+        Write-Host ""
+        Write-Host "== Optional: install accompanying AI Skill =="
+        Write-Host "  New-Item -ItemType Directory -Force `"`$HOME\.agents\skills`" | Out-Null"
+        Write-Host "  Copy-Item -Recurse -Force `"$RepoDir\skills\latex2aurora`" `"`$HOME\.agents\skills\latex2aurora`""
+        Write-Host "  New-Item -ItemType Directory -Force `"`$HOME\.claude\skills`" | Out-Null"
+        Write-Host "  Copy-Item -Recurse -Force `"$RepoDir\skills\latex2aurora`" `"`$HOME\.claude\skills\latex2aurora`""
+    }
+}
 
 Write-Host ""
 Write-Host "== Running latex2aurora --doctor =="

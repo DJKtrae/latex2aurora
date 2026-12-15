@@ -46,7 +46,33 @@ Pandoc
 
 ## 1. 快速安装
 
-### 方式一：本机安装（推荐，支持 Windows / macOS / Linux）
+### 方式零：让 AI Agent 一句话自动安装（最省心）
+
+如果你正在使用带终端权限的 AI Agent（如 **Claude Code**、**Antigravity**、**Cursor**、**Codex** 等），直接把下面这句话发给它即可自动完成克隆、安装、配置 MCP + Skill、环境体检与示例验证：
+
+```text
+请帮我安装并配置 https://github.com/DJKtrae/latex2aurora ：按仓库 README 的指引克隆到本地、安装 Python 包（含 MCP）与配套 Skill，接入 latex2aurora-mcp，运行 latex2aurora --doctor 检查并帮我补齐缺少的系统依赖，最后用 examples/demo.tex 试跑验证转换成功。
+```
+
+<details>
+<summary>Agent 自动安装步骤（供 AI 执行）</summary>
+
+1. 克隆仓库到本地目录（例如 `~/tools/latex2aurora` 或当前工作目录），检测当前操作系统（Linux / macOS / Windows）。
+2. 运行本机安装脚本并自动装好配套 Skill：
+   - Linux / macOS：`bash scripts/install-local.sh --install-skill`（若宿主为 Claude Code，可加 `--register-claude-mcp`）
+   - Windows（PowerShell）：`powershell -ExecutionPolicy Bypass -File scripts\install-local.ps1 -InstallSkill`（若宿主为 Claude Code，可加 `-RegisterClaudeMcp`）
+3. 为当前客户端配置本地 stdio MCP 服务（`command: "latex2aurora-mcp"`）。
+4. 运行 `latex2aurora --doctor --json` 检查 `readiness.pdflatex` 与 `hints`：
+   - 若存在缺失的系统依赖（Pandoc / TinyTeX / Inkscape / Windows Strawberry Perl），向用户确认后按 `hints` 补装并复查 `--doctor`。
+5. 使用自带样例验收：
+   - 运行 `latex2aurora examples/demo.tex -o demo.docx`
+   - 核查 `demo.report.json` 中 `failed == 0`，再向用户汇报安装结果与后续使用方法。
+
+</details>
+
+---
+
+### 方式一：本机手动安装（支持 Windows / macOS / Linux）
 
 #### 1) 克隆仓库并运行一键安装脚本
 
@@ -54,15 +80,16 @@ Pandoc
   ```bash
   git clone https://github.com/DJKtrae/latex2aurora.git
   cd latex2aurora
-  bash scripts/install-local.sh
+  bash scripts/install-local.sh --install-skill
   ```
+  > 仅安装 Python 包与自检可不加 `--install-skill`；若使用 Claude Code，还可加 `--register-claude-mcp` 自动注册 MCP。
 - **Windows（PowerShell）**：
   ```powershell
   git clone https://github.com/DJKtrae/latex2aurora.git
   cd latex2aurora
-  powershell -ExecutionPolicy Bypass -File scripts\install-local.ps1
+  powershell -ExecutionPolicy Bypass -File scripts\install-local.ps1 -InstallSkill
   ```
-  > Windows 可加 `-InstallWingetDeps` 参数通过 `winget` 自动安装 Pandoc、Inkscape 与 Strawberry Perl（仍需自行安装 TinyTeX 或 MiKTeX）。
+  > Windows 可加 `-InstallWingetDeps` 参数通过 `winget` 自动安装 Pandoc、Inkscape 与 Strawberry Perl（仍需自行安装 TinyTeX 或 MiKTeX），加 `-RegisterClaudeMcp` 可自动注册 Claude Code MCP。
 
 也可直接手动通过 `pip` 安装：
 

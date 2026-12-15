@@ -30,7 +30,7 @@ Use this skill when the user wants to convert a `.tex` or `.md` document into a 
 - Inspect `readiness`:
   - For `aurora` + `pdflatex`, `readiness.pdflatex` must be `true` (`pandoc`, `pdflatex`, `pdfcrop`, `inkscape`).
   - For `omml`, `readiness.omml` (`pandoc`) is enough.
-- If `latex2aurora` is not installed or required dependencies are missing, report the exact install hints from `hints` (or the repository README) to the user and stop until dependencies are ready.
+- If `latex2aurora` is not installed yet, run `bash scripts/install-local.sh --install-skill` (Linux/macOS) or `powershell -ExecutionPolicy Bypass -File scripts\install-local.ps1 -InstallSkill` (Windows) from the repository root; if required dependencies are missing, report the exact install hints from `hints` (or the repository README) to the user and help install them after confirmation.
 
 ### Step 2: Preflight LaTeX Packages (for `aurora` + `pdflatex`)
 
